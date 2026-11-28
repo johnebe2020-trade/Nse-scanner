@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strategy Monitor</title>
+<style>
+:root{--bg:#0b0e13;--card:#12161d;--line:#222a35;--tx:#e6e9ee;--mut:#7d8896;--g:#3ddc84;--r:#ff5c6c;--b:#6ea8ff;--y:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.4 system-ui,sans-serif;padding:16px}
+h1{font-size:16px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:11px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+.card:hover{border-color:var(--b)}
+.hd{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:10px;padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--mut)}
+.paper{color:var(--b);border-color:var(--b)}
+.run{color:var(--g);border-color:var(--g)}
+.name{font-weight:600;font-size:14px;margin-bottom:6px}
+.net{font-size:24px;font-weight:700}
+.net small{font-size:10px;color:var(--mut);font-weight:400;margin-left:4px}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.box{background:#0e1218;border:1px solid var(--line);border-radius:8px;padding:8px}
+.lbl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.val{font-size:15px;font-weight:600}
+.sm{font-size:10px;color:var(--mut)}
+.bar{height:5px;border-radius:3px;background:var(--r);overflow:hidden;margin:8px 0 3px}
+.bar i{display:block;height:100%;background:var(--g)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.stats{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+#detail{margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:500}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:12px}
+h2{font-size:13px;margin:14px 0 6px}
+.err{color:var(--y);font-size:12px}
+</style>
+</head>
+<body>
+<h1>Strategy Monitor</h1>
+<div class="sub" id="stamp">loading...</div>
+<div class="grid" id="grid"></div>
+<div id="detail"></div>
+
+<script>
+const inr = n => (n<0?"-":"") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
+const inr2 = n => (n<0?"-":"") + "₹" + Math.abs(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+const cls = n => n>0?"pos":(n<0?"neg":"");
+
+function parseCSV(text){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c=='"'){ if(text[i+1]=='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c=='"') q=true;
+    else if(c==","){row.push(f);f="";}
+    else if(c=="\n"){row.push(f);rows.push(row);row=[];f="";}
+    else if(c!="\r") f+=c;
+  }
+  if(f.length||row.length){row.push(f);rows.push(row);}
+  if(!rows.length) return [];
+  const h=rows[0].map(x=>x.trim());
+  return rows.slice(1).filter(r=>r.length>1||r[0]).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??"").trim()])));
+}
+async function load(file){
+  if(!file) return [];
+  try{
+    const r=await fetch(file+"?t="+Date.now());
+    if(!r.ok) return [];
+    return parseCSV(await r.text());
+  }catch(e){return [];}
+}
+const num = v => { const x=parseFloat(v); return isNaN(x)?0:x; };
+
+function metrics(s, d){
+  const A=d.account, T=d.trades;
+  const last=A[A.length-1]||{}, prev=A[A.length-2];
+  const cap=s.capital;
+  const eq=A.map(r=>num(r.equity)-cap);
+  const net=A.length?num(last.equity)-cap:0;
+  const booked=num(last.realized_pnl_total);
+  const open=A.length?num(last.market_value)-num(last.invested_at_cost):0;
+  const pnl=T.map(t=>num(t.net_pnl));
+  const wins=pnl.filter(x=>x>0), losses=pnl.filter(x=>x<=0);
+  const gw=wins.reduce((a,b)=>a+b,0), gl=Math.abs(losses.reduce((a,b)=>a+b,0));
+  return {
+    net, booked, open, closed:T.length, legs:num(last.open_positions),
+    peak:eq.length?Math.max(0,...eq):0, low:eq.length?Math.min(0,...eq):0,
+    w:wins.length, l:losses.length,
+    win:T.length?100*wins.length/T.length:0,
+    pf:gl>0?gw/gl:(gw>0?Infinity:0),
+    avg:T.length?pnl.reduce((a,b)=>a+b,0)/T.length:0,
+    day:prev?num(last.equity)-num(prev.equity):(A.length?num(last.equity)-cap:0),
+    dayDate:last.date||"-", since:(A[0]||{}).date||"-",
+    pending:num(last.pending_orders), eq
+  };
+}
+
+function card(s,m,i){
+  const wp=m.closed?m.win:0;
+  return `<div class="card" onclick="show(${i})">
+    <div class="hd"><span class="tag paper">PAPER</span><span class="tag">${s.tag||""}</span><span class="tag run">TRACKING</span></div>
+    <div class="name">${s.name}</div>
+    <div class="net ${cls(m.net)}">${inr(m.net)}<small>NET</small></div>
+    <div class="row">
+      <div class="box"><div class="lbl">Booked</div><div class="val ${cls(m.booked)}">${inr(m.booked)}</div><div class="sm">${m.closed} closed</div></div>
+      <div class="box"><div class="lbl">Open</div><div class="val ${cls(m.open)}">${inr(m.open)}</div><div class="sm">${m.legs} positions</div></div>
+    </div>
+    <div class="stats"><span>peak ${inr(m.peak)}</span><span>low ${inr(m.low)}</span></div>
+    <div class="bar"><i style="width:${wp}%"></i></div>
+    <div class="stats"><span>${m.w}W / ${m.l}L</span><span>${m.closed?m.win.toFixed(0)+"% win":"no trades"}</span><span>PF ${m.pf===Infinity?"∞":m.pf.toFixed(2)}</span></div>
+    <div class="three">
+      <div class="box"><div class="lbl">Last day</div><div class="val ${cls(m.day)}">${inr(m.day)}</div></div>
+      <div class="box"><div class="lbl">Per trade</div><div class="val ${cls(m.avg)}">${inr(m.avg)}</div></div>
+      <div class="box"><div class="lbl">Pending</div><div class="val">${m.pending}</div></div>
+    </div>
+    <div class="sm" style="margin-top:6px">since ${m.since} · updated ${m.dayDate}</div>
+  </div>`;
+}
+
+function curve(vals){
+  if(vals.length<2) return `<div class="sm">Equity curve appears after 2 days of data.</div>`;
+  const W=760,H=170,p=26;
+  const mn=Math.min(0,...vals), mx=Math.max(0,...vals), rg=(mx-mn)||1;
+  const x=i=>p+i*(W-2*p)/(vals.length-1), y=v=>H-p-(v-mn)*(H-2*p)/rg;
+  const pts=vals.map((v,i)=>x(i)+","+y(v)).join(" ");
+  const last=vals[vals.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <line x1="${p}" x2="${W-p}" y1="${y(0)}" y2="${y(0)}" stroke="#2a3340" stroke-dasharray="3 3"/>
+    <polyline fill="none" stroke="${last>=0?'#3ddc84':'#ff5c6c'}" stroke-width="2" points="${pts}"/>
+    <text x="${p}" y="12" fill="#7d8896" font-size="10">net P&L vs start (₹), high ${inr(mx)} / low ${inr(mn)}</text>
+  </svg>`;
+}
+
+function table(rows, cols, empty){
+  if(!rows.length) return `<div class="sm">${empty}</div>`;
+  return `<table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr>`+
+    rows.map(r=>`<tr>${cols.map(c=>{
+      let v=r[c[0]];
+      if(c[2]==="pnl"){const n=num(v);return `<td class="${cls(n)}">${inr2(n)}</td>`;}
+      return `<td>${v}</td>`;}).join("")}</tr>`).join("")+`</table>`;
+}
+
+let DATA=[];
+function show(i){
+  const {s,d,m}=DATA[i];
+  const trades=[...d.trades].reverse().slice(0,50);
+  document.getElementById("detail").innerHTML=
+    `<h2>${s.name}: equity curve</h2><div class="wrap">${curve(m.eq)}</div>
+     <h2>Open positions (${d.positions.length})</h2>
+     <div class="wrap">${table(d.positions,[["symbol","Symbol"],["setup","Setup"],["entry_date","Entry date"],["entry_time","Time"],["fill","Fill"],["qty","Qty"],["sl","Stop"],["t1p","T1"],["t2","T2"],["days","Days"]],"No open positions.")}</div>
+     <h2>Pending orders for next session (${d.pending.length})</h2>
+     <div class="wrap">${table(d.pending,[["symbol","Symbol"],["setup","Setup"],["entry","Buy above"],["sl","Stop"],["t1","T1"],["t2","T2"],["qty","Qty"]],"No pending orders.")}</div>
+     <h2>Closed trades (latest 50)</h2>
+     <div class="wrap">${table(trades,[["symbol","Symbol"],["entry_date","Entry"],["exit_date","Exit"],["entry_price","Entry px"],["exit_price","Exit px"],["exit_reason","Reason"],["net_pnl","Net P&L","pnl"],["r_multiple","R"]],"No closed trades yet.")}</div>`;
+  document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+}
+
+async function main(){
+  let list=[];
+  try{ list=await (await fetch("strategies.json?t="+Date.now())).json(); }
+  catch(e){ document.getElementById("stamp").innerHTML='<span class="err">strategies.json not found</span>'; return; }
+  DATA=[];
+  for(const s of list){
+    const d={};
+    for(const k of ["account","trades","positions","pending"]) d[k]=await load(s.files[k]);
+    DATA.push({s,d,m:metrics(s,d)});
+  }
+  document.getElementById("grid").innerHTML=DATA.map((x,i)=>card(x.s,x.m,i)).join("");
+  document.getElementById("stamp").textContent="Paper trading only · refreshed "+new Date().toLocaleString("en-IN")+" · tap a card for details";
+  if(DATA.length===1) show(0);
+}
+main();
+</script>
+</body>
+</html>
