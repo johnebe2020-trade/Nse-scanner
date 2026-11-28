@@ -1,0 +1,4 @@
+date,cash,invested_at_cost,open_positions,market_value,equity,realized_pnl_total,closed_trades,pending_orders
+2026-11-25,500000.0,0.0,0,0.0,500000.0,0,0,14
+2026-11-26,405593.91,94123.6,4,93693.8,499287.71,0,0,13
+2026-11-27,261606.01,237680.65,13,236917.84,498523.85,0,0,5
