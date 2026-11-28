@@ -1,0 +1,45 @@
+name: Dashboard
+
+on:
+  workflow_run:
+    workflows: ["Paper Trader"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect dashboard files
+        run: |
+          mkdir site
+          cp dashboard.html site/dashboard.html
+          cp dashboard.html site/index.html
+          cp strategies.json site/
+          for f in paper_account.csv paper_trades.csv paper_positions.csv paper_pending.csv paper_events.csv; do
+            if [ -f "$f" ]; then cp "$f" site/; fi
+          done
+          ls -la site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
