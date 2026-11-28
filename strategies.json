@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Breakout Scanner Plan",
+    "tag": "NSE EQ",
+    "capital": 500000,
+    "files": {
+      "account": "paper_account.csv",
+      "trades": "paper_trades.csv",
+      "positions": "paper_positions.csv",
+      "pending": "paper_pending.csv"
+    }
+  }
+]
