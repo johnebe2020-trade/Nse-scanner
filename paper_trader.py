@@ -570,6 +570,24 @@ def run_engine(data, now):
             print("No candle before START_DATE; nothing to seed.")
             return bk
     todo = [d for d in all_days if d > bk.last_date and d >= start]
+    # Data-completeness guard: a day where most stocks have no candle yet
+    # (late or partial data feed) must NOT be processed, or pending orders
+    # would be wrongly expired. Stop at the first incomplete day and retry
+    # on the next run.
+    cov = {d: 0 for d in all_days}
+    for S in data_S.values():
+        for d in set(S["dates"]):
+            cov[d] += 1
+    recent = sorted(cov.values())[-60:]
+    typical = recent[len(recent) // 2] if recent else 0
+    ok_days = []
+    for d in todo:
+        if typical and cov[d] < 0.8 * typical:
+            print(f"{d:%d-%b-%Y}: only {cov[d]} of ~{typical} stocks have a "
+                  "candle - data incomplete, will retry on the next run")
+            break
+        ok_days.append(d)
+    todo = ok_days
     if not todo:
         print("No new completed trading day to process.")
     for day in todo:
