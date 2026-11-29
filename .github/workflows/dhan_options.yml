@@ -1,0 +1,34 @@
+name: Dhan Options Download
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Calendar days back to download"
+        default: "5"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas requests
+      - run: python dhan_options.py
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DAYS: ${{ inputs.days }}
+      - name: Save data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/*.csv || true
+          git commit -m "Update Nifty option data" || echo "nothing to commit"
+          git push || true
