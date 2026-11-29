@@ -1,8 +1,10 @@
 """Download Nifty weekly option 15-minute candles from Dhan (expired/rolling data)
 and Nifty index 15-minute candles. Saves CSV files in data/ and skips days
 already saved, so you can run it again and again.
-Secrets needed (GitHub repo secrets): DHAN_CLIENT_ID, DHAN_ACCESS_TOKEN
+Secrets needed (GitHub repo secrets): DHAN_CLIENT_ID and the token, which the
+workflow passes in from the DHAN_TOKEN secret.
 Env: DAYS (how many calendar days back, default 5)
+     SPOT_ONLY=1 downloads only the Nifty spot candles
 Series saved for every trading day:
   PE ATM, PE ATM-8 (put hedge), CE ATM, CE ATM+8 (call hedge)"""
 import os
@@ -15,6 +17,7 @@ import requests
 CLIENT_ID = os.environ.get("DHAN_CLIENT_ID", "").strip()
 TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "").strip()
 DAYS = int(os.environ.get("DAYS", "5") or 5)
+SPOT_ONLY = os.environ.get("SPOT_ONLY", "") == "1"
 NIFTY_ID = "13"
 BASE = "https://api.dhan.co/v2"
 OUT_OPT = "data/nifty_options_15m.csv"
@@ -115,7 +118,7 @@ def main():
     day = start
     calls = 0
     while day <= end:
-        if day.weekday() < 5 and f"{day:%Y-%m-%d}" not in done:
+        if day.weekday() < 5 and not SPOT_ONLY and f"{day:%Y-%m-%d}" not in done:
             got = []
             for opt, strike in SERIES:
                 got += fetch_day(day, opt, strike)
@@ -147,6 +150,7 @@ def main():
         sdf = sdf.drop_duplicates(["date", "time"]).sort_values(["date", "time"])
         sdf.to_csv(OUT_SPOT, index=False)
         print(f"Saved {len(sdf)} Nifty spot rows in {OUT_SPOT}")
+        print(sdf.groupby("date").size().describe().to_string())
         print(sdf.tail(3).to_string(index=False))
 
 
