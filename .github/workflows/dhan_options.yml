@@ -23,7 +23,7 @@ jobs:
       - run: python dhan_options.py
         env:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
           DAYS: ${{ inputs.days }}
       - name: Save data
         run: |
