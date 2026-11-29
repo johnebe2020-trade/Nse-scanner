@@ -1,0 +1,34 @@
+name: Dhan Grid
+
+on:
+  workflow_dispatch:
+    inputs:
+      download:
+        description: "1 = download strike window for signal days, empty = count only"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy requests
+      - run: python -u dhan_grid.py
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          DOWNLOAD: ${{ inputs.download }}
+      - name: Save data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/*.csv || true
+          git commit -m "Update Nifty grid data" || echo "nothing to commit"
+          git push || true
