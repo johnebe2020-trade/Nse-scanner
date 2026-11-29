@@ -6,6 +6,9 @@ on:
       days:
         description: "Calendar days back to download"
         default: "5"
+      spot_only:
+        description: "1 = only Nifty spot candles"
+        default: ""
 
 permissions:
   contents: write
