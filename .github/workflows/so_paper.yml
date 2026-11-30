@@ -41,6 +41,7 @@ jobs:
         run: python -u so_paper.py ${{ inputs.mode }}
       - name: Save results
         run: |
+          if ! ls paper_so_*.csv >/dev/null 2>&1; then echo "nothing to save yet"; exit 0; fi
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
           git add paper_so_*.csv
