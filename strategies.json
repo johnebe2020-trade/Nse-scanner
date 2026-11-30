@@ -20,5 +20,16 @@
       "positions": "pdh_positions.csv",
       "pending": "pdh_pending.csv"
     }
+  },
+  {
+    "name": "PDH Options (CE/PE)",
+    "tag": "STOCK OPT",
+    "capital": 500000,
+    "files": {
+      "account": "pdh_opt_account.csv",
+      "trades": "pdh_opt_trades.csv",
+      "positions": "pdh_opt_positions.csv",
+      "pending": "pdh_opt_pending.csv"
+    }
   }
 ]
