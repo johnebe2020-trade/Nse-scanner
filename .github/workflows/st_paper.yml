@@ -1,0 +1,41 @@
+name: Supertrend Paper
+
+on:
+  schedule:
+    - cron: "45,50,55 3 * * 1-5"
+    - cron: "*/5 4-9 * * 1-5"
+    - cron: "0 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto or prep (prep = only test the stock mapping)"
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: st-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy yfinance requests
+      - run: python -u st_paper.py ${{ inputs.mode }}
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
+      - name: Save data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add paper_st_*.csv data/st_state.csv || true
+          git commit -m "Supertrend paper update" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 3; done
