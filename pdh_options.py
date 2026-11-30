@@ -1,0 +1,303 @@
+"""PDH/PDL breakout on stock OPTIONS - LIVE PAPER (no real orders)."""
+import os, csv, io, time, datetime as dt
+import requests
+import pdh_paper as base          # reuses stocks list, Dhan calls, sync
+from pdh_paper import now, log, load, save, post
+
+# ---------- SETTINGS ----------
+SYMBOLS = base.SYMBOLS            # change stocks in pdh_paper.py
+CAPITAL = 500000
+LOTS = 1
+SL_RS = 500                       # first stop: loss in rupees
+T1_RS = 500                       # trailing starts here
+T2_RS = 1000                      # full exit here
+TRAIL_RS = 250                    # stop stays this far below best profit
+MAX_CHASE = 0.003
+SLIP = 0.003                      # 0.3% of premium each side
+CHARGES = 60                      # approx rupees per round trip
+POLL = 5
+SYNC_EVERY = 2 * 60
+START = dt.time(9, 15)
+LAST_ENTRY = dt.time(14, 45)
+SQUARE_OFF = dt.time(15, 15)
+
+base.COLS = COLS = {
+    "pdh_opt_positions.csv": ["id", "stock", "symbol", "secid", "setup",
+                              "entry_date", "entry_time", "fill", "qty", "sl",
+                              "t1p", "t2", "days", "ltp", "best"],
+    "pdh_opt_trades.csv": ["trade_id", "stock", "symbol", "entry_date",
+                           "entry_time", "entry_price", "qty", "exit_date",
+                           "exit_time", "exit_price", "exit_reason",
+                           "gross_pnl", "costs", "net_pnl", "r_multiple"],
+    "pdh_opt_pending.csv": ["symbol", "setup", "entry", "sl", "t1", "t2",
+                            "qty", "ltp"],
+    "pdh_opt_account.csv": base.COLS["pdh_account.csv"],
+}
+
+
+def load_options():
+    txt = requests.get(base.MASTER, timeout=90).text
+    today = str(now().date())
+    out = {s: [] for s in SYMBOLS}
+    for r in csv.DictReader(io.StringIO(txt)):
+        if (r.get("SEM_EXM_EXCH_ID") != "NSE"
+                or r.get("SEM_INSTRUMENT_NAME") != "OPTSTK"):
+            continue
+        s = r["SEM_TRADING_SYMBOL"].split("-")[0]
+        exp = r["SEM_EXPIRY_DATE"][:10]
+        if s in out and exp > today:
+            out[s].append(dict(
+                secid=int(r["SEM_SMST_SECURITY_ID"]), expiry=exp,
+                strike=float(r["SEM_STRIKE_PRICE"]),
+                side=r["SEM_OPTION_TYPE"],
+                lot=int(float(r["SEM_LOT_UNITS"]))))
+    for s, rows in out.items():
+        if not rows:
+            raise RuntimeError(f"No options found for {s}")
+        near = min(r["expiry"] for r in rows)
+        out[s] = [r for r in rows if r["expiry"] == near]
+        log(f"{s}: expiry {near}, lot {out[s][0]['lot']}")
+    return out
+
+
+def levels(sec_id):
+    """(date, high, low) of the previous trading day."""
+    today = now().date()
+    d = post("/charts/historical", {
+        "securityId": str(sec_id), "exchangeSegment": "NSE_EQ",
+        "instrument": "EQUITY", "expiryCode": 0, "oi": False,
+        "fromDate": str(today - dt.timedelta(days=15)),
+        "toDate": str(today)})
+    days = [(dt.datetime.fromtimestamp(t, base.IST).date(),
+             float(h), float(l))
+            for t, h, l in zip(d["timestamp"], d["high"], d["low"])]
+    return max(x for x in days if x[0] < today)
+
+
+def quotes(eq_ids, opt_ids):
+    body = {}
+    if eq_ids:
+        body["NSE_EQ"] = list(eq_ids)
+    if opt_ids:
+        body["NSE_FNO"] = list(opt_ids)
+    data = post("/marketfeed/ohlc", body)["data"]
+    return {int(k): float(v["last_price"])
+            for seg in data.values() for k, v in seg.items()}
+
+
+class Book:
+    def __init__(self):
+        self.pos = load("pdh_opt_positions.csv")
+        for p in self.pos:
+            for k in ("fill", "sl", "t1p", "t2", "ltp", "best"):
+                p[k] = float(p[k])
+            for k in ("id", "qty", "secid"):
+                p[k] = int(p[k])
+        self.trades = load("pdh_opt_trades.csv")
+        self.account = load("pdh_opt_account.csv")
+        self.watch = []
+
+    def realized(self):
+        return sum(float(t["net_pnl"]) for t in self.trades)
+
+    def used(self):
+        return sum(p["fill"] * p["qty"] for p in self.pos)
+
+    def cash(self):
+        return CAPITAL + self.realized() - self.used()
+
+    def traded_today(self, stock):
+        d = str(now().date())
+        return any(r["stock"] == stock and r["entry_date"] == d
+                   for r in self.pos + self.trades)
+
+    def buy(self, stock, opt, price):
+        fill = round(price * (1 + SLIP), 2)
+        qty = opt["lot"] * LOTS
+        if fill * qty > self.cash():
+            log(f"{stock} skipped, not enough cash")
+            return False
+        name = f"{stock} {opt['strike']:g} {opt['side']}"
+        nid = 1 + max([int(t["trade_id"]) for t in self.trades] +
+                      [p["id"] for p in self.pos] + [0])
+        p = dict(id=nid, stock=stock, symbol=name, secid=opt["secid"],
+                 setup="PDH BREAK" if opt["side"] == "CE" else "PDL BREAK",
+                 entry_date=str(now().date()), entry_time=f"{now():%H:%M:%S}",
+                 fill=fill, qty=qty, sl=round(fill - SL_RS / qty, 2),
+                 t1p=round(fill + T1_RS / qty, 2),
+                 t2=round(fill + T2_RS / qty, 2),
+                 days=0, ltp=price, best=price)
+        self.pos.append(p)
+        log(f"BUY {name} {qty} @ {fill} (value Rs {fill * qty:.0f}) "
+            f"SL {p['sl']} T1 {p['t1p']} T2 {p['t2']}")
+        return True
+
+    def manage(self, p, price, t):
+        """Returns True if the position was closed."""
+        p["ltp"] = price
+        p["best"] = max(p["best"], price)
+        reason = None
+        if p["entry_date"] < str(now().date()):
+            reason = "OLD POSITION"
+        elif price <= p["sl"]:
+            reason = "TRAIL STOP" if p["sl"] > p["fill"] else "STOP LOSS"
+        elif price >= p["t2"]:
+            reason = "T2 TARGET"
+        elif t >= SQUARE_OFF:
+            reason = "3:15 EXIT"
+        if reason:
+            self.sell(p, price, reason)
+            return True
+        if price >= p["t1p"] or p["best"] >= p["t1p"]:
+            new = round(p["best"] - TRAIL_RS / p["qty"], 2)
+            if new > p["sl"]:
+                if p["sl"] <= p["fill"]:
+                    log(f"{p['symbol']} T1 reached, trailing on. SL {new}")
+                p["sl"] = new
+        return False
+
+    def sell(self, p, price, reason):
+        px = round(price * (1 - SLIP), 2)
+        gross = (px - p["fill"]) * p["qty"]
+        net = gross - CHARGES
+        self.trades.append(dict(
+            trade_id=p["id"], stock=p["stock"], symbol=p["symbol"],
+            entry_date=p["entry_date"], entry_time=p["entry_time"],
+            entry_price=p["fill"], qty=p["qty"],
+            exit_date=str(now().date()), exit_time=f"{now():%H:%M:%S}",
+            exit_price=px, exit_reason=reason, gross_pnl=round(gross, 2),
+            costs=CHARGES, net_pnl=round(net, 2),
+            r_multiple=round(net / SL_RS, 2)))
+        self.pos.remove(p)
+        log(f"SELL {p['symbol']} @ {px} [{reason}] net Rs {net:.0f}")
+
+    def write(self):
+        mv = sum(p["ltp"] * p["qty"] for p in self.pos)
+        row = dict(date=str(now().date()), cash=round(self.cash(), 2),
+                   invested_at_cost=round(self.used(), 2),
+                   open_positions=len(self.pos), market_value=round(mv, 2),
+                   equity=round(self.cash() + mv, 2),
+                   realized_pnl_total=round(self.realized(), 2),
+                   closed_trades=len(self.trades),
+                   pending_orders=len(self.watch))
+        self.account = [a for a in self.account if a["date"] != row["date"]]
+        self.account.append(row)
+        save("pdh_opt_positions.csv", self.pos)
+        save("pdh_opt_trades.csv", self.trades)
+        save("pdh_opt_pending.csv", self.watch)
+        save("pdh_opt_account.csv", self.account)
+
+
+def main():
+    stop_at = os.getenv("STOP_AT")
+    stop_at = dt.time.fromisoformat(stop_at) if stop_at else None
+    if now().weekday() >= 5 or now().time() >= dt.time(15, 30):
+        log("Market closed. Exit.")
+        return
+
+    ids = base.security_ids()
+    options = load_options()
+    lv = {}
+    for s in SYMBOLS:
+        day, high, low = levels(ids[s])
+        lv[s] = (high, low)
+        log(f"{s}: PDH {high} PDL {low} ({day})")
+        time.sleep(1)
+
+    book = Book()
+    book.write()
+    base.sync()
+    while now().time() < START:
+        time.sleep(5)
+    log("Options watcher started")
+
+    up, down = set(), set()      # stocks ready for a fresh break
+    last_sync = last_beat = time.time()
+    fails = 0
+    while True:
+        t = now().time()
+        if stop_at and t >= stop_at:
+            log("Handing over to next job")
+            break
+        if t >= dt.time(15, 30) and not book.pos:
+            break
+        try:
+            px = quotes([ids[s] for s in SYMBOLS],
+                        [p["secid"] for p in book.pos])
+            fails = 0
+        except Exception as e:
+            fails += 1
+            print("price error:", e, flush=True)
+            if fails >= 30:
+                log("Dhan prices failing continuously. Stopping.")
+                base.sync()
+                raise
+            time.sleep(10)
+            continue
+
+        event = False
+        for p in list(book.pos):                       # exits
+            if px.get(p["secid"], 0) > 0:
+                event |= book.manage(p, px[p["secid"]], t)
+        if t >= dt.time(15, 30):
+            break
+
+        book.watch = []
+        for s in SYMBOLS:                              # entries
+            spot = px.get(ids[s])
+            if not spot or book.traded_today(s) or t >= LAST_ENTRY:
+                continue
+            high, low = lv[s]
+            side = None
+            if spot <= high:
+                up.add(s)
+            elif s in up:
+                if spot <= high * (1 + MAX_CHASE):
+                    side = "CE"
+                else:
+                    up.discard(s)
+            if spot >= low:
+                down.add(s)
+            elif s in down:
+                if spot >= low * (1 - MAX_CHASE):
+                    side = "PE"
+                else:
+                    down.discard(s)
+            if side:
+                opt = min((o for o in options[s] if o["side"] == side),
+                          key=lambda o: abs(o["strike"] - spot))
+                try:
+                    time.sleep(1.2)
+                    price = quotes([], [opt["secid"]]).get(opt["secid"], 0)
+                except Exception as e:
+                    print("option price error:", e, flush=True)
+                    price = 0
+                if price > 0 and book.buy(s, opt, price):
+                    event = True
+                    continue
+            for ok, tag, level in ((s in up, "CE above PDH", high),
+                                   (s in down, "PE below PDL", low)):
+                book.watch.append(dict(
+                    symbol=s, setup=tag if ok else tag + " (no chase)",
+                    entry=level, sl="-", t1="-", t2="-",
+                    qty=options[s][0]["lot"] * LOTS, ltp=spot))
+
+        book.write()
+        if time.time() - last_beat >= 300:
+            last_beat = time.time()
+            print(f"[{now():%H:%M}] " + " | ".join(
+                f"{s} {px.get(ids[s])}" for s in SYMBOLS), flush=True)
+        if event or time.time() - last_sync >= SYNC_EVERY:
+            base.sync()
+            last_sync = time.time()
+        if t >= SQUARE_OFF and not book.pos:
+            break
+        time.sleep(POLL)
+
+    book.write()
+    base.sync()
+    log(f"Done. Total realised net Rs {book.realized():.0f}")
+
+
+if __name__ == "__main__":
+    main()
