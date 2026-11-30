@@ -16,7 +16,7 @@ POLL = 3                          # seconds
 START = dt.time(9, 15)
 LAST_ENTRY = dt.time(14, 45)
 SQUARE_OFF = dt.time(15, 15)
-SYNC_EVERY = 15 * 60              # dashboard refresh when no trade event
+SYNC_EVERY = 2 * 60              # dashboard refresh when no trade event
 
 IST = ZoneInfo("Asia/Kolkata")
 API = "https://api.dhan.co/v2"
