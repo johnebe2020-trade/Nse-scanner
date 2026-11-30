@@ -1,16 +1,15 @@
-**4of4 Scan 28-Nov-26 01:08 IST | ACTIVE 2 | EXIT 2 | WATCH 5 | ERR 26 | scanned 350**
+**4of4 Scan 01-Dec-26 05:11 IST | ACTIVE 2 | EXIT 1 | WATCH 5 | ERR 26 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
-| ACTIVE | BAFNAPH | HEALTH CARE | 74.2 | 532.60 | 26-Nov-26 | 4/4 OK |
-| ACTIVE | MILKYMIST | FMCG | 74.6 | 357.35 | 26-Nov-26 | 4/4 OK |
-| EXIT | DABUR | FMCG | 65.6 | 418.50 | 26-Nov-26 | FAIL RSI R1 |
-| EXIT | HCL-INSYS | IT | 68.8 | 11.48 | 26-Nov-26 | FAIL RSI R1 |
-| WATCH | ABDL | FMCG | 73.6 | 820.30 | - | 3/4 NEED BB +2.5% |
-| WATCH | DHAMPURSUG | FMCG | 58.6 | 180.01 | - | 3/4 NEED RSI +11.4pt |
-| WATCH | DPSCLTD | ENERGY | 71.2 | 7.80 | - | 3/4 NEED R1 +1.7% |
-| WATCH | RAMCOSYS | IT | 61.2 | 575.15 | - | 3/4 NEED RSI +8.8pt |
-| WATCH | SUNTECK | AI | 77.2 | 328.80 | - | 3/4 NEED BB +0.9% |
+| ACTIVE | BAFNAPH | HEALTH CARE | 78.1 | 559.20 | 26-Nov-26 | 4/4 OK |
+| ACTIVE | DPSCLTD | ENERGY | 74.6 | 8.10 | 27-Nov-26 | 4/4 OK |
+| EXIT | MILKYMIST | FMCG | 75.2 | 359.75 | 27-Nov-26 | FAIL R1 |
+| WATCH | ABDL | FMCG | 76.5 | 838.00 | - | 3/4 NEED BB +1.7% |
+| WATCH | ANGELONE | BANK | 72.3 | 376.00 | - | 3/4 NEED BB +0.9% |
+| WATCH | DHAMPURSUG | FMCG | 66.5 | 195.46 | - | 3/4 NEED RSI +3.5pt |
+| WATCH | STEAMHOUSE | CHEMICAL | 74.3 | 174.41 | - | 3/4 NEED BB +1.2% |
+| WATCH | TSFINV | BANK | 68.3 | 449.30 | - | 3/4 NEED RSI +1.7pt |
 | ERR | AMBAAUTO | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | ANZEN | ENERGY/AI | - | - | - | E1 INVALID SYMBOL |
 | ERR | AVIENCE | HEALTH CARE | - | - | - | E1 INVALID SYMBOL |
