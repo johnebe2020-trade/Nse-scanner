@@ -9,5 +9,16 @@
       "positions": "paper_positions.csv",
       "pending": "paper_pending.csv"
     }
+  },
+  {
+    "name": "PDH Breakout (4 stocks)",
+    "tag": "NSE INTRADAY",
+    "capital": 500000,
+    "files": {
+      "account": "pdh_account.csv",
+      "trades": "pdh_trades.csv",
+      "positions": "pdh_positions.csv",
+      "pending": "pdh_pending.csv"
+    }
   }
 ]
