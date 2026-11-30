@@ -31,5 +31,15 @@
       "positions": "pdh_opt_positions.csv",
       "pending": "pdh_opt_pending.csv"
     }
-  }
-]
+  },
+  {
+    "name": "Supertrend Daily (all NSE EQ)",
+    "tag": "NSE EQ",
+    "capital": 250000,
+    "files": {
+      "account": "paper_st_account.csv",
+      "trades": "paper_st_trades.csv",
+      "positions": "paper_st_positions.csv",
+      "pending": "paper_st_pending.csv"
+    }
+    ]
