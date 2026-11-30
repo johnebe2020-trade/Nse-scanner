@@ -1,1 +1,9 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
+HDFCBANK,CE above PDH (no chase),866.25,-,-,-,650,867.75
+HDFCBANK,PE below PDL,855.3,-,-,-,650,867.75
+RELIANCE,CE above PDH,1398.0,-,-,-,500,1380.8
+RELIANCE,PE below PDL,1373.1,-,-,-,500,1380.8
+APOLLOHOSP,CE above PDH,9302.5,-,-,-,125,9093.5
+APOLLOHOSP,PE below PDL (no chase),9111.5,-,-,-,125,9093.5
+BRITANNIA,CE above PDH,5190.0,-,-,-,125,5090.0
+BRITANNIA,PE below PDL,5045.3,-,-,-,125,5090.0
