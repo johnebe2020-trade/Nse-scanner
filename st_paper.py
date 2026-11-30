@@ -1,10 +1,11 @@
 """Supertrend (10, 3) daily paper trader, all NSE EQ stocks from EQUITY_L.csv, live prices from Dhan.
 PAPER ONLY - no real orders.
 RULES
-  BUY  immediately when a stock's daily Supertrend turns green (computed live: yesterday's
-       final bands + today's high/low and the current price as today's close)
-  SELL immediately when the Supertrend turns red, or when the price falls 2% below the buy price
-       (stop loss), whichever happens first
+  BUY  when a stock's daily Supertrend is green AT THE CLOSE (checked from 15:20 IST: yesterday's
+       final bands + today's high/low and the current price as today's close). An intraday flip
+       that reverses before the close is ignored, so it matches the daily chart.
+  SELL when the Supertrend is red at the close (same 15:20 check), or at any time during the day
+       when the price falls 2% below the buy price (stop loss, stays live all day)
   After a stop loss there is no new buy in that stock until the Supertrend has turned red and
   green again (the rule only fires on a turn to green). One buy per stock per day.
 SIZING (my assumption, change at the top): Rs 10,000 per position, max 25 open positions,
@@ -32,6 +33,7 @@ ST_PERIOD, ST_MULT = 10, 3.0
 MIN_PRICE = 20
 MIN_AVG_VOL = 100000
 LATE_PCT = 0.03
+CLOSE_HOUR, CLOSE_MIN = 15, 20   # Supertrend buy / sell decisions are taken only from this time
 SLIP_PCT = 0.0005
 COST_PCT = 0.0025
 DP_CHARGE = 15
@@ -309,6 +311,10 @@ def live():
         print(f"Looks like a market holiday ({same}/{tot} stocks unchanged) - skipping.")
         return
     stamp = f"{now:%H:%M}"
+    closing = (now >= now.replace(hour=CLOSE_HOUR, minute=CLOSE_MIN, second=0, microsecond=0)
+               or os.environ.get("CLOSE_MODE") == "1")
+    if not closing:
+        print("Before 15:20 - only stop losses are checked; Supertrend buys/sells wait for the close.")
     realized = float(pd.to_numeric(trd["net_pnl"], errors="coerce").fillna(0).sum())
     cash = CAPITAL + realized - float((pd.to_numeric(pos["qty"], errors="coerce") *
                                        pd.to_numeric(pos["fill"], errors="coerce")).fillna(0).sum())
@@ -330,7 +336,7 @@ def live():
         ltp, o, h, l, pcl = v
         up, fu, fl = st_live(s0.last_close, s0.atr, s0.fu, s0.fl, bool(s0.up), h, l, ltp)
         sl = float(r["sl"])
-        why = "SL" if ltp <= sl else ("ST_RED" if not up else None)
+        why = "SL" if ltp <= sl else ("ST_RED" if (closing and not up) else None)
         if why:
             qty = int(r["qty"])
             fill = float(r["fill"])
@@ -357,14 +363,14 @@ def live():
             r["days"] = (now.date() - datetime.strptime(str(r["entry_date"]), "%Y-%m-%d").date()).days + 1
             r["open_pnl"] = round((ltp - float(r["fill"])) * int(r["qty"]), 2)
             keep.append(r)
-    # ---- entries
+    # ---- entries (only from 15:20, so the daily colour is the closing colour)
     held_syms = {str(r["symbol"]) for r in keep}
     traded_today = {str(x) for x in trd.loc[trd["entry_date"].astype(str) == today, "symbol"]} | \
                    {t["symbol"] for t in new_trades} | \
                    {str(r["symbol"]) for r in keep if str(r["entry_date"]) == today}
     cands = []
     skipped_mismatch = late = 0
-    for r in st.itertuples():
+    for r in (st.itertuples() if closing else []):
         if r.up == 1 or r.symbol in held_syms or r.symbol in traded_today:
             continue
         v = q.get(int(r.sec_id))
