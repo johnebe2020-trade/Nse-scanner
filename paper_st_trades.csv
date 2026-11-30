@@ -1,1 +1,2 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,exit_date,exit_time,exit_qty,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after
+1,PANAMAPET,SUPERTREND,-,2026-11-30,2026-11-30,12:19,457.83,21,9614.43,448.67,,,2026-11-30,13:50,21,449.97,ST_RED,1,-164.96,39.04,-203.99,-2.12,-1.06,211618.72
