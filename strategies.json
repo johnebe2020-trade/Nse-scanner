@@ -42,5 +42,16 @@
       "positions": "paper_st_positions.csv",
       "pending": "paper_st_pending.csv"
     }
+  },
+    {
+    "name": "Stock Options (BB+ST+R1+RSI)",
+    "tag": "STOCK OPT",
+    "capital": 250000,
+    "files": {
+      "account": "paper_so_account.csv",
+      "trades": "paper_so_trades.csv",
+      "positions": "paper_so_positions.csv",
+      "pending": "paper_so_pending.csv"
+    }
   }
 ]
