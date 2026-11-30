@@ -1,0 +1,52 @@
+name: Stock Options Paper
+
+on:
+  schedule:
+    - cron: "2,17,32,47 4-9 * * 1-5"
+    - cron: "2 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = trade, check = test the setup only"
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: so-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Today's date (IST)
+        id: d
+        run: echo "d=$(TZ=Asia/Kolkata date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Contract list cache
+        uses: actions/cache@v4
+        with:
+          path: data/so_universe.csv
+          key: so-uni-${{ steps.d.outputs.d }}
+      - run: pip install pandas numpy requests
+      - name: Run
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
+        run: python -u so_paper.py ${{ inputs.mode }}
+      - name: Save results
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add paper_so_*.csv
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "stock options paper update"
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            sleep 5
+          done
