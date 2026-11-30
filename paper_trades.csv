@@ -1,1 +1,4 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,leg1_date,leg1_time,leg1_qty,leg1_price,exit_date,exit_time,exit_qty,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after
+17,NECCLTD,RISKY,EXTENDED 3 GREEN,2026-11-27,2026-11-30,10:15,26.4,1538,40623.5,25.95,27.05,27.75,,,,,2026-11-30,09:15,1538,25.95,SL,1,-732.36,116.56,-848.92,-2.09,-1.23,217177.09
+18,UTTAMSUGAR,RISKY,ST DOWN,2026-11-27,2026-11-30,09:15,395.6,37,14644.52,377.85,422.2,448.85,,,,,2026-11-30,12:05,37,377.85,SL,1,-671.06,51.61,-722.67,-4.93,-1.1,216454.42
+1,HEROMOTOCO,ACTIVE,-,2026-11-25,2026-11-26,09:15,5780.0,6,34697.34,5548.9,6084.15,6405.3,,,,,2026-11-30,11:45,6,5548.9,SL,3,-1420.59,101.74,-1522.33,-4.39,-1.1,249716.17
