@@ -1,10 +1,13 @@
 """PDH breakout - LIVE PAPER trade (no real orders)."""
-import os, csv, io, time, subprocess, datetime as dt
+import os, csv, io, json, time, subprocess, datetime as dt
 from zoneinfo import ZoneInfo
 import requests
 
 # ---------- SETTINGS ----------
-SYMBOLS = ["HDFCBANK", "RELIANCE", "APOLLOHOSP", "BRITANNIA"]
+FALLBACK = ["HDFCBANK", "RELIANCE", "APOLLOHOSP", "BRITANNIA"]   # used only if the F&O list cannot be built
+SYMBOLS = list(FALLBACK)         # filled with ALL F&O stocks at start (setup_symbols)
+NEAR = 0.01                      # dashboard waiting-list: only stocks within 1% of the trigger
+MIN_FILL = 0.5                   # skip a buy if cash allows less than 50% of the planned size
 CAPITAL = 500000
 TARGET_RS = 2000                  # approx gross profit at target
 SL_PCT = 0.008                    # stop 0.8% below entry
@@ -24,6 +27,8 @@ MASTER = "https://images.dhan.co/api-data/api-scrip-master.csv"
 CID = os.environ["DHAN_CLIENT_ID"].strip()
 HDR = {"access-token": os.environ["DHAN_TOKEN"].strip(), "client-id": CID,
        "Content-Type": "application/json", "Accept": "application/json"}
+
+EXTRA_FILES = ["pdh_levels.json"]   # committed too, so the 2nd job reuses the levels
 
 COLS = {
     "pdh_positions.csv": ["id", "symbol", "setup", "entry_date", "entry_time",
@@ -86,34 +91,105 @@ def post(path, body, tries=4):
     raise RuntimeError(f"Dhan {path}: {err}")
 
 
+_MASTER = {}
+
+
+def master_text():
+    if "t" not in _MASTER:
+        _MASTER["t"] = requests.get(MASTER, timeout=120).text
+    return _MASTER["t"]
+
+
+def fno_symbols():
+    """Every stock that has options (= the F&O list), from the Dhan master."""
+    names = set()
+    for r in csv.DictReader(io.StringIO(master_text())):
+        if (r.get("SEM_EXM_EXCH_ID") == "NSE"
+                and r.get("SEM_INSTRUMENT_NAME") == "OPTSTK"):
+            parts = r.get("SEM_TRADING_SYMBOL", "").split("-")
+            if len(parts) >= 4:                    # NAME-Dec2026-1300-CE
+                names.add("-".join(parts[:-3]))    # keeps names like BAJAJ-AUTO
+    return sorted(names)
+
+
+def setup_symbols():
+    env = os.getenv("PDH_SYMBOLS")                 # optional manual override
+    if env:
+        syms = [x.strip().upper() for x in env.split(",") if x.strip()]
+    else:
+        syms = fno_symbols()
+        if len(syms) < 50:
+            log(f"F&O list looks wrong ({len(syms)} found). Using the original 4 stocks.")
+            syms = list(FALLBACK)
+    SYMBOLS[:] = syms
+    print(f"Universe: {len(SYMBOLS)} stocks", flush=True)
+
+
 def security_ids():
-    txt = requests.get(MASTER, timeout=90).text
     ids = {}
-    for r in csv.DictReader(io.StringIO(txt)):
+    want = set(SYMBOLS)
+    for r in csv.DictReader(io.StringIO(master_text())):
         if (r.get("SEM_EXM_EXCH_ID") == "NSE" and r.get("SEM_SEGMENT") == "E"
                 and r.get("SEM_SERIES") == "EQ"
-                and r.get("SEM_TRADING_SYMBOL") in SYMBOLS):
+                and r.get("SEM_TRADING_SYMBOL") in want):
             ids[r["SEM_TRADING_SYMBOL"]] = int(r["SEM_SMST_SECURITY_ID"])
-    missing = set(SYMBOLS) - set(ids)
+    missing = sorted(want - set(ids))
     if missing:
-        raise RuntimeError(f"Security ID not found: {missing}")
+        print(f"No equity security id for {len(missing)} stocks, skipped: {missing}", flush=True)
+    SYMBOLS[:] = [s for s in SYMBOLS if s in ids]
+    if not SYMBOLS:
+        raise RuntimeError("No stocks left to trade")
     return ids
 
 
 def previous_day(sec_id):
-    """(date, high) of the last completed daily candle."""
+    """(date, high, low) of the last completed daily candle."""
     today = now().date()
     d = post("/charts/historical", {
         "securityId": str(sec_id), "exchangeSegment": "NSE_EQ",
         "instrument": "EQUITY", "expiryCode": 0, "oi": False,
         "fromDate": str(today - dt.timedelta(days=15)),
         "toDate": str(today)})
-    days = [(dt.datetime.fromtimestamp(t, IST).date(), float(h))
-            for t, h in zip(d["timestamp"], d["high"])]
+    days = [(dt.datetime.fromtimestamp(t, IST).date(), float(h), float(l))
+            for t, h, l in zip(d["timestamp"], d["high"], d["low"])]
     days = [x for x in days if x[0] < today]
     if not days:
         raise RuntimeError(f"No daily candles for {sec_id}")
     return max(days)
+
+
+def get_levels(ids, cache):
+    """{symbol: (PDH, PDL)}. Cached per day so the 2nd job starts instantly."""
+    today = str(now().date())
+    old = {}
+    if os.path.exists(cache):
+        try:
+            with open(cache) as f:
+                j = json.load(f)
+            if j.get("date") == today:
+                old = j.get("levels", {})
+        except Exception:
+            old = {}
+    out = {}
+    for s in list(SYMBOLS):
+        if s in old:
+            out[s] = tuple(old[s])
+            continue
+        try:
+            _, high, low = previous_day(ids[s])
+            out[s] = (high, low)
+        except Exception as e:
+            if "HTTP 401" in str(e) or "HTTP 403" in str(e):
+                raise                              # token problem: stop, do not skip
+            print(f"{s}: no levels ({e}). Skipped.", flush=True)
+        time.sleep(0.35)
+    if not out:
+        raise RuntimeError("No levels fetched for any stock")
+    SYMBOLS[:] = [s for s in SYMBOLS if s in out]
+    with open(cache, "w") as f:
+        json.dump(dict(date=today, levels={k: list(v) for k, v in out.items()}), f)
+    log(f"Levels ready for {len(SYMBOLS)} stocks")
+    return out
 
 
 def live_prices(ids):
@@ -131,7 +207,7 @@ def sync():
     def run(*cmd):
         return subprocess.run(cmd, capture_output=True, text=True)
 
-    run("git", "add", *COLS)
+    run("git", "add", *COLS, *[f for f in EXTRA_FILES if os.path.exists(f)])
     if run("git", "diff", "--cached", "--quiet").returncode == 0:
         return
     run("git", "commit", "-m", "pdh paper update")
@@ -156,6 +232,7 @@ class Book:
         self.trades = load("pdh_trades.csv")
         self.account = load("pdh_account.csv")
         self.watch = []
+        self.blocked = {}      # symbol -> cash when it was skipped
 
     def realized(self):
         return sum(float(t["net_pnl"]) for t in self.trades)
@@ -171,13 +248,19 @@ class Book:
         return any(r["symbol"] == sym and r["entry_date"] == d
                    for r in self.pos + self.trades)
 
+    def can_try(self, sym):
+        return sym not in self.blocked or self.cash() > self.blocked[sym] + 1
+
     def buy(self, sym, price, pdh):
         fill = round(price * (1 + SLIP), 2)
-        qty = min(max(1, round(TARGET_RS / (fill * TGT_PCT))),
-                  int(self.cash() // fill))
-        if qty < 1:
-            log(f"{sym} skipped, not enough cash")
+        want = max(1, round(TARGET_RS / (fill * TGT_PCT)))
+        qty = min(want, int(self.cash() // fill))
+        if qty < 1 or qty < want * MIN_FILL:
+            if sym not in self.blocked:
+                log(f"{sym} skipped, not enough cash")
+            self.blocked[sym] = self.cash()
             return False
+        self.blocked.pop(sym, None)
         nid = 1 + max([int(t["trade_id"]) for t in self.trades] +
                       [p["id"] for p in self.pos] + [0])
         tgt = round(fill * (1 + TGT_PCT), 2)
@@ -232,13 +315,9 @@ def main():
         log("Market closed. Run again before 3:15 PM on a trading day.")
         return
 
+    setup_symbols()
     ids = security_ids()
-    pdh = {}
-    for s in SYMBOLS:
-        day, high = previous_day(ids[s])
-        pdh[s] = high
-        log(f"{s}: PDH {high} ({day})")
-        time.sleep(0.5)
+    pdh = {s: v[0] for s, v in get_levels(ids, "pdh_levels.json").items()}
 
     book = Book()
     book.write()
@@ -299,6 +378,8 @@ def main():
             if price is None or book.traded_today(s) or t >= LAST_ENTRY:
                 continue
             level = pdh[s]
+            if not book.can_try(s):
+                continue
             if price <= level:
                 armed.add(s)
             elif s in armed:
@@ -308,10 +389,11 @@ def main():
                         continue
                 else:
                     armed.discard(s)
-                    log(f"{s} jumped too far above PDH ({price}). Waiting.")
+                    print(f"{s} jumped too far above PDH ({price}). Waiting.", flush=True)
             elif s not in noted:
                 noted.add(s)
-                log(f"{s} already above PDH ({price}). No chase.")
+            if abs(price / level - 1) > NEAR:
+                continue
             tgt = level * (1 + TGT_PCT)
             book.watch.append(dict(
                 symbol=s, setup="WAIT" if s in armed else "ABOVE PDH",
@@ -322,8 +404,9 @@ def main():
         book.write()
         if time.time() - last_beat >= 300:
             last_beat = time.time()
-            print(f"[{now():%H:%M}] " + " | ".join(
-                f"{s} {px.get(s)}/{pdh[s]}" for s in SYMBOLS), flush=True)
+            print(f"[{now():%H:%M}] watching {len(SYMBOLS)} | armed {len(armed)} | "
+                  f"above PDH at start {len(noted)} | open {len(book.pos)} | "
+                  f"near trigger {len(book.watch)}", flush=True)
         if event or time.time() - last_sync >= SYNC_EVERY:
             sync()
             last_sync = time.time()
