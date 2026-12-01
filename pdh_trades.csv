@@ -1,1 +1,2 @@
 trade_id,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple
+1,HDFCBANK,2026-11-30,09:15:24,866.77,144,2026-12-01,09:46:28,863.18,OLD POSITION,-516.96,74.89,-591.85,-0.59
