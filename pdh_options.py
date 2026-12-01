@@ -26,11 +26,13 @@ SQUARE_OFF = dt.time(15, 15)
 base.COLS = COLS = {
     "pdh_opt_positions.csv": ["id", "stock", "symbol", "secid", "setup",
                               "entry_date", "entry_time", "fill", "qty", "sl",
-                              "t1p", "t2", "days", "ltp", "best"],
+                              "t1p", "t2", "days", "ltp", "best", "worst",
+                              "best_time"],
     "pdh_opt_trades.csv": ["trade_id", "stock", "symbol", "entry_date",
                            "entry_time", "entry_price", "qty", "exit_date",
                            "exit_time", "exit_price", "exit_reason",
-                           "gross_pnl", "costs", "net_pnl", "r_multiple"],
+                           "gross_pnl", "costs", "net_pnl", "r_multiple",
+                           "best", "worst", "mfe_pct", "mae_pct", "best_time"],
     "pdh_opt_pending.csv": ["symbol", "setup", "entry", "sl", "t1", "t2",
                             "qty", "ltp"],
     "pdh_opt_account.csv": base.COLS["pdh_account.csv"],
@@ -81,6 +83,8 @@ class Book:
         for p in self.pos:
             for k in ("fill", "sl", "t1p", "t2", "ltp", "best"):
                 p[k] = float(p[k])
+            p["worst"] = float(p.get("worst") or p["ltp"])    # old rows had no worst
+            p["best_time"] = p.get("best_time") or ""
             for k in ("id", "qty", "secid"):
                 p[k] = int(p[k])
         self.trades = load("pdh_opt_trades.csv")
@@ -123,7 +127,8 @@ class Book:
                  fill=fill, qty=qty, sl=round(fill - SL_RS / qty, 2),
                  t1p=round(fill + T1_RS / qty, 2),
                  t2=round(fill + T2_RS / qty, 2),
-                 days=0, ltp=price, best=price)
+                 days=0, ltp=price, best=price, worst=price,
+                 best_time=f"{now():%H:%M:%S}")
         self.pos.append(p)
         log(f"BUY {name} {qty} @ {fill} (value Rs {fill * qty:.0f}) "
             f"SL {p['sl']} T1 {p['t1p']} T2 {p['t2']}")
@@ -132,7 +137,9 @@ class Book:
     def manage(self, p, price, t):
         """Returns True if the position was closed."""
         p["ltp"] = price
-        p["best"] = max(p["best"], price)
+        if price > p["best"]:
+            p["best"], p["best_time"] = price, f"{now():%H:%M:%S}"
+        p["worst"] = min(p["worst"], price)
         reason = None
         if p["entry_date"] < str(now().date()):
             reason = "OLD POSITION"
@@ -164,7 +171,11 @@ class Book:
             exit_date=str(now().date()), exit_time=f"{now():%H:%M:%S}",
             exit_price=px, exit_reason=reason, gross_pnl=round(gross, 2),
             costs=CHARGES, net_pnl=round(net, 2),
-            r_multiple=round(net / SL_RS, 2)))
+            r_multiple=round(net / SL_RS, 2),
+            best=p["best"], worst=p["worst"],
+            mfe_pct=round(p["best"] / p["fill"] - 1, 4),
+            mae_pct=round(p["worst"] / p["fill"] - 1, 4),
+            best_time=p["best_time"]))
         self.pos.remove(p)
         log(f"SELL {p['symbol']} @ {px} [{reason}] net Rs {net:.0f}")
 
