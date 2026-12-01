@@ -5,7 +5,9 @@ import pdh_paper as base          # reuses stocks list, Dhan calls, sync
 from pdh_paper import now, log, load, save, post
 
 # ---------- SETTINGS ----------
-SYMBOLS = base.SYMBOLS            # change stocks in pdh_paper.py
+SYMBOLS = base.SYMBOLS            # all F&O stocks, built in pdh_paper.py
+NEAR = base.NEAR
+base.EXTRA_FILES.append("pdh_opt_levels.json")
 CAPITAL = 500000
 LOTS = 1
 SL_RS = 500                       # first stop: loss in rupees
@@ -36,14 +38,14 @@ base.COLS = COLS = {
 
 
 def load_options():
-    txt = requests.get(base.MASTER, timeout=90).text
     today = str(now().date())
     out = {s: [] for s in SYMBOLS}
-    for r in csv.DictReader(io.StringIO(txt)):
+    for r in csv.DictReader(io.StringIO(base.master_text())):
         if (r.get("SEM_EXM_EXCH_ID") != "NSE"
                 or r.get("SEM_INSTRUMENT_NAME") != "OPTSTK"):
             continue
-        s = r["SEM_TRADING_SYMBOL"].split("-")[0]
+        parts = r["SEM_TRADING_SYMBOL"].split("-")
+        s = "-".join(parts[:-3]) if len(parts) >= 4 else parts[0]
         exp = r["SEM_EXPIRY_DATE"][:10]
         if s in out and exp > today:
             out[s].append(dict(
@@ -51,27 +53,15 @@ def load_options():
                 strike=float(r["SEM_STRIKE_PRICE"]),
                 side=r["SEM_OPTION_TYPE"],
                 lot=int(float(r["SEM_LOT_UNITS"]))))
+    res = {}
     for s, rows in out.items():
         if not rows:
-            raise RuntimeError(f"No options found for {s}")
+            print(f"{s}: no options found. Skipped.", flush=True)
+            continue
         near = min(r["expiry"] for r in rows)
-        out[s] = [r for r in rows if r["expiry"] == near]
-        log(f"{s}: expiry {near}, lot {out[s][0]['lot']}")
-    return out
-
-
-def levels(sec_id):
-    """(date, high, low) of the previous trading day."""
-    today = now().date()
-    d = post("/charts/historical", {
-        "securityId": str(sec_id), "exchangeSegment": "NSE_EQ",
-        "instrument": "EQUITY", "expiryCode": 0, "oi": False,
-        "fromDate": str(today - dt.timedelta(days=15)),
-        "toDate": str(today)})
-    days = [(dt.datetime.fromtimestamp(t, base.IST).date(),
-             float(h), float(l))
-            for t, h, l in zip(d["timestamp"], d["high"], d["low"])]
-    return max(x for x in days if x[0] < today)
+        res[s] = [r for r in rows if r["expiry"] == near]
+    log(f"Options loaded for {len(res)} stocks")
+    return res
 
 
 def quotes(eq_ids, opt_ids):
@@ -96,6 +86,7 @@ class Book:
         self.trades = load("pdh_opt_trades.csv")
         self.account = load("pdh_opt_account.csv")
         self.watch = []
+        self.blocked = {}      # stock -> cash when it was skipped
 
     def realized(self):
         return sum(float(t["net_pnl"]) for t in self.trades)
@@ -111,12 +102,18 @@ class Book:
         return any(r["stock"] == stock and r["entry_date"] == d
                    for r in self.pos + self.trades)
 
+    def can_try(self, stock):
+        return stock not in self.blocked or self.cash() > self.blocked[stock] + 1
+
     def buy(self, stock, opt, price):
         fill = round(price * (1 + SLIP), 2)
         qty = opt["lot"] * LOTS
         if fill * qty > self.cash():
-            log(f"{stock} skipped, not enough cash")
+            if stock not in self.blocked:
+                log(f"{stock} skipped, not enough cash")
+            self.blocked[stock] = self.cash()
             return False
+        self.blocked.pop(stock, None)
         name = f"{stock} {opt['strike']:g} {opt['side']}"
         nid = 1 + max([int(t["trade_id"]) for t in self.trades] +
                       [p["id"] for p in self.pos] + [0])
@@ -195,14 +192,11 @@ def main():
         log("Market closed. Exit.")
         return
 
+    base.setup_symbols()
     ids = base.security_ids()
     options = load_options()
-    lv = {}
-    for s in SYMBOLS:
-        day, high, low = levels(ids[s])
-        lv[s] = (high, low)
-        log(f"{s}: PDH {high} PDL {low} ({day})")
-        time.sleep(1)
+    SYMBOLS[:] = [s for s in SYMBOLS if s in options]
+    lv = base.get_levels(ids, "pdh_opt_levels.json")
 
     book = Book()
     book.write()
@@ -263,6 +257,8 @@ def main():
                     side = "PE"
                 else:
                     down.discard(s)
+            if side and not book.can_try(s):
+                side = None
             if side:
                 opt = min((o for o in options[s] if o["side"] == side),
                           key=lambda o: abs(o["strike"] - spot))
@@ -277,6 +273,8 @@ def main():
                     continue
             for ok, tag, level in ((s in up, "CE above PDH", high),
                                    (s in down, "PE below PDL", low)):
+                if abs(spot / level - 1) > NEAR:
+                    continue
                 book.watch.append(dict(
                     symbol=s, setup=tag if ok else tag + " (no chase)",
                     entry=level, sl="-", t1="-", t2="-",
@@ -285,8 +283,9 @@ def main():
         book.write()
         if time.time() - last_beat >= 300:
             last_beat = time.time()
-            print(f"[{now():%H:%M}] " + " | ".join(
-                f"{s} {px.get(ids[s])}" for s in SYMBOLS), flush=True)
+            print(f"[{now():%H:%M}] watching {len(SYMBOLS)} | CE-ready {len(up)} | "
+                  f"PE-ready {len(down)} | open {len(book.pos)} | "
+                  f"near trigger {len(book.watch)}", flush=True)
         if event or time.time() - last_sync >= SYNC_EVERY:
             base.sync()
             last_sync = time.time()
