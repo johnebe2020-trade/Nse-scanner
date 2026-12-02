@@ -1,4 +1,4 @@
-"""Stock options paper trader (15-minute signals on F&O stocks, ATM CE / PE, 2 lots, carried overnight).
+"""Stock options paper trader (15-minute signals on F&O stocks, ATM CE / PE, intraday with stop loss).
 PAPER ONLY - no real orders.
 RULES (checked on every completed 15-minute candle of the stock)
   BUY CE  when ALL four are true on the candle:
@@ -9,10 +9,16 @@ RULES (checked on every completed 15-minute candle of the stock)
   BUY PE  the mirror: close below Supertrend (red), below S1 (2*P - high), below the lower
           Bollinger band, RSI below 30
   Strike: ATM (nearest to the stock's price), nearest monthly expiry that has at least 3 days left.
-  EXIT:   CE is sold when the stock's 15-minute Supertrend turns red, PE when it turns green.
-          Positions are carried overnight. Safety exit on the expiry day from 15:00.
-  One position per stock, one entry per stock per day. 2 lots per trade.
-Sizing: capital Rs 2,50,000, max 10 open positions, one position never above 20% of capital.
+  EXIT (first one that happens):
+          1) STOP: premium falls 30% below your fill (initial stop). The stop then moves up as the
+             premium rises:  +10% gain -> stop at entry price,  +20% -> entry + costs,
+             +50% -> stop at +25%,  +75% -> +50% ... (every extra 25% moves it up one 25% step)
+          2) Supertrend turns red (CE) / green (PE) on the stock's 15-minute chart
+          3) 15:15 square-off (no overnight carry; set CARRY_OVERNIGHT = True to carry again)
+          4) Expiry day safety exit from 15:00
+  One position per stock, one entry per stock per day. 2 lots per trade (1 lot if 2 lots would
+  cost more than the per-position cap).
+Sizing: capital Rs 2,50,000, max 3 open positions, each position at most Rs 30,000 of premium.
 Run:  python so_paper.py            (build the contract list if needed, then trade)
       python so_paper.py check      (test only: contracts, one stock's candles, one option quote)
 Secrets as env: DHAN_CLIENT_ID, DHAN_ACCESS_TOKEN
@@ -28,14 +34,20 @@ import pandas as pd
 # ---------------- SETTINGS ----------------
 CAPITAL = 250000
 LOTS = 2
-MAX_POSITIONS = 10
-MAX_POS_PCT = 0.20
+MAX_POSITIONS = 3
+MAX_POS_VALUE = 30000        # premium paid per position never above this (falls back to 1 lot)
+SL_PCT = 0.30                # initial stop: premium 30% below fill
+BE_AT = 0.10                 # +10% gain: stop moves to entry price
+COST_AT = 0.20               # +20% gain: stop moves to entry + costs
+STEP = 0.25                  # from +50% gain: stop = (gain - 25%) in 25% steps
+CARRY_OVERNIGHT = False      # False = square off everything at EOD_EXIT_FROM
+EOD_EXIT_FROM = "15:15"
 MIN_PREMIUM = 3.0            # skip options priced below this
 MIN_DTE = 3                  # nearest expiry with at least this many days left
 ST_PERIOD, ST_MULT = 10, 3.0
 BB_LEN, BB_MULT = 20, 2.0
 RSI_LEN, RSI_HI, RSI_LO = 14, 70.0, 30.0
-ENTRY_FROM, ENTRY_TO = "09:30", "15:15"   # candle CLOSE times allowed for entries
+ENTRY_FROM, ENTRY_TO = "09:30", "14:30"   # candle CLOSE times allowed for entries
 EXPIRY_EXIT_FROM = "15:00"
 MAX_BAR_AGE_MIN = 25          # a signal candle older than this is ignored (late run)
 BAR_MIN = 15
@@ -56,11 +68,12 @@ CID = os.environ.get("DHAN_CLIENT_ID", "").strip()
 TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "").strip()
 
 POS_COLS = ["id", "symbol", "setup", "flags", "signal_date", "entry_date", "entry_time", "fill",
-            "qty", "sl", "sl0", "t1p", "t2", "days", "last_price", "st_line", "open_pnl", "sec_id"]
+            "qty", "sl", "sl0", "t1p", "t2", "days", "last_price", "st_line", "open_pnl", "sec_id",
+            "best", "worst"]
 TRD_COLS = ["trade_id", "symbol", "setup", "flags", "signal_date", "entry_date", "entry_time",
             "entry_price", "qty", "invested", "stop_loss", "target1", "target2", "exit_date",
             "exit_time", "exit_qty", "exit_price", "exit_reason", "days_held", "gross_pnl", "costs",
-            "net_pnl", "net_pct", "r_multiple", "cash_after"]
+            "net_pnl", "net_pct", "r_multiple", "cash_after", "best", "worst", "mfe_pct", "mae_pct"]
 ACC_COLS = ["date", "cash", "invested_at_cost", "open_positions", "market_value", "equity",
             "realized_pnl_total", "closed_trades", "pending_orders"]
 
@@ -320,6 +333,39 @@ def pick_contract(uni_und, spot, today, otype):
     return g.loc[i]
 
 
+def num(x, default=None):
+    try:
+        v = float(x)
+        return default if np.isnan(v) else v
+    except (TypeError, ValueError):
+        return default
+
+
+def ladder_sl(fill, best, qty):
+    """Stop price earned by the best premium so far (None = no change)."""
+    g = best / fill - 1
+    sl = None
+    if g >= BE_AT - 1e-9:
+        sl = fill                                              # breakeven
+    if g >= COST_AT - 1e-9:
+        c = order_cost("BUY", fill, qty) + order_cost("SELL", fill, qty)
+        sl = round((fill + c / qty) / (1 - SLIP_PCT), 2)       # covers brokerage, taxes, slippage
+    steps = int(g / STEP + 1e-9)
+    if steps >= 2:
+        sl = round(fill * (1 + (steps - 1) * STEP), 2)         # +50% -> lock +25% ...
+    return sl
+
+
+def next_trigger(fill, best):
+    """Premium at which the stop will move next (shown as T1 on the dashboard)."""
+    g = best / fill - 1
+    if g < BE_AT - 1e-9:
+        return round(fill * (1 + BE_AT), 2)
+    if g < COST_AT - 1e-9:
+        return round(fill * (1 + COST_AT), 2)
+    return round(fill * (1 + max(2, int(g / STEP + 1e-9) + 1) * STEP), 2)
+
+
 # ---------------- FILES ----------------
 def read_csv(path, cols):
     if os.path.exists(path):
@@ -411,17 +457,28 @@ def live():
             keep.append(r)
             continue
         ltp = v[0]
+        qty, fill = int(r["qty"]), float(r["fill"])
+        best = max(num(r.get("best"), fill), ltp)
+        worst = min(num(r.get("worst"), fill), ltp)
+        sl0 = num(r.get("sl0")) or round(fill * (1 - SL_PCT), 2)
+        sl = num(r.get("sl")) or sl0
+        new_sl = ladder_sl(fill, best, qty)
+        if new_sl and new_sl > sl:
+            sl = new_sl
         why = None
-        if a and fresh.get(und):
+        if ltp <= sl:
+            why = "TRAIL_STOP" if sl >= fill else "STOP_LOSS"
+        elif a and fresh.get(und):
             if otype == "CE" and not a["st_up"]:
                 why = "ST_RED"
             elif otype == "PE" and a["st_up"]:
                 why = "ST_GREEN"
         exp_d = datetime.strptime(expiry, "%Y-%m-%d").date()
+        if why is None and not CARRY_OVERNIGHT and (str(r["entry_date"]) < tstr or mins >= parse_hm(EOD_EXIT_FROM)):
+            why = "EOD"
         if why is None and (today > exp_d or (today == exp_d and mins >= parse_hm(EXPIRY_EXIT_FROM))):
             why = "EXPIRY"
         if why:
-            qty, fill = int(r["qty"]), float(r["fill"])
             px = ltp * (1 - SLIP_PCT)
             gross = (px - fill) * qty
             c = order_cost("BUY", fill, qty) + order_cost("SELL", px, qty)
@@ -431,23 +488,31 @@ def live():
                 "trade_id": next_id, "symbol": r["symbol"], "setup": r["setup"], "flags": r["flags"],
                 "signal_date": r["signal_date"], "entry_date": r["entry_date"], "entry_time": r["entry_time"],
                 "entry_price": round(fill, 2), "qty": qty, "invested": round(fill * qty, 2),
-                "stop_loss": "", "target1": "", "target2": "", "exit_date": tstr, "exit_time": stamp,
+                "stop_loss": round(sl, 2), "target1": "", "target2": "", "exit_date": tstr, "exit_time": stamp,
                 "exit_qty": qty, "exit_price": round(px, 2), "exit_reason": why,
                 "days_held": (today - datetime.strptime(str(r["entry_date"]), "%Y-%m-%d").date()).days + 1,
                 "gross_pnl": round(gross, 2), "costs": round(c, 2), "net_pnl": round(net, 2),
                 "net_pct": round(100 * net / (fill * qty), 2),
-                "r_multiple": round(net / (fill * qty), 2), "cash_after": round(cash, 2)})
+                "r_multiple": round(net / (fill * qty * SL_PCT), 2), "cash_after": round(cash, 2),
+                "best": round(best, 2), "worst": round(worst, 2),
+                "mfe_pct": round(best / fill - 1, 4), "mae_pct": round(worst / fill - 1, 4)})
             next_id += 1
         else:
             r["last_price"] = round(ltp, 2)
             r["st_line"] = round(a["st_line"], 2) if a else r["st_line"]
             r["days"] = (today - datetime.strptime(str(r["entry_date"]), "%Y-%m-%d").date()).days + 1
             r["open_pnl"] = round((ltp - float(r["fill"])) * int(r["qty"]), 2)
+            if sl > num(r.get("sl"), 0) and new_sl and sl == new_sl:
+                print(f"  {r['symbol']}: stop moved up to {sl:.2f} (best {best:.2f}, gain {best / fill - 1:+.0%})")
+            r["sl"], r["sl0"], r["t2"] = round(sl, 2), round(sl0, 2), "-"
+            r["t1p"] = next_trigger(fill, best)
+            r["best"], r["worst"] = round(best, 2), round(worst, 2)
             keep.append(r)
     # ---- entries
     held_und = {str(r["flags"]).split("|")[0] for r in keep}
     traded_today = {str(f).split("|")[0] for f, d in zip(trd["flags"], trd["entry_date"].astype(str)) if d == tstr} | \
-                   {str(r["flags"]).split("|")[0] for r in keep if str(r["entry_date"]) == tstr}
+                   {str(r["flags"]).split("|")[0] for r in keep if str(r["entry_date"]) == tstr} | \
+                   {str(t["flags"]).split("|")[0] for t in new_trades if str(t["entry_date"]) == tstr}
     cands = []
     for und, a in sorted(res.items()):
         if not a["signal"] or not fresh.get(und):
@@ -472,8 +537,11 @@ def live():
             fill = v[0] * (1 + SLIP_PCT)
             qty = int(ct["lot"]) * LOTS
             value = fill * qty
-            if value > CAPITAL * MAX_POS_PCT or value > cash:
-                print(f"  skip {und}: position value {value:,.0f} too large / cash {cash:,.0f}")
+            if value > MAX_POS_VALUE and LOTS > 1:           # try 1 lot
+                qty = int(ct["lot"])
+                value = fill * qty
+            if value > MAX_POS_VALUE or value > cash:
+                print(f"  skip {und}: position value {value:,.0f} above the cap {MAX_POS_VALUE:,.0f} / cash {cash:,.0f}")
                 continue
             cash -= value
             name = f"{und} {int(ct['strike']) if float(ct['strike']).is_integer() else ct['strike']} {ct['otype']}"
@@ -481,9 +549,11 @@ def live():
                          "setup": "BB+ST+R1+RSI " + ("CALL" if ct["otype"] == "CE" else "PUT"),
                          "flags": f"{und}|{ct['otype']}|{ct['strike']}|{ct['expiry']}|{int(ct['lot'])}",
                          "signal_date": tstr, "entry_date": tstr, "entry_time": stamp, "fill": round(fill, 2),
-                         "qty": qty, "sl": "-", "sl0": "-", "t1p": "-", "t2": "-", "days": 1,
+                         "qty": qty, "sl": round(fill * (1 - SL_PCT), 2), "sl0": round(fill * (1 - SL_PCT), 2),
+                         "t1p": round(fill * (1 + BE_AT), 2), "t2": "-", "days": 1,
                          "last_price": round(v[0], 2), "st_line": round(a["st_line"], 2),
-                         "open_pnl": round((v[0] - fill) * qty, 2), "sec_id": int(ct["sec_id"])})
+                         "open_pnl": round((v[0] - fill) * qty, 2), "sec_id": int(ct["sec_id"]),
+                         "best": round(v[0], 2), "worst": round(v[0], 2)})
             bought.append(name)
     # ---- write
     posd = pd.DataFrame(keep, columns=POS_COLS)
