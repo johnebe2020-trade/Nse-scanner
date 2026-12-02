@@ -1,2 +1,4 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,exit_date,exit_time,exit_qty,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after
 1,PANAMAPET,SUPERTREND,-,2026-11-30,2026-11-30,12:19,457.83,21,9614.43,448.67,,,2026-11-30,13:50,21,449.97,ST_RED,1,-164.96,39.04,-203.99,-2.12,-1.06,211618.72
+2,ACMESOLAR,SUPERTREND,-,2026-11-30,2026-11-30,13:50,432.42,23,9945.66,423.77,,,2026-12-02,12:56,23,418.34,SL,3,-323.82,39.86,-363.69,-3.66,-1.83,191953.9
+3,JINDRILL,SUPERTREND,-,2026-11-30,2026-11-30,13:50,543.22,18,9777.96,532.36,,,2026-12-02,12:56,18,521.74,SL,3,-386.66,39.44,-426.1,-4.36,-2.18,201305.76
