@@ -1,47 +1,47 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
 ABB,CE above PDH,7388.0,-,-,-,125,7316.5
 ABB,PE below PDL,7250.0,-,-,-,125,7316.5
-ALKEM,PE below PDL (no chase),5164.0,-,-,-,125,5114.5
+ALKEM,PE below PDL (no chase),5164.0,-,-,-,125,5112.5
 BANKBARODA,PE below PDL (no chase),277.5,-,-,-,2925,277.15
-CHOLAFIN,PE below PDL (no chase),1793.0,-,-,-,625,1776.8
-COALINDIA,PE below PDL,389.2,-,-,-,1350,391.0
-COCHINSHIP,PE below PDL (no chase),1140.0,-,-,-,400,1133.7
-COFORGE,PE below PDL,2040.0,-,-,-,475,2051.5
-CROMPTON,PE below PDL,209.06,-,-,-,2150,210.78
-CUB,CE above PDH,235.19,-,-,-,2325,234.64
-DABUR,PE below PDL,406.55,-,-,-,1250,408.75
+BEL,CE above PDH,422.0,-,-,-,1425,417.95
+CHOLAFIN,PE below PDL (no chase),1793.0,-,-,-,625,1776.7
+COALINDIA,PE below PDL,389.2,-,-,-,1350,391.05
+COCHINSHIP,PE below PDL (no chase),1140.0,-,-,-,400,1134.0
+COFORGE,PE below PDL,2040.0,-,-,-,475,2050.7
+CROMPTON,PE below PDL,209.06,-,-,-,2150,210.8
+DABUR,PE below PDL,406.55,-,-,-,1250,409.0
 DIXON,PE below PDL,13101.0,-,-,-,50,13210.0
-ETERNAL,PE below PDL (no chase),372.3,-,-,-,2425,371.05
+ETERNAL,PE below PDL (no chase),372.3,-,-,-,2425,370.8
 FEDERALBNK,PE below PDL (no chase),360.65,-,-,-,2500,358.95
-GAIL,PE below PDL,187.02,-,-,-,3550,188.61
-GODREJCP,PE below PDL,911.85,-,-,-,500,919.15
+GAIL,PE below PDL,187.02,-,-,-,3550,188.7
+GODREJCP,PE below PDL,911.85,-,-,-,500,919.5
 GRASIM,PE below PDL (no chase),3153.6,-,-,-,250,3125.7
-HDFCBANK,PE below PDL (no chase),861.1,-,-,-,650,853.4
-HDFCLIFE,PE below PDL (no chase),592.05,-,-,-,1100,590.3
-INDHOTEL,CE above PDH,920.7,-,-,-,1000,913.15
-JSWSTEEL,PE below PDL (no chase),1331.0,-,-,-,675,1323.7
-KALYANKJIL,CE above PDH,708.25,-,-,-,1350,701.6
-KAYNES,PE below PDL (no chase),2719.8,-,-,-,150,2693.0
-KEI,CE above PDH,3786.0,-,-,-,175,3765.0
-LTF,PE below PDL (no chase),273.5,-,-,-,2250,272.5
-MOTILALOFS,PE below PDL,1210.7,-,-,-,775,1220.5
-NTPC,PE below PDL,324.7,-,-,-,1500,327.1
-NYKAA,CE above PDH,363.7,-,-,-,3125,360.55
+HDFCBANK,PE below PDL (no chase),861.1,-,-,-,650,854.65
+HDFCLIFE,PE below PDL (no chase),592.05,-,-,-,1100,589.8
+INDHOTEL,CE above PDH,920.7,-,-,-,1000,912.5
+JSWSTEEL,PE below PDL (no chase),1331.0,-,-,-,675,1323.0
+KALYANKJIL,CE above PDH,708.25,-,-,-,1350,701.7
+KAYNES,PE below PDL (no chase),2719.8,-,-,-,150,2693.2
+KEI,CE above PDH,3786.0,-,-,-,175,3766.9
+LTF,PE below PDL (no chase),273.5,-,-,-,2250,272.55
+MOTILALOFS,PE below PDL,1210.7,-,-,-,775,1220.9
+NTPC,PE below PDL,324.7,-,-,-,1500,327.15
+NYKAA,CE above PDH,363.7,-,-,-,3125,360.6
 ONGC,PE below PDL (no chase),223.18,-,-,-,2250,221.1
-PATANJALI,CE above PDH,403.0,-,-,-,1075,399.0
+PATANJALI,CE above PDH,403.0,-,-,-,1075,399.35
 RADICO,PE below PDL,4551.2,-,-,-,150,4589.8
 RBLBANK,CE above PDH,395.25,-,-,-,3175,392.5
-SAIL,PE below PDL,160.55,-,-,-,4700,161.63
-SBICARD,PE below PDL (no chase),572.6,-,-,-,800,572.0
-SBIN,PE below PDL (no chase),1135.0,-,-,-,750,1130.0
-SWIGGY,CE above PDH,194.5,-,-,-,1825,193.73
-TATACONSUM,PE below PDL,1111.0,-,-,-,550,1120.6
-TATAPOWER,PE below PDL,325.45,-,-,-,1450,326.65
-TATASTEEL,PE below PDL (no chase),163.02,-,-,-,2750,161.93
-TECHM,PE below PDL (no chase),910.0,-,-,-,1200,901.6
-TITAN,PE below PDL (no chase),4652.1,-,-,-,175,4607.6
-UJJIVANSFB,CE above PDH,56.78,-,-,-,8000,56.39
-UNITDSPR,PE below PDL,1439.2,-,-,-,400,1448.4
+SAIL,PE below PDL,160.55,-,-,-,4700,161.62
+SBICARD,PE below PDL (no chase),572.6,-,-,-,800,571.9
+SBIN,PE below PDL (no chase),1135.0,-,-,-,750,1129.4
+SWIGGY,CE above PDH,194.5,-,-,-,1825,193.63
+TATACONSUM,PE below PDL,1111.0,-,-,-,550,1120.1
+TATAPOWER,PE below PDL,325.45,-,-,-,1450,326.55
+TATASTEEL,PE below PDL (no chase),163.02,-,-,-,2750,161.89
+TECHM,PE below PDL (no chase),910.0,-,-,-,1200,901.55
+TITAN,PE below PDL (no chase),4652.1,-,-,-,175,4608.0
+UJJIVANSFB,CE above PDH,56.78,-,-,-,8000,56.41
+UNITDSPR,PE below PDL,1439.2,-,-,-,400,1448.3
 VBL,PE below PDL (no chase),429.0,-,-,-,1275,425.2
-WIPRO,PE below PDL,190.55,-,-,-,3000,191.73
+WIPRO,PE below PDL,190.55,-,-,-,3000,191.77
 YESBANK,PE below PDL (no chase),17.73,-,-,-,31100,17.57
