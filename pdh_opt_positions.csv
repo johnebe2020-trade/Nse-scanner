@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+228,INDIGO,INDIGO 5450 PE,101833,PDL BREAK,2026-12-03,09:58:21,152.46,150,149.13,155.79,159.13,0,152.0,152.0,152.0,09:58:21
