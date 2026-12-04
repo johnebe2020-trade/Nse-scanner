@@ -1,22 +1,24 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
 BDL,PE below PDL,1118.1,-,-,-,425,1124.0
-BHARATFORG,PE below PDL,1799.0,-,-,-,500,1808.6
-BOSCHLTD,CE above PDH,54200.0,-,-,-,25,53780.0
-CGPOWER,PE below PDL (no chase),818.0,-,-,-,850,812.1
+BHARATFORG,PE below PDL,1799.0,-,-,-,500,1810.4
+BOSCHLTD,CE above PDH,54200.0,-,-,-,25,53790.0
+CGPOWER,PE below PDL (no chase),818.0,-,-,-,850,812.0
 COLPAL,PE below PDL,1731.0,-,-,-,275,1743.5
-DRREDDY,PE below PDL,1369.0,-,-,-,625,1379.4
-EICHERMOT,CE above PDH,8172.0,-,-,-,100,8095.0
-EICHERMOT,PE below PDL,8051.0,-,-,-,100,8095.0
-ETERNAL,PE below PDL,370.1,-,-,-,2425,372.3
-HAL,CE above PDH,5508.5,-,-,-,150,5469.0
-HAL,PE below PDL,5422.0,-,-,-,150,5469.0
-IDEA,PE below PDL,11.68,-,-,-,71475,11.69
-INDIGO,CE above PDH (no chase),5499.0,-,-,-,150,5541.5
-MARICO,PE below PDL,924.45,-,-,-,1200,927.6
-ONGC,CE above PDH,223.44,-,-,-,2250,221.53
-ONGC,PE below PDL,220.62,-,-,-,2250,221.53
-POWERINDIA,PE below PDL (no chase),32235.0,-,-,-,25,32070.0
-SYRMA,PE below PDL (no chase),1599.0,-,-,-,325,1591.7
-TITAN,PE below PDL,4538.0,-,-,-,175,4575.2
-UNITDSPR,CE above PDH,1477.9,-,-,-,400,1466.9
-VEDL,PE below PDL (no chase),239.0,-,-,-,1150,236.63
+DRREDDY,PE below PDL,1369.0,-,-,-,625,1379.9
+EICHERMOT,CE above PDH,8172.0,-,-,-,100,8094.0
+EICHERMOT,PE below PDL,8051.0,-,-,-,100,8094.0
+ETERNAL,PE below PDL,370.1,-,-,-,2425,372.25
+HAL,CE above PDH,5508.5,-,-,-,150,5466.0
+HAL,PE below PDL,5422.0,-,-,-,150,5466.0
+IDEA,PE below PDL,11.68,-,-,-,71475,11.7
+INDIGO,CE above PDH (no chase),5499.0,-,-,-,150,5540.5
+MARICO,PE below PDL,924.45,-,-,-,1200,927.7
+NAVINFLUOR,CE above PDH,10906.0,-,-,-,75,10798.0
+ONGC,CE above PDH,223.44,-,-,-,2250,221.5
+ONGC,PE below PDL,220.62,-,-,-,2250,221.5
+PERSISTENT,PE below PDL,6100.5,-,-,-,125,6160.5
+POWERINDIA,PE below PDL (no chase),32235.0,-,-,-,25,32075.0
+SYRMA,PE below PDL (no chase),1599.0,-,-,-,325,1591.5
+TITAN,PE below PDL,4538.0,-,-,-,175,4576.2
+UNITDSPR,CE above PDH,1477.9,-,-,-,400,1467.6
+VEDL,PE below PDL (no chase),239.0,-,-,-,1150,236.67
