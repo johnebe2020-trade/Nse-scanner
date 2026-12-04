@@ -1,26 +1,28 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
-BDL,PE below PDL,1118.1,-,-,-,425,1125.8
-BHARATFORG,PE below PDL,1799.0,-,-,-,500,1813.9
+ANGELONE,CE above PDH,394.0,-,-,-,2500,390.1
+BDL,PE below PDL,1118.1,-,-,-,425,1126.0
+BHARATFORG,PE below PDL,1799.0,-,-,-,500,1813.5
 BOSCHLTD,CE above PDH,54200.0,-,-,-,25,53810.0
-CGPOWER,PE below PDL (no chase),818.0,-,-,-,850,812.5
-COLPAL,PE below PDL,1731.0,-,-,-,275,1746.3
+CGPOWER,PE below PDL (no chase),818.0,-,-,-,850,812.4
+COLPAL,PE below PDL,1731.0,-,-,-,275,1746.5
 EICHERMOT,CE above PDH,8172.0,-,-,-,100,8105.0
 EICHERMOT,PE below PDL,8051.0,-,-,-,100,8105.0
-ETERNAL,PE below PDL,370.1,-,-,-,2425,371.2
-HAL,CE above PDH,5508.5,-,-,-,150,5472.0
-HAL,PE below PDL,5422.0,-,-,-,150,5472.0
-IDEA,PE below PDL,11.68,-,-,-,71475,11.7
-INDIGO,CE above PDH (no chase),5499.0,-,-,-,150,5542.0
-KAYNES,PE below PDL,2725.0,-,-,-,150,2742.0
-MARICO,PE below PDL,924.45,-,-,-,1200,928.05
-MOTHERSON,PE below PDL (no chase),166.1,-,-,-,6150,164.9
-ONGC,CE above PDH,223.44,-,-,-,2250,221.44
-ONGC,PE below PDL,220.62,-,-,-,2250,221.44
+ETERNAL,PE below PDL,370.1,-,-,-,2425,371.05
+HAL,CE above PDH,5508.5,-,-,-,150,5473.0
+HAL,PE below PDL,5422.0,-,-,-,150,5473.0
+IDEA,PE below PDL,11.68,-,-,-,71475,11.71
+INDIGO,CE above PDH (no chase),5499.0,-,-,-,150,5543.5
+KAYNES,PE below PDL,2725.0,-,-,-,150,2741.9
+MAHABANK,CE above PDH,100.7,-,-,-,6500,99.71
+MARICO,PE below PDL,924.45,-,-,-,1200,928.0
+MOTHERSON,PE below PDL (no chase),166.1,-,-,-,6150,164.87
+ONGC,CE above PDH,223.44,-,-,-,2250,221.34
+ONGC,PE below PDL,220.62,-,-,-,2250,221.34
 PERSISTENT,PE below PDL,6100.5,-,-,-,125,6157.0
-POLICYBZR,CE above PDH,1209.1,-,-,-,350,1200.8
-POWERINDIA,PE below PDL (no chase),32235.0,-,-,-,25,32120.0
-SRF,PE below PDL,2570.1,-,-,-,200,2588.5
-SYRMA,PE below PDL,1599.0,-,-,-,325,1604.1
-TITAN,PE below PDL,4538.0,-,-,-,175,4575.6
-UNITDSPR,CE above PDH,1477.9,-,-,-,400,1469.3
-VEDL,PE below PDL (no chase),239.0,-,-,-,1150,237.24
+POWERINDIA,PE below PDL (no chase),32235.0,-,-,-,25,32140.0
+RADICO,PE below PDL,4555.9,-,-,-,150,4597.2
+SRF,PE below PDL,2570.1,-,-,-,200,2588.0
+SYRMA,PE below PDL,1599.0,-,-,-,325,1604.0
+TITAN,PE below PDL,4538.0,-,-,-,175,4577.2
+UNITDSPR,CE above PDH,1477.9,-,-,-,400,1470.4
+VEDL,PE below PDL (no chase),239.0,-,-,-,1150,237.16
