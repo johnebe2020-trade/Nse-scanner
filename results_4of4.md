@@ -1,17 +1,18 @@
-**4of4 Scan 03-Dec-26 18:22 IST | ACTIVE 4 | EXIT 0 | WATCH 11 | ERR 27 | scanned 350**
+**4of4 Scan 05-Dec-26 00:56 IST | ACTIVE 4 | EXIT 0 | WATCH 12 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
 | ACTIVE | ARFIN | METAL | 70.5 | 109.03 | 03-Dec-26 | 4/4 OK |
 | ACTIVE | BAFNAPH | HEALTH CARE | 87.0 | 660.20 | 26-Nov-26 | 4/4 OK |
 | ACTIVE | FINEORG | CHEMICAL | 72.9 | 5989.50 | 03-Dec-26 | 4/4 OK |
-| ACTIVE | GRETEX | AI | 91.4 | 244.50 | 02-Dec-26 | 4/4 OK |
+| ACTIVE | GRETEX | AI | 91.5 | 245.00 | 02-Dec-26 | 4/4 OK |
 | WATCH | ABDL | FMCG | 83.6 | 898.10 | - | 3/4 NEED BB +1.3% |
 | WATCH | ACI | CHEMICAL | 59.0 | 462.95 | - | 3/4 NEED RSI +11.0pt |
 | WATCH | ANGELONE | BANK | 74.9 | 393.50 | - | 3/4 NEED BB +0.2% |
 | WATCH | CIEINDIA | AUTO | 68.8 | 401.60 | - | 3/4 NEED RSI +1.2pt |
 | WATCH | COHANCE | HEALTH CARE | 67.3 | 520.45 | - | 3/4 NEED RSI +2.7pt |
 | WATCH | HALDER | FMCG | 77.5 | 357.50 | - | 3/4 NEED BB +2.2% |
+| WATCH | JAINAM | METAL | 65.8 | 190.00 | - | 3/4 NEED RSI +4.2pt |
 | WATCH | JAYBARMARU | AUTO | 69.4 | 136.17 | - | 3/4 NEED RSI +0.6pt |
 | WATCH | PPLPHARMA | HEALTH CARE | 67.2 | 252.55 | - | 3/4 NEED RSI +2.8pt |
 | WATCH | RAMCOSYS | IT | 64.6 | 613.90 | - | 3/4 NEED RSI +5.4pt |
