@@ -3,6 +3,7 @@ name: Stock Options Paper
 on:
   schedule:
     - cron: "2,17,32,47 4-9 * * 1-5"
+    - cron: "37,42,52,57 9 * * 1-5"
     - cron: "2 10 * * 1-5"
   workflow_dispatch:
     inputs:
