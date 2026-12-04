@@ -41,7 +41,7 @@ BE_AT = 0.10                 # +10% gain: stop moves to entry price
 COST_AT = 0.20               # +20% gain: stop moves to entry + costs
 STEP = 0.25                  # from +50% gain: stop = (gain - 25%) in 25% steps
 CARRY_OVERNIGHT = False      # False = square off everything at EOD_EXIT_FROM
-EOD_EXIT_FROM = "15:15"
+EOD_EXIT_FROM = "15:00"
 MIN_PREMIUM = 3.0            # skip options priced below this
 MIN_DTE = 3                  # nearest expiry with at least this many days left
 ST_PERIOD, ST_MULT = 10, 3.0
@@ -54,7 +54,7 @@ BAR_MIN = 15
 HIST_DAYS = 12
 SLIP_PCT = 0.005              # option slippage per side (0.5%)
 BROKERAGE, STT_SELL, EXCH, GST, STAMP_BUY = 20.0, 0.001, 0.000355, 0.18, 0.00003
-START_DATE = "2026-12-01"
+START_DATE = "2026-12-07"
 UNIVERSE_FILE = "data/so_universe.csv"
 ACC_FILE = "paper_so_account.csv"
 TRD_FILE = "paper_so_trades.csv"
