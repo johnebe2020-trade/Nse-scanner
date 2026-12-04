@@ -1,2 +1,3 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 493,WAAREEENER,WAAREEENER 2320 PE,150647,PDL BREAK,2026-12-04,10:05:17,72.92,175,70.06,75.78,78.63,0,72.7,72.7,72.7,10:05:17
+518,LICI,LICI 410 CE,135683,PDH BREAK,2026-12-04,11:18:57,9.38,1400,9.02,9.74,10.09,0,9.35,9.35,9.35,11:18:57
