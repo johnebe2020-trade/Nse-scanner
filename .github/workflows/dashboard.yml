@@ -2,7 +2,7 @@ name: Dashboard
 
 on:
   workflow_run:
-    workflows: ["Paper Trader", "Supertrend Paper", "VCP paper"]
+    workflows: ["Paper Trader", "Supertrend Paper", "VCP Paper", "EMA Break Paper"]
     types: [completed]
   workflow_dispatch:
 
