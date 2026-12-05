@@ -1,0 +1,37 @@
+name: EMA Break Paper
+
+on:
+  schedule:
+    - cron: "55 10 * * 1-5"   # 4:25 PM IST, Monday to Friday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ema-break-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy yfinance
+      - run: python -u ema_break_paper.py
+      - name: Save results
+        run: |
+          if ! ls paper_ema_*.csv >/dev/null 2>&1; then echo "nothing to save yet"; exit 0; fi
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add paper_ema_*.csv
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "ema break paper update"
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            sleep 5
+          done
