@@ -86,5 +86,16 @@
       "positions": "pdh1l_positions.csv",
       "pending": "pdh1l_pending.csv"
     }
+  },
+    {
+    "name": "Sub-250 Momentum (monthly)",
+    "tag": "NSE EQ",
+    "capital": 500000,
+    "files": {
+      "account": "paper_mom_account.csv",
+      "trades": "paper_mom_trades.csv",
+      "positions": "paper_mom_positions.csv",
+      "pending": "paper_mom_pending.csv"
+    }
     }
 ]
