@@ -53,5 +53,27 @@
       "positions": "paper_so_positions.csv",
       "pending": "paper_so_pending.csv"
     }
-  }
+  },
+    {
+    "name": "VCP Breakout (Nifty 500)",
+    "tag": "NSE EQ",
+    "capital": 500000,
+    "files": {
+      "account": "paper_vcp_account.csv",
+      "trades": "paper_vcp_trades.csv",
+      "positions": "paper_vcp_positions.csv",
+      "pending": "paper_vcp_pending.csv"
+    }
+  },
+    {
+    "name": "EMA50 Breakout (Nifty 500)",
+    "tag": "NSE EQ",
+    "capital": 500000,
+    "files": {
+      "account": "paper_ema_account.csv",
+      "trades": "paper_ema_trades.csv",
+      "positions": "paper_ema_positions.csv",
+      "pending": "paper_ema_pending.csv"
+    }
+    }
 ]
