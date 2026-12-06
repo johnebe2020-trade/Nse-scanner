@@ -1,4 +1,4 @@
-"""Sub-250 Momentum paper trader (monthly rotation). PAPER ONLY, no real orders.
+"""Nifty 500 Momentum paper trader (monthly rotation). PAPER ONLY, no real orders.
 Runs once a day after the close (16:30 IST) on daily candles from Yahoo (no Dhan token needed).
 
 UNIVERSE  Nifty 500 (file ind_nifty500list.csv in the repo). Stocks with no Yahoo data are skipped.
@@ -23,7 +23,7 @@ import pandas as pd
 # ---------------- SETTINGS ----------------
 UNIVERSE_FILE = "ind_nifty500list.csv"
 CAPITAL = 500000
-MAX_PRICE, MIN_PRICE = 250.0, 5.0
+MAX_PRICE, MIN_PRICE = 5.0
 MIN_TURNOVER = 1e7           # 20-day average traded value, Rs 1 crore
 TOP_N = 10
 KEEP_RANK = 15
@@ -66,7 +66,7 @@ def rank_universe(data, d):
             continue
         c, v = df["Close"].values, df["Volume"].values
         price = float(c[-1])
-        if not (MIN_PRICE <= price <= MAX_PRICE):
+        if price < MIN_PRICE or price > CAPITAL / TOP_N:
             continue
         if (c[-20:] * v[-20:]).mean() < MIN_TURNOVER:
             continue
