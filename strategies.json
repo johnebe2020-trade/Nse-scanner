@@ -75,5 +75,16 @@
       "positions": "paper_ema_positions.csv",
       "pending": "paper_ema_pending.csv"
     }
+  },
+    {
+    "name": "PDH Options 1L (Rs 1 lakh)",
+    "tag": "NSE F&O",
+    "capital": 100000,
+    "files": {
+      "account": "pdh1l_account.csv",
+      "trades": "pdh1l_trades.csv",
+      "positions": "pdh1l_positions.csv",
+      "pending": "pdh1l_pending.csv"
+    }
     }
 ]
