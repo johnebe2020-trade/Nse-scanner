@@ -95,14 +95,15 @@ function metrics(s, d){
     avg:T.length?pnl.reduce((a,b)=>a+b,0)/T.length:0,
     day:prev?num(last.equity)-num(prev.equity):(A.length?num(last.equity)-cap:0),
     dayDate:last.date||"-", since:(A[0]||{}).date||"-",
-    pending:num(last.pending_orders), eq
+    pending:num(last.pending_orders), eq,
+    hit:T.some(t=>t.exit_reason==="DAILY TARGET" && t.exit_date===last.date)
   };
 }
 
 function card(s,m,i){
   const wp=m.closed?m.win:0;
   return `<div class="card" onclick="show(${i})">
-    <div class="hd"><span class="tag paper">PAPER</span><span class="tag">${s.tag||""}</span><span class="tag run">TRACKING</span></div>
+    <div class="hd"><span class="tag paper">PAPER</span><span class="tag">${s.tag||""}<span class="tag run">TRACKING</span>${m.hit?`<span class="tag" style="color:var(--y);border-color:var(--y)">🎯 DAILY TARGET HIT</span>`:""}</div>
     <div class="name">${s.name}</div>
     <div class="net ${cls(m.net)}">${inr(m.net)}<small>NET</small></div>
     <div class="row">
