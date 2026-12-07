@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+3,SAGILITY,SAGILITY 45 CE,2026-12-07,09:15:26,1.66,12000,2026-12-07,09:16:15,1.82,T2 TARGET,1920.0,60,1860.0,3.72,1.83,1.66,0.1024,0.0,09:16:15
