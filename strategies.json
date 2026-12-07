@@ -97,5 +97,16 @@
       "positions": "paper_mom_positions.csv",
       "pending": "paper_mom_pending.csv"
     }
+  },
+    {
+    "name": "Gap-Up Reversal (Nifty 500)",
+    "tag": "NSE EQ",
+    "capital": 500000,
+    "files": {
+      "account": "paper_gap_account.csv",
+      "trades": "paper_gap_trades.csv",
+      "positions": "paper_gap_positions.csv",
+      "pending": "paper_gap_pending.csv"
+    }
     }
 ]
