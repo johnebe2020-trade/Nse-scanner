@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-786,LUPIN,LUPIN 2120 CE,136294,PDH BREAK,2026-12-08,10:00:23,47.99,425,46.81,49.17,50.34,0,47.85,47.85,47.85,10:00:23
+786,LUPIN,LUPIN 2120 CE,136294,PDH BREAK,2026-12-08,10:00:23,47.99,425,46.81,49.17,50.34,0,48.0,48.75,47.85,10:00:32
