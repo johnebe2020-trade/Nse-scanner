@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 817,LICI,LICI 410 CE,135683,PDH BREAK,2026-12-08,11:12:40,9.48,1400,9.12,9.84,10.19,0,9.65,9.75,9.25,11:36:15
-824,MCX,MCX 4150 CE,37726,PDH BREAK,2026-12-08,11:41:10,151.45,225,149.23,153.67,155.89,0,151.0,151.0,151.0,11:41:10
