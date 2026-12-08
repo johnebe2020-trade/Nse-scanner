@@ -21,8 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pandas numpy yfinance
-      - run: python -u vcp_paper.py
+      - run: pip install pandas numpy yfinance requests
+      - name: Run
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+        run: python -u vcp_paper.py
       - name: Save results
         run: |
           if ! ls paper_vcp_*.csv >/dev/null 2>&1; then echo "nothing to save yet"; exit 0; fi
