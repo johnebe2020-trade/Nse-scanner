@@ -75,7 +75,22 @@ def quotes(eq_ids, opt_ids):
     data = post("/marketfeed/ohlc", body)["data"]
     return {int(k): float(v["last_price"])
             for seg in data.values() for k, v in seg.items()}
-
+def fresh_price(opt, spot):
+    """Option price only if the contract has really traded today and is not below its intrinsic value."""
+    data = post("/marketfeed/ohlc", {"NSE_FNO": [opt["secid"]]})["data"]
+    v = {int(k): x for seg in data.values() for k, x in seg.items()}.get(opt["secid"])
+    if not v:
+        return 0
+    ltp = float(v["last_price"])
+    o = v.get("ohlc") or {}
+    if float(o.get("open", 0) or 0) <= 0 or float(o.get("high", 0) or 0) <= 0:
+        print(f"  {opt['strike']:g} {opt['side']}: no trade today, price {ltp} ignored", flush=True)
+        return 0
+    intrinsic = max(0.0, spot - opt["strike"]) if opt["side"] == "CE" else max(0.0, opt["strike"] - spot)
+    if ltp < 0.8 * intrinsic:
+        print(f"  {opt['strike']:g} {opt['side']}: price {ltp} is below intrinsic {intrinsic:.2f}, ignored", flush=True)
+        return 0
+    return ltp
 
 class Book:
     def __init__(self):
@@ -275,7 +290,7 @@ def main():
                           key=lambda o: abs(o["strike"] - spot))
                 try:
                     time.sleep(1.2)
-                    price = quotes([], [opt["secid"]]).get(opt["secid"], 0)
+                    price = fresh_price(opt, spot)
                 except Exception as e:
                     print("option price error:", e, flush=True)
                     price = 0
