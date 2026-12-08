@@ -23,6 +23,7 @@ NEAR = base.NEAR
 base.EXTRA_FILES.append("mcx_opt_levels.json")
 CAPITAL = 100000
 LOTS = 1
+LOT_SIZE = {"CRUDEOIL": 100, "NATURALGAS": 1250}
 SL_RS = 1000
 T1_RS = 1000                      # trailing starts here
 T2_RS = 2000                      # trail widens here
@@ -89,7 +90,7 @@ def load_contracts():
                         secid=int(r["SEM_SMST_SECURITY_ID"]), expiry=exp,
                         strike=float(r["SEM_STRIKE_PRICE"]),
                         side=r["SEM_OPTION_TYPE"],
-                        lot=int(float(r["SEM_LOT_UNITS"]))))
+                        lot=LOT_SIZE[name]))
     ids, options = {}, {}
     for c in COMMODITIES:
         if not opts[c] or not futs[c]:
