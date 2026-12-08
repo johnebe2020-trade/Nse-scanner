@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-835,INDUSINDBK,INDUSINDBK 940 CE,128912,PDH BREAK,2026-12-08,12:27:11,25.88,700,26.74,26.59,27.31,0,26.8,27.1,25.8,12:43:41
 839,NHPC,NHPC 79 CE,118394,PDH BREAK,2026-12-08,12:37:07,2.06,6950,1.99,2.13,2.2,0,2.1,2.1,2.04,12:42:06
