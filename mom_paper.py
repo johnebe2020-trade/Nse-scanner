@@ -299,7 +299,11 @@ def run(data):
 def main():
     syms = symbols()
     print("Nifty 500 symbols:", len(syms))
-    data = fetch_history(syms)
+    import dhan_daily
+    data = dhan_daily.fetch_history(syms, 210, 25)
+    if len(data) < 400:
+        print("Dhan gave too few stocks - trying Yahoo instead")
+        data = fetch_history(syms)
     print("Stocks with data:", len(data))
     if len(data) < MIN_STOCKS:
         print("STOP: only", len(data), "stocks have data - nothing changed.")
