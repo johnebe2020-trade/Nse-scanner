@@ -2,7 +2,7 @@ name: Dashboard
 
 on:
   workflow_run:
-    workflows: ["Paper Trader", "Supertrend Paper", "VCP Paper", "EMA Break Paper", "Momentum Paper", "Gap Reversal Paper"]
+    workflows: ["Paper Trader", "Supertrend Paper", "VCP Paper", "EMA Break Paper", "Momentum Paper", "Gap Reversal Paper", "MCX Options"]
     types: [completed]
   workflow_dispatch:
 
@@ -26,7 +26,7 @@ jobs:
           cp dashboard.html site/dashboard.html
           cp dashboard.html site/index.html
           cp strategies.json site/
-          for f in paper_*.csv pdh_*.csv pdh1l_*.csv; do
+          for f in paper_*.csv pdh_*.csv pdh1l_*.csv mcx_opt_*.csv; do
             if [ -f "$f" ]; then cp "$f" site/; fi
           done
           ls -la site
