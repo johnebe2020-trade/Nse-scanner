@@ -22,7 +22,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pandas numpy yfinance requests
-      - run: python -u gap_paper.py
+      - name: Run
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+        run: python -u gap_paper.py
       - name: Save results
         run: |
           if ! ls paper_gap_*.csv >/dev/null 2>&1; then echo "nothing to save yet"; exit 0; fi
