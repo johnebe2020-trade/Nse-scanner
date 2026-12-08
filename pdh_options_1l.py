@@ -3,11 +3,15 @@ Same rules, stops and targets as pdh_options.py, but with a small account:
   capital Rs 1,00,000 | 1 lot only | max 3 open positions | one lot must cost at most Rs 30,000
   (a stock whose 1 lot costs more is skipped for the day) | own files pdh1l_*.csv
   DAILY TARGET: when the day's net profit (closed + open, after slippage and charges) reaches
-  Rs 3,000, every open trade is closed and no new trade is taken for the rest of the day."""
+  Rs 3,000, no new trade is taken for the rest of the day. Trades already open are NOT closed:
+  they keep their stop loss / trail and exit at the stop, at T2, or at 3:15.
+  Entry price guard: an option price is used only if the contract has traded today, the price lies
+  inside today's low-high range, and it is not below intrinsic value (stale quotes are ignored)."""
 import os, csv, io, time, datetime as dt
 import requests
 import pdh_paper as base          # reuses stocks list, Dhan calls, sync
 from pdh_paper import now, log, load, save, post
+base.EXTRA_FILES.append("pdh1l_halt.txt")      # remembers that the daily target was hit
 
 # ---------- SETTINGS ----------
 SYMBOLS = base.SYMBOLS            # all F&O stocks, built in pdh_paper.py
@@ -16,7 +20,7 @@ CAPITAL = 100000
 LOTS = 1
 MAX_OPEN = 3                      # max open positions at a time
 MAX_LOT_VALUE = 30000             # 1 lot (premium x lot size) must cost at most this
-DAILY_TARGET = 3000               # net Rs for the day, then close everything and stop trading
+DAILY_TARGET = 3000               # net Rs for the day, then no new trades (open ones keep running)
 SL_RS = 500                       # first stop: loss in rupees
 T1_RS = 500                       # trailing starts here
 T2_RS = 1000                      # full exit here
@@ -84,6 +88,29 @@ def quotes(eq_ids, opt_ids):
             for seg in data.values() for k, v in seg.items()}
 
 
+def fresh_price(opt, spot):
+    """Option price only if it has traded today, sits inside today's range and is not below intrinsic."""
+    data = post("/marketfeed/ohlc", {"NSE_FNO": [opt["secid"]]})["data"]
+    v = {int(k): x for seg in data.values() for k, x in seg.items()}.get(opt["secid"])
+    if not v:
+        return 0
+    ltp = float(v["last_price"])
+    o = v.get("ohlc") or {}
+    if float(o.get("open", 0) or 0) <= 0 or float(o.get("high", 0) or 0) <= 0:
+        print(f"  {opt['strike']:g} {opt['side']}: no trade today, price {ltp} ignored", flush=True)
+        return 0
+    day_low = float(o.get("low", 0) or 0)
+    day_high = float(o.get("high", 0) or 0)
+    if day_low > 0 and not (day_low * 0.99 <= ltp <= day_high * 1.01):
+        print(f"  {opt['strike']:g} {opt['side']}: price {ltp} outside today's range {day_low}-{day_high}, stale, ignored", flush=True)
+        return 0
+    intrinsic = max(0.0, spot - opt["strike"]) if opt["side"] == "CE" else max(0.0, opt["strike"] - spot)
+    if ltp < 0.8 * intrinsic:
+        print(f"  {opt['strike']:g} {opt['side']}: price {ltp} is below intrinsic {intrinsic:.2f}, ignored", flush=True)
+        return 0
+    return ltp
+
+
 class Book:
     def __init__(self):
         self.pos = load("pdh1l_positions.csv")
@@ -99,8 +126,9 @@ class Book:
         self.watch = []
         self.blocked = {}      # stock -> cash when it was skipped
         d = str(now().date())
-        self.halted = any(t["exit_date"] == d and t["exit_reason"] == "DAILY TARGET"
-                          for t in self.trades)       # target already hit earlier today
+        marker = open("pdh1l_halt.txt").read().strip() if os.path.exists("pdh1l_halt.txt") else ""
+        self.halted = (marker == d) or any(
+            t["exit_date"] == d and t["exit_reason"] == "DAILY TARGET" for t in self.trades)
 
     def realized(self):
         return sum(float(t["net_pnl"]) for t in self.trades)
@@ -119,14 +147,16 @@ class Book:
         return closed + open_
 
     def check_daily_target(self):
-        """True if the target was just hit: closes all open trades and halts entries"""
+        """True the moment the target is hit: stops new entries. Open trades keep running
+        with their stop loss / trail and exit at the stop, at T2, or at 3:15."""
         if self.halted or self.day_net() < DAILY_TARGET:
             return False
         net = self.day_net()
-        for p in list(self.pos):
-            self.sell(p, p["ltp"], "DAILY TARGET")
         self.halted = True
-        log(f"DAILY TARGET reached (net about Rs {net:.0f}). All trades closed, no more trades today.")
+        with open("pdh1l_halt.txt", "w") as f:
+            f.write(str(now().date()))
+        log(f"DAILY TARGET reached (net about Rs {net:.0f}). No new trades today. "
+            f"{len(self.pos)} open trade(s) keep running to stop loss or T2.")
         return True
 
     def traded_today(self, stock):
@@ -312,7 +342,7 @@ def main():
                           key=lambda o: abs(o["strike"] - spot))
                 try:
                     time.sleep(1.2)
-                    price = quotes([], [opt["secid"]]).get(opt["secid"], 0)
+                    price = fresh_price(opt, spot)
                 except Exception as e:
                     print("option price error:", e, flush=True)
                     price = 0
