@@ -108,5 +108,16 @@
       "positions": "paper_gap_positions.csv",
       "pending": "paper_gap_pending.csv"
     }
+  },
+    {
+    "name": "MCX Crude + NatGas Options (Rs 1 lakh)",
+    "tag": "MCX F&O",
+    "capital": 100000,
+    "files": {
+      "account": "mcx_opt_account.csv",
+      "trades": "mcx_opt_trades.csv",
+      "positions": "mcx_opt_positions.csv",
+      "pending": "mcx_opt_pending.csv"
+    }
     }
 ]
