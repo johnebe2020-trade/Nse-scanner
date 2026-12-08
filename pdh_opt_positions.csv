@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+840,HDFCAMC,HDFCAMC 2640 CE,116784,PDH BREAK,2026-12-08,13:13:32,82.25,300,80.58,83.92,85.58,0,82.0,82.0,82.0,13:13:32
