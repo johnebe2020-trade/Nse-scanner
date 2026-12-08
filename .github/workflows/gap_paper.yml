@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pandas numpy yfinance
+      - run: pip install pandas numpy yfinance requests
       - run: python -u gap_paper.py
       - name: Save results
         run: |
