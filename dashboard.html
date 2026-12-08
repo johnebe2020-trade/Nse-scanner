@@ -180,18 +180,20 @@ function portfolio(DATA){
     rows.map(line).join("")+line(tot)+`</table>
     <div class="sm" style="margin-top:6px">Net = booked + open, after costs. Costs = modeled brokerage, STT and charges per trade (slippage is already inside the fill prices). Cash in use = money in open positions now. Peak cash used = highest end-of-day amount in open positions (all strategies together for the total row).</div></div>`;
 }
-let DATA=[], SEL=null;
+let DATA=[], SEL=null, VIEW="latest";
 function show(i,quiet){
   SEL=i;
   const {s,d,m}=DATA[i];
-  const trades=[...d.trades].reverse().slice(0,50);
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+  const all=[...d.trades].reverse();
+  const trades=VIEW==="today"?all.filter(t=>t.exit_date===today):all.slice(0,50);
   document.getElementById("detail").innerHTML=
     `<h2>${s.name}: equity curve</h2><div class="wrap">${curve(m.eq)}</div>
      <h2>Open positions (${d.positions.length})</h2>
      <div class="wrap">${table(d.positions,[["symbol","Symbol"],["setup","Setup"],["entry_date","Entry date"],["entry_time","Time"],["fill","Fill"],["qty","Qty"],["sl","Stop"],["t1p","T1"],["t2","T2"],["days","Days"]],"No open positions.")}</div>
      <h2>Pending orders for next session (${d.pending.length})</h2>
      <div class="wrap">${table(d.pending,[["symbol","Symbol"],["setup","Setup"],["entry","Buy above"],["sl","Stop"],["t1","T1"],["t2","T2"],["qty","Qty"]],"No pending orders.")}</div>
-     <h2>Closed trades (latest 50)</h2>
+     <h2>Closed trades (${VIEW==="today"?"today: "+trades.length:"latest 50"}) <button onclick="VIEW=VIEW==='today'?'latest':'today';show(SEL,true)">${VIEW==="today"?"Show latest 50":"Show today"}</button></h2>
      <div class="wrap">${table(trades,[["symbol","Symbol"],["entry_date","Entry"],["exit_date","Exit"],["entry_price","Entry px"],["exit_price","Exit px"],["exit_reason","Reason"],["net_pnl","Net P&L","pnl"],["r_multiple","R"]],"No closed trades yet.")}</div>`;
   if(!quiet) document.getElementById("detail").scrollIntoView({behavior:"smooth"});
 }
