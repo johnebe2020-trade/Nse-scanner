@@ -10,21 +10,27 @@ RULES (checked on every completed 15-minute candle of the stock)
           Bollinger band, RSI below 30
   Strike: ATM (nearest to the stock's price), nearest monthly expiry that has at least 3 days left.
   EXIT (first one that happens):
+          0) PROFIT BOOKING: premium +30% -> sell HALF the lots (a 1-lot position sells everything)
+             and the remaining half's stop jumps to +15%; premium +40% -> sell whatever is left
           1) STOP: premium falls 30% below your fill (initial stop). The stop then moves up as the
              premium rises:  +10% gain -> stop at entry price,  +20% -> entry + costs,
              +50% -> stop at +25%,  +75% -> +50% ... (every extra 25% moves it up one 25% step)
           2) Supertrend turns red (CE) / green (PE) on the stock's 15-minute chart
-          3) 15:15 square-off (no overnight carry; set CARRY_OVERNIGHT = True to carry again)
+          3) 15:00 square-off (no overnight carry; set CARRY_OVERNIGHT = True to carry again)
           4) Expiry day safety exit from 15:00
   One position per stock, one entry per stock per day. 2 lots per trade (1 lot if 2 lots would
   cost more than the per-position cap).
 Sizing: capital Rs 2,50,000, max 3 open positions, each position at most Rs 30,000 of premium.
+The job LOOPS every minute (like the PDH jobs): option prices of open positions are checked every
+minute, the 15-minute candles of all F&O stocks are refreshed once per completed candle.
+Env: STOP_AT=12:20 hands over to the next job (the afternoon job has no STOP_AT).
 Run:  python so_paper.py            (build the contract list if needed, then trade)
       python so_paper.py check      (test only: contracts, one stock's candles, one option quote)
 Secrets as env: DHAN_CLIENT_ID, DHAN_ACCESS_TOKEN
 Files for the dashboard: paper_so_account.csv, paper_so_trades.csv, paper_so_positions.csv,
 paper_so_pending.csv ; contract list data/so_universe.csv (not committed)"""
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -49,7 +55,12 @@ BB_LEN, BB_MULT = 20, 2.0
 RSI_LEN, RSI_HI, RSI_LO = 14, 70.0, 30.0
 ENTRY_FROM, ENTRY_TO = "09:30", "14:30"   # candle CLOSE times allowed for entries
 EXPIRY_EXIT_FROM = "15:00"
-MAX_BAR_AGE_MIN = 25          # a signal candle older than this is ignored (late run)
+MAX_BAR_AGE_MIN = 25          # Supertrend-exit check only uses a candle newer than this
+ENTRY_MAX_AGE_MIN = 8         # a BUY/SELL signal candle older than this is ignored
+TP1_PCT, TP2_PCT = 0.30, 0.40  # profit booking: +30% sell half the lots, +40% sell the rest
+TP1_LOCK_PCT = 0.15           # after the +30% booking the remaining half gets its stop raised to +15% (0 = off)
+POLL_SEC = 60                 # loop speed (option prices of open positions)
+SYNC_EVERY = 120              # push the CSVs to GitHub at most this often (seconds)
 BAR_MIN = 15
 HIST_DAYS = 12
 SLIP_PCT = 0.005              # option slippage per side (0.5%)
@@ -69,7 +80,7 @@ TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "").strip()
 
 POS_COLS = ["id", "symbol", "setup", "flags", "signal_date", "entry_date", "entry_time", "fill",
             "qty", "sl", "sl0", "t1p", "t2", "days", "last_price", "st_line", "open_pnl", "sec_id",
-            "best", "worst"]
+            "best", "worst", "tp1"]
 TRD_COLS = ["trade_id", "symbol", "setup", "flags", "signal_date", "entry_date", "entry_time",
             "entry_price", "qty", "invested", "stop_loss", "target1", "target2", "exit_date",
             "exit_time", "exit_qty", "exit_price", "exit_reason", "days_held", "gross_pnl", "costs",
@@ -357,7 +368,7 @@ def ladder_sl(fill, best, qty):
 
 
 def next_trigger(fill, best):
-    """Premium at which the stop will move next (shown as T1 on the dashboard)."""
+    """Premium at which the stop will move next (not used on the dashboard any more)."""
     g = best / fill - 1
     if g < BE_AT - 1e-9:
         return round(fill * (1 + BE_AT), 2)
@@ -390,29 +401,37 @@ def parse_hm(s):
 
 
 # ---------------- LIVE ----------------
-def live():
-    now = now_ist()
-    today = now.date()
-    tstr = f"{today:%Y-%m-%d}"
-    mins = hhmm(now)
-    if now.weekday() >= 5 or not (parse_hm("09:30") <= mins <= parse_hm("15:45")):
-        if os.environ.get("FORCE") != "1":
-            print("Market closed now - nothing to do.")
-            return
-    if tstr < START_DATE:
-        print("Before the start date.")
+DATA_FILES = [ACC_FILE, TRD_FILE, POS_FILE, PEN_FILE]
+
+
+def sync():
+    """Push the CSVs and redeploy the dashboard (only inside GitHub Actions)."""
+    if os.getenv("GITHUB_ACTIONS") != "true":
         return
-    if not CID or not TOKEN:
-        print("Dhan secret missing.")
+
+    def run(*cmd):
+        return subprocess.run(cmd, capture_output=True, text=True)
+
+    files = [f for f in DATA_FILES if os.path.exists(f)]
+    if not files:
         return
-    uni = load_universe(today)
-    if uni is None or uni.empty:
+    run("git", "add", *files)
+    if run("git", "diff", "--cached", "--quiet").returncode == 0:
         return
-    pos = read_csv(POS_FILE, POS_COLS)
-    trd = read_csv(TRD_FILE, TRD_COLS)
-    # ---- candles + indicators for every F&O stock
-    res = {}
-    n_ok = 0
+    run("git", "commit", "-m", "stock options paper update")
+    pull = run("git", "pull", "--rebase", "--autostash")
+    push = run("git", "push")
+    if pull.returncode or push.returncode:
+        print("git sync failed:", pull.stderr[-200:], push.stderr[-200:], flush=True)
+        return
+    d = run("gh", "workflow", "run", "dashboard.yml", "--ref", os.getenv("GITHUB_REF_NAME", "main"))
+    if d.returncode:
+        print("dashboard trigger failed:", d.stderr[-200:], flush=True)
+
+
+def refresh_candles(uni, now):
+    """15-minute candles + indicators for every F&O stock. None when too few stocks have data."""
+    res, n_ok = {}, 0
     for und, g in uni.groupby("und"):
         bars = fetch_bars(int(g["und_id"].iloc[0]), now)
         time.sleep(0.25)
@@ -422,16 +441,28 @@ def live():
         if a:
             res[und] = a
             n_ok += 1
-    print(f"Candles analysed for {n_ok} of {uni['und'].nunique()} stocks")
+    print(f"{now:%H:%M} candles analysed for {n_ok} of {uni['und'].nunique()} stocks", flush=True)
     if n_ok < 0.5 * uni["und"].nunique():
-        print("Too few stocks have data (token expired / holiday / data issue). Nothing changed.")
-        return
-    # freshness: the newest completed candle must be today's and recent
-    fresh = {}
+        print("Too few stocks have data (token expired / holiday / data issue). Will retry.", flush=True)
+        return None
+    return res
+
+
+def cycle(now, uni, res):
+    """One pass: option prices -> exits (stop / profit booking / Supertrend / EOD) -> entries -> files.
+    returns (open_positions, trades_closed_or_opened) or None when Dhan gave no option prices."""
+    today = now.date()
+    tstr = f"{today:%Y-%m-%d}"
+    mins = hhmm(now)
+    pos = read_csv(POS_FILE, POS_COLS)
+    trd = read_csv(TRD_FILE, TRD_COLS)
+    fresh, entry_fresh = {}, {}
     for und, a in res.items():
         close_time = a["bar_start"] + timedelta(minutes=BAR_MIN)
         age = (now.replace(tzinfo=None) - close_time).total_seconds() / 60
-        fresh[und] = (a["bar_date"] == tstr) and (age <= MAX_BAR_AGE_MIN)
+        same_day = a["bar_date"] == tstr
+        fresh[und] = same_day and age <= MAX_BAR_AGE_MIN
+        entry_fresh[und] = same_day and age <= ENTRY_MAX_AGE_MIN
         a["close_hm"] = hhmm(close_time)
     stamp = f"{now:%H:%M}"
     realized = float(pd.to_numeric(trd["net_pnl"], errors="coerce").fillna(0).sum())
@@ -445,8 +476,8 @@ def live():
     held_ids = [int(x) for x in pd.to_numeric(pos["sec_id"], errors="coerce").dropna()]
     q = fetch_quotes("NSE_FNO", held_ids) if held_ids else {}
     if q is None:
-        print("No option quotes from Dhan. Nothing changed.")
-        return
+        print("No option quotes from Dhan. Nothing changed.", flush=True)
+        return None
     keep, new_trades = [], []
     # ---- exits
     for r in pos.to_dict("records"):
@@ -458,6 +489,9 @@ def live():
             continue
         ltp = v[0]
         qty, fill = int(r["qty"]), float(r["fill"])
+        lot_sz = max(1, int(float(lot)))
+        lots_held = max(1, qty // lot_sz)
+        tp_done = str(r.get("tp1", "")).strip() in ("1", "1.0")
         best = max(num(r.get("best"), fill), ltp)
         worst = min(num(r.get("worst"), fill), ltp)
         sl0 = num(r.get("sl0")) or round(fill * (1 - SL_PCT), 2)
@@ -465,9 +499,17 @@ def live():
         new_sl = ladder_sl(fill, best, qty)
         if new_sl and new_sl > sl:
             sl = new_sl
-        why = None
+        if tp_done and TP1_LOCK_PCT:
+            sl = max(sl, round(fill * (1 + TP1_LOCK_PCT), 2))   # runner half is protected at +15%
+        why, sell_qty = None, qty
         if ltp <= sl:
             why = "TRAIL_STOP" if sl >= fill else "STOP_LOSS"
+        elif ltp >= fill * (1 + TP2_PCT):
+            why = "TARGET_40"                                   # sell everything that is left
+        elif ltp >= fill * (1 + TP1_PCT) and not tp_done:
+            why = "TARGET_30"
+            if lots_held >= 2:
+                sell_qty = (lots_held // 2) * lot_sz            # half the lots, the rest runs to +40%
         elif a and fresh.get(und):
             if otype == "CE" and not a["st_up"]:
                 why = "ST_RED"
@@ -480,34 +522,42 @@ def live():
             why = "EXPIRY"
         if why:
             px = ltp * (1 - SLIP_PCT)
-            gross = (px - fill) * qty
-            c = order_cost("BUY", fill, qty) + order_cost("SELL", px, qty)
+            gross = (px - fill) * sell_qty
+            c = order_cost("BUY", fill, sell_qty) + order_cost("SELL", px, sell_qty)
             net = gross - c
-            cash += qty * fill + net
+            cash += sell_qty * fill + net
             new_trades.append({
                 "trade_id": next_id, "symbol": r["symbol"], "setup": r["setup"], "flags": r["flags"],
                 "signal_date": r["signal_date"], "entry_date": r["entry_date"], "entry_time": r["entry_time"],
-                "entry_price": round(fill, 2), "qty": qty, "invested": round(fill * qty, 2),
+                "entry_price": round(fill, 2), "qty": sell_qty, "invested": round(fill * sell_qty, 2),
                 "stop_loss": round(sl, 2), "target1": "", "target2": "", "exit_date": tstr, "exit_time": stamp,
-                "exit_qty": qty, "exit_price": round(px, 2), "exit_reason": why,
+                "exit_qty": sell_qty, "exit_price": round(px, 2), "exit_reason": why,
                 "days_held": (today - datetime.strptime(str(r["entry_date"]), "%Y-%m-%d").date()).days + 1,
                 "gross_pnl": round(gross, 2), "costs": round(c, 2), "net_pnl": round(net, 2),
-                "net_pct": round(100 * net / (fill * qty), 2),
-                "r_multiple": round(net / (fill * qty * SL_PCT), 2), "cash_after": round(cash, 2),
+                "net_pct": round(100 * net / (fill * sell_qty), 2),
+                "r_multiple": round(net / (fill * sell_qty * SL_PCT), 2), "cash_after": round(cash, 2),
                 "best": round(best, 2), "worst": round(worst, 2),
                 "mfe_pct": round(best / fill - 1, 4), "mae_pct": round(worst / fill - 1, 4)})
             next_id += 1
-        else:
-            r["last_price"] = round(ltp, 2)
-            r["st_line"] = round(a["st_line"], 2) if a else r["st_line"]
-            r["days"] = (today - datetime.strptime(str(r["entry_date"]), "%Y-%m-%d").date()).days + 1
-            r["open_pnl"] = round((ltp - float(r["fill"])) * int(r["qty"]), 2)
-            if sl > num(r.get("sl"), 0) and new_sl and sl == new_sl:
-                print(f"  {r['symbol']}: stop moved up to {sl:.2f} (best {best:.2f}, gain {best / fill - 1:+.0%})")
-            r["sl"], r["sl0"], r["t2"] = round(sl, 2), round(sl0, 2), "-"
-            r["t1p"] = next_trigger(fill, best)
-            r["best"], r["worst"] = round(best, 2), round(worst, 2)
-            keep.append(r)
+            print(f"  SOLD {r['symbol']} {sell_qty} of {qty} @ {px:.2f} ({why}) net {net:+.0f}", flush=True)
+            if sell_qty >= qty:
+                continue                                         # position fully closed
+            qty -= sell_qty                                      # partial: half stays open
+            r["qty"], r["tp1"] = qty, 1
+            tp_done = True
+            if TP1_LOCK_PCT:
+                sl = max(sl, round(fill * (1 + TP1_LOCK_PCT), 2))
+        r["last_price"] = round(ltp, 2)
+        r["st_line"] = round(a["st_line"], 2) if a else r["st_line"]
+        r["days"] = (today - datetime.strptime(str(r["entry_date"]), "%Y-%m-%d").date()).days + 1
+        r["open_pnl"] = round((ltp - float(r["fill"])) * int(r["qty"]), 2)
+        if sl > num(r.get("sl"), 0) and new_sl and sl == new_sl:
+            print(f"  {r['symbol']}: stop moved up to {sl:.2f} (best {best:.2f}, gain {best / fill - 1:+.0%})", flush=True)
+        r["sl"], r["sl0"] = round(sl, 2), round(sl0, 2)
+        r["t1p"] = round(fill * (1 + (TP2_PCT if tp_done else TP1_PCT)), 2)     # next profit target
+        r["t2"] = round(fill * (1 + TP2_PCT), 2)
+        r["best"], r["worst"] = round(best, 2), round(worst, 2)
+        keep.append(r)
     # ---- entries
     held_und = {str(r["flags"]).split("|")[0] for r in keep}
     traded_today = {str(f).split("|")[0] for f, d in zip(trd["flags"], trd["entry_date"].astype(str)) if d == tstr} | \
@@ -515,7 +565,7 @@ def live():
                    {str(t["flags"]).split("|")[0] for t in new_trades if str(t["entry_date"]) == tstr}
     cands = []
     for und, a in sorted(res.items()):
-        if not a["signal"] or not fresh.get(und):
+        if not a["signal"] or not entry_fresh.get(und):
             continue
         if not (parse_hm(ENTRY_FROM) <= a["close_hm"] <= parse_hm(ENTRY_TO)):
             continue
@@ -541,7 +591,7 @@ def live():
                 qty = int(ct["lot"])
                 value = fill * qty
             if value > MAX_POS_VALUE or value > cash:
-                print(f"  skip {und}: position value {value:,.0f} above the cap {MAX_POS_VALUE:,.0f} / cash {cash:,.0f}")
+                print(f"  skip {und}: position value {value:,.0f} above the cap {MAX_POS_VALUE:,.0f} / cash {cash:,.0f}", flush=True)
                 continue
             cash -= value
             name = f"{und} {int(ct['strike']) if float(ct['strike']).is_integer() else ct['strike']} {ct['otype']}"
@@ -550,11 +600,12 @@ def live():
                          "flags": f"{und}|{ct['otype']}|{ct['strike']}|{ct['expiry']}|{int(ct['lot'])}",
                          "signal_date": tstr, "entry_date": tstr, "entry_time": stamp, "fill": round(fill, 2),
                          "qty": qty, "sl": round(fill * (1 - SL_PCT), 2), "sl0": round(fill * (1 - SL_PCT), 2),
-                         "t1p": round(fill * (1 + BE_AT), 2), "t2": "-", "days": 1,
+                         "t1p": round(fill * (1 + TP1_PCT), 2), "t2": round(fill * (1 + TP2_PCT), 2), "days": 1,
                          "last_price": round(v[0], 2), "st_line": round(a["st_line"], 2),
                          "open_pnl": round((v[0] - fill) * qty, 2), "sec_id": int(ct["sec_id"]),
-                         "best": round(v[0], 2), "worst": round(v[0], 2)})
+                         "best": round(v[0], 2), "worst": round(v[0], 2), "tp1": ""})
             bought.append(name)
+            print(f"  BOUGHT {name} qty {qty} @ {fill:.2f}", flush=True)
     # ---- write
     posd = pd.DataFrame(keep, columns=POS_COLS)
     posd["last_price"] = pd.to_numeric(posd["last_price"], errors="coerce").fillna(pd.to_numeric(posd["fill"], errors="coerce"))
@@ -574,10 +625,72 @@ def live():
     acc[ACC_COLS].to_csv(ACC_FILE, index=False)
     if not os.path.exists(PEN_FILE):
         pd.DataFrame(columns=["symbol", "setup", "entry", "sl", "t1", "t2", "qty"]).to_csv(PEN_FILE, index=False)
-    sigs = [(u, a["signal"]) for u, a in res.items() if a["signal"] and fresh.get(u)]
-    print(f"{tstr} {stamp}: signals {sigs[:8]}, bought {len(bought)} {bought[:6]}, sold {len(new_trades)} "
-          f"{[(t['symbol'], t['exit_reason']) for t in new_trades][:6]}, open {len(posd)}, "
-          f"cash {cash:.0f}, equity {cash + mv:.0f}")
+    return len(posd), len(new_trades) + len(bought)
+
+
+def live():
+    now = now_ist()
+    today = now.date()
+    tstr = f"{today:%Y-%m-%d}"
+    force = os.environ.get("FORCE") == "1"
+    if (now.weekday() >= 5 or not (parse_hm("09:00") <= hhmm(now) <= parse_hm("15:45"))) and not force:
+        print("Market closed now - nothing to do.")
+        return
+    if tstr < START_DATE:
+        print("Before the start date.")
+        return
+    stop_at = parse_hm(os.environ["STOP_AT"]) if os.environ.get("STOP_AT") else None
+    if stop_at and hhmm(now) >= stop_at:
+        print("Past STOP_AT - the next job takes over.")
+        return
+    if not CID or not TOKEN:
+        print("Dhan secret missing.")
+        return
+    uni = load_universe(today)
+    if uni is None or uni.empty:
+        return
+    print(f"Stock options loop started {now:%H:%M:%S}, poll {POLL_SEC}s, profit booking +{TP1_PCT:.0%}/+{TP2_PCT:.0%}", flush=True)
+    res, last_slot, next_try = {}, None, 0.0
+    last_sync, fails = time.time(), 0
+    while True:
+        t0 = time.time()
+        now = now_ist()
+        mins = hhmm(now)
+        if stop_at and mins >= stop_at:
+            print("Handing over to the next job.", flush=True)
+            break
+        if (now.weekday() >= 5 and not force) or mins >= parse_hm("15:30"):
+            break
+        slot = mins // 15
+        into_slot = (mins % 15) * 60 + now.second
+        if slot != last_slot and into_slot >= 25 and t0 >= next_try:
+            r = refresh_candles(uni, now)
+            if r is None:
+                next_try = time.time() + 180
+            else:
+                res, last_slot = r, slot
+        try:
+            out = cycle(now_ist(), uni, res)
+            fails = 0
+        except Exception as e:
+            fails += 1
+            print("cycle error:", repr(e), flush=True)
+            if fails >= 30:
+                print("Failing continuously. Stopping.", flush=True)
+                sync()
+                raise
+            time.sleep(10)
+            continue
+        if out is not None:
+            n_open, n_events = out
+            if n_events or time.time() - last_sync >= SYNC_EVERY:
+                sync()
+                last_sync = time.time()
+            if now_ist().hour * 60 + now_ist().minute >= parse_hm(EOD_EXIT_FROM) and n_open == 0 and not CARRY_OVERNIGHT:
+                print("All positions closed after the end-of-day exit time. Done for today.", flush=True)
+                break
+        time.sleep(max(5.0, POLL_SEC - (time.time() - t0)))
+    sync()
 
 
 def check():
