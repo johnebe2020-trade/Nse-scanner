@@ -1,23 +1,24 @@
-**4of4 Scan 05-Dec-26 00:56 IST | ACTIVE 4 | EXIT 0 | WATCH 12 | ERR 27 | scanned 350**
+**4of4 Scan 08-Dec-26 05:32 IST | ACTIVE 4 | EXIT 1 | WATCH 12 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
-| ACTIVE | ARFIN | METAL | 70.5 | 109.03 | 03-Dec-26 | 4/4 OK |
-| ACTIVE | BAFNAPH | HEALTH CARE | 87.0 | 660.20 | 26-Nov-26 | 4/4 OK |
-| ACTIVE | FINEORG | CHEMICAL | 72.9 | 5989.50 | 03-Dec-26 | 4/4 OK |
-| ACTIVE | GRETEX | AI | 91.5 | 245.00 | 02-Dec-26 | 4/4 OK |
-| WATCH | ABDL | FMCG | 83.6 | 898.10 | - | 3/4 NEED BB +1.3% |
-| WATCH | ACI | CHEMICAL | 59.0 | 462.95 | - | 3/4 NEED RSI +11.0pt |
-| WATCH | ANGELONE | BANK | 74.9 | 393.50 | - | 3/4 NEED BB +0.2% |
-| WATCH | CIEINDIA | AUTO | 68.8 | 401.60 | - | 3/4 NEED RSI +1.2pt |
-| WATCH | COHANCE | HEALTH CARE | 67.3 | 520.45 | - | 3/4 NEED RSI +2.7pt |
-| WATCH | HALDER | FMCG | 77.5 | 357.50 | - | 3/4 NEED BB +2.2% |
-| WATCH | JAINAM | METAL | 65.8 | 190.00 | - | 3/4 NEED RSI +4.2pt |
-| WATCH | JAYBARMARU | AUTO | 69.4 | 136.17 | - | 3/4 NEED RSI +0.6pt |
-| WATCH | PPLPHARMA | HEALTH CARE | 67.2 | 252.55 | - | 3/4 NEED RSI +2.8pt |
-| WATCH | RAMCOSYS | IT | 64.6 | 613.90 | - | 3/4 NEED RSI +5.4pt |
-| WATCH | SALSTEEL | METAL | 64.4 | 95.07 | - | 3/4 NEED RSI +5.6pt |
-| WATCH | SKMEGGPROD | FMCG | 65.2 | 244.67 | - | 3/4 NEED RSI +4.8pt |
+| ACTIVE | ARFIN | METAL | 74.3 | 113.82 | 03-Dec-26 | 4/4 OK |
+| ACTIVE | BAFNAPH | HEALTH CARE | 87.8 | 673.40 | 26-Nov-26 | 4/4 OK |
+| ACTIVE | FINEORG | CHEMICAL | 75.6 | 6109.00 | 03-Dec-26 | 4/4 OK |
+| ACTIVE | GROWW | BANK | 74.0 | 241.09 | 04-Dec-26 | 4/4 OK |
+| EXIT | GRETEX | AI | 91.5 | 245.00 | 04-Dec-26 | FAIL R1 BB |
+| WATCH | ACI | CHEMICAL | 64.8 | 480.15 | - | 3/4 NEED RSI +5.2pt |
+| WATCH | BANKINDIA | BANK | 70.1 | 168.59 | - | 3/4 NEED BB +3.0% |
+| WATCH | CHEMPLASTS | CHEMICAL | 75.0 | 272.80 | - | 3/4 NEED BB +1.4% |
+| WATCH | CUPID | FMCG | 79.1 | 439.90 | - | 3/4 NEED BB +0.8% |
+| WATCH | DALMIASUG | ENERGY | 66.7 | 524.15 | - | 3/4 NEED RSI +3.3pt |
+| WATCH | KOPRAN | HEALTH CARE | 62.1 | 301.35 | - | 3/4 NEED RSI +7.9pt |
+| WATCH | LEAPIND | AI | 66.1 | 145.96 | - | 3/4 NEED RSI +3.9pt |
+| WATCH | PARAGMILK | FMCG | 65.5 | 357.30 | - | 3/4 NEED RSI +4.5pt |
+| WATCH | RBLBANK | BANK | 65.2 | 408.90 | - | 3/4 NEED RSI +4.8pt |
+| WATCH | SHK | CHEMICAL | 64.3 | 140.04 | - | 3/4 NEED RSI +5.7pt |
+| WATCH | STARHEALTH | BANK | 62.4 | 589.00 | - | 3/4 NEED RSI +7.6pt |
+| WATCH | TRIVENI | FMCG | 65.3 | 265.84 | - | 3/4 NEED RSI +4.7pt |
 | ERR | AMBAAUTO | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | ANZEN | ENERGY/AI | - | - | - | E1 INVALID SYMBOL |
 | ERR | AVIENCE | HEALTH CARE | - | - | - | E1 INVALID SYMBOL |
