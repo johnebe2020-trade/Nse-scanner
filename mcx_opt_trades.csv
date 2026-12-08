@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,CRUDEOIL,CRUDEOIL 7600 PE,2026-12-08,16:03:28,192.28,100,2026-12-08,16:18:24,181.65,STOP LOSS,-1063.0,80,-1143.0,-1.14,193.3,182.2,0.0053,-0.0524,16:07:03
