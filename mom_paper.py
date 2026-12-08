@@ -23,7 +23,7 @@ import pandas as pd
 # ---------------- SETTINGS ----------------
 UNIVERSE_FILE = "ind_nifty500list.csv"
 CAPITAL = 500000
-MAX_PRICE, MIN_PRICE = 5.0
+MIN_PRICE = 5.0
 MIN_TURNOVER = 1e7           # 20-day average traded value, Rs 1 crore
 TOP_N = 10
 KEEP_RANK = 15
