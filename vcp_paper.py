@@ -366,6 +366,7 @@ def run(data):
     first = acc_df.empty
     last = None if first else pd.Timestamp(str(acc_df["date"].iloc[-1]))
     todo = [d for d in complete if f"{d:%Y-%m-%d}" >= START_DATE and (last is None or d > last)]
+    print("latest dates in data:", [(f"{d:%Y-%m-%d}", n) for d, n in sorted(counts.items())[-4:]], "of", syms, "stocks")
     if not todo:
         print("No new complete trading day to process (holiday, data not ready, or already done).")
         return
