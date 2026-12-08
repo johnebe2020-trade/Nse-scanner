@@ -2,9 +2,7 @@ name: Stock Options Paper
 
 on:
   schedule:
-    - cron: "2,17,32,47 4-9 * * 1-5"
-    - cron: "37,42,52,57 9 * * 1-5"
-    - cron: "2 10 * * 1-5"
+    - cron: "50 3 * * 1-5"     # 9:20 AM IST
   workflow_dispatch:
     inputs:
       mode:
@@ -13,14 +11,16 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: so-paper
   cancel-in-progress: false
 
 jobs:
-  run:
+  morning:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -35,20 +35,39 @@ jobs:
           path: data/so_universe.csv
           key: so-uni-${{ steps.d.outputs.d }}
       - run: pip install pandas numpy requests
+      - run: git config user.name paper-bot && git config user.email paper-bot@users.noreply.github.com
+      - name: Run
+        env:
+          STOP_AT: "12:20"
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u so_paper.py ${{ inputs.mode }}
+
+  afternoon:
+    needs: morning
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Today's date (IST)
+        id: d
+        run: echo "d=$(TZ=Asia/Kolkata date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Contract list cache
+        uses: actions/cache@v4
+        with:
+          path: data/so_universe.csv
+          key: so-uni-${{ steps.d.outputs.d }}
+      - run: pip install pandas numpy requests
+      - run: git config user.name paper-bot && git config user.email paper-bot@users.noreply.github.com
       - name: Run
         env:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: python -u so_paper.py ${{ inputs.mode }}
-      - name: Save results
-        run: |
-          if ! ls paper_so_*.csv >/dev/null 2>&1; then echo "nothing to save yet"; exit 0; fi
-          git config user.name "paper-bot"
-          git config user.email "paper-bot@users.noreply.github.com"
-          git add paper_so_*.csv
-          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
-          git commit -m "stock options paper update"
-          for i in 1 2 3; do
-            git pull --rebase && git push && break
-            sleep 5
-          done
