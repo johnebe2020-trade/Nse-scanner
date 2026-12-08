@@ -86,6 +86,11 @@ def fresh_price(opt, spot):
     if float(o.get("open", 0) or 0) <= 0 or float(o.get("high", 0) or 0) <= 0:
         print(f"  {opt['strike']:g} {opt['side']}: no trade today, price {ltp} ignored", flush=True)
         return 0
+    day_low = float(o.get("low", 0) or 0)
+    day_high = float(o.get("high", 0) or 0)
+    if day_low > 0 and not (day_low * 0.99 <= ltp <= day_high * 1.01):
+        print(f"  {opt['strike']:g} {opt['side']}: price {ltp} outside today's range {day_low}-{day_high}, stale, ignored", flush=True)
+        return 0
     intrinsic = max(0.0, spot - opt["strike"]) if opt["side"] == "CE" else max(0.0, opt["strike"] - spot)
     if ltp < 0.8 * intrinsic:
         print(f"  {opt['strike']:g} {opt['side']}: price {ltp} is below intrinsic {intrinsic:.2f}, ignored", flush=True)
