@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 792,ITC,ITC 305 CE,133583,PDH BREAK,2026-12-08,10:15:47,5.87,1725,5.58,6.16,6.45,0,5.95,6.0,5.85,10:18:26
-794,BHARTIARTL,BHARTIARTL 2060 CE,76651,PDH BREAK,2026-12-08,10:20:13,42.63,475,44.07,43.68,44.74,0,44.45,44.6,42.5,10:21:36
