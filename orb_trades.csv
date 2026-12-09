@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,BANKBARODA,BANKBARODA 292.5 PE,2026-12-09,10:45:50,7.17,2925,2026-12-09,10:48:33,7.53,T2 TARGET,1053.0,60,993.0,1.99,7.55,7.15,0.053,-0.0028,10:48:33
