@@ -21,6 +21,7 @@ POLL = 5
 SYNC_EVERY = 2 * 60
 START = dt.time(9, 20)
 LAST_ENTRY = dt.time(14, 45)
+ENTRY_FROM = dt.time(9, 20)
 SQUARE_OFF = dt.time(15, 15)
 
 base.COLS = COLS = {
