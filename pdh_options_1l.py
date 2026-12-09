@@ -30,7 +30,7 @@ SLIP = 0.003                      # 0.3% of premium each side
 CHARGES = 60                      # approx rupees per round trip
 POLL = 5
 SYNC_EVERY = 2 * 60
-START = dt.time(9, 15)
+START = dt.time(9, 20)
 LAST_ENTRY = dt.time(14, 45)
 SQUARE_OFF = dt.time(15, 15)
 
@@ -147,9 +147,19 @@ class Book:
         return closed + open_
 
     def check_daily_target(self):
-        """True the moment the target is hit: stops new entries. Open trades keep running
-        with their stop loss / trail and exit at the stop, at T2, or at 3:15."""
-        if self.halted or self.day_net() < DAILY_TARGET:
+        """Target hit -> no new entries, open trades keep running. If the open trades then fall back
+        and the day ends flat below the target, trading resumes. True when something changed."""
+        d = str(now().date())
+        if self.halted:
+            old_style = any(t["exit_date"] == d and t["exit_reason"] == "DAILY TARGET" for t in self.trades)
+            if not self.pos and not old_style and self.day_net() < DAILY_TARGET:
+                self.halted = False
+                if os.path.exists("pdh1l_halt.txt"):
+                    os.remove("pdh1l_halt.txt")
+                log(f"Target not secured (day net Rs {self.day_net():.0f}). Trading resumes.")
+                return True
+            return False
+        if self.day_net() < DAILY_TARGET:
             return False
         net = self.day_net()
         self.halted = True
@@ -289,7 +299,7 @@ def main():
             break
         if t >= dt.time(15, 30) and not book.pos:
             break
-        if book.halted and not book.pos:
+        if book.halted and not book.pos and not book.check_daily_target():
             log("Daily target hit earlier. Nothing more to do today.")
             break
         try:
@@ -317,7 +327,7 @@ def main():
         book.watch = []
         for s in SYMBOLS:                              # entries
             spot = px.get(ids[s])
-            if not spot or book.traded_today(s) or t >= LAST_ENTRY or book.halted:
+            if not spot or book.traded_today(s) or t >= LAST_ENTRY or t < ENTRY_FROM or book.halted:
                 continue
             high, low = lv[s]
             side = None
