@@ -1,7 +1,12 @@
-"""PDH/PDL breakout on MCX CRUDEOIL and NATURALGAS OPTIONS - LIVE PAPER (no real orders).
-Same rules as PDH Options, with T3, T4 and a trailing stop that widens:
-  BUY CALL when the futures price was at or below the previous day's high, then breaks above it
-       (not more than 0.3% above it). BUY PUT on the mirror move below the previous day's low.
+"""Opening range breakout on MCX CRUDEOIL and NATURALGAS OPTIONS - LIVE PAPER (no real orders).
+  RANGE : high and low of the futures between 9:15 and 9:20 (the first 5-minute candle).
+  TREND : HMA-Gann trend on 5-minute futures candles (Hull MA of the highs and of the lows, the
+          Gann HiLo activator: UP when a candle closes above the HMA of highs, DOWN when it closes
+          below the HMA of lows, otherwise the old trend stays).
+  BUY CALL when the futures price breaks above the range high (not more than 0.3% above it) AND the
+       trend is UP. BUY PUT when it breaks below the range low (not more than 0.3% below) AND the
+       trend is DOWN. A break against the trend is skipped (it can still enter while the price is
+       within 0.3% of the level, if the trend turns).
   ATM strike (nearest to the futures price), nearest option expiry. One trade per commodity per day.
   Money rules per trade (rupees, on the whole lot):
      STOP LOSS   : premium falls so the loss is Rs 1000
@@ -9,9 +14,8 @@ Same rules as PDH Options, with T3, T4 and a trailing stop that widens:
      T2  +Rs 2000: the trail widens (stop = best profit - Rs 750)
      T3  +Rs 3000: the trail widens again (stop = best profit - Rs 1000)
      T4  +Rs 5000: full exit
-  The trail gets wider as profit grows, so a trending day is not stopped out by a small pullback;
-  T4 caps the trade.
-  Square off at 23:25. Last entry 22:45. The job starts at once, so it can be started at any time.
+  Square off at 23:25. Last entry 22:45. Trading starts after the 9:20 range is complete; started later in
+  the day, the job rebuilds the range and waits for a fresh break.
 Uses prices from Dhan (secrets DHAN_CLIENT_ID, DHAN_TOKEN). Reuses pdh_paper.py for Dhan calls and git sync."""
 import os, csv, io, json, time, datetime as dt
 import pdh_paper as base
@@ -20,7 +24,7 @@ from pdh_paper import now, log, load, save, post, IST
 # ---------- SETTINGS ----------
 COMMODITIES = ["CRUDEOIL", "NATURALGAS"]
 NEAR = base.NEAR
-base.EXTRA_FILES.append("mcx_opt_levels.json")
+base.EXTRA_FILES.append("mcx_orb_levels.json")
 CAPITAL = 100000
 LOTS = 1
 LOT_SIZE = {"CRUDEOIL": 100, "NATURALGAS": 1250}
@@ -39,7 +43,13 @@ MIN_DTE = 1                       # option expiry must be at least this many day
 REQUIRE_TRADED = True             # ignore an option that has not traded today (stale price)
 POLL = 5
 SYNC_EVERY = 2 * 60
-START = dt.time(9, 0)
+ORB_START = dt.time(9, 15)        # opening range window
+ORB_END = dt.time(9, 20)
+ORB_DELAY = 10                    # seconds after the window ends before reading the candles
+HMA_LEN = 34                      # HMA-Gann length (set it to the length in your indicator)
+TREND_DAYS = 5                    # days of 5-minute candles used to warm up the HMA
+BAR_MIN = 5
+BAR_DELAY = 8
 LAST_ENTRY = dt.time(22, 45)
 SQUARE_OFF = dt.time(23, 25)
 END = dt.time(23, 30)
@@ -135,33 +145,29 @@ def fresh_price(opt, spot):
     return ltp
 
 
-def previous_day(secid):
-    """(date, high, low) of the last completed MCX session, from hourly candles of the futures."""
+def opening_range(secid):
+    """(high, low) of the futures between ORB_START and ORB_END today, from 1-minute candles."""
     today = now().date()
     d = post("/charts/intraday", {
         "securityId": str(secid), "exchangeSegment": SEG, "instrument": "FUTCOM",
-        "interval": "60", "oi": False,
-        "fromDate": f"{today - dt.timedelta(days=8)} 09:00:00",
-        "toDate": f"{today} 23:59:59"})
-    days = {}
-    for t, h, l in zip(d["timestamp"], d["high"], d["low"]):
-        day = dt.datetime.fromtimestamp(t, IST).date()
-        if day < today:
-            hi, lo = days.get(day, (0.0, 1e18))
-            days[day] = (max(hi, float(h)), min(lo, float(l)))
-    if not days:
-        raise RuntimeError(f"No candles for {secid}")
-    day = max(days)
-    return day, days[day][0], days[day][1]
+        "interval": "1", "oi": False,
+        "fromDate": f"{today} 09:00:00", "toDate": f"{today} 23:59:59"})
+    hi, lo, n = 0.0, 1e18, 0
+    for t, h, l in zip(d.get("timestamp") or [], d.get("high") or [], d.get("low") or []):
+        if ORB_START <= dt.datetime.fromtimestamp(float(t), IST).time() < ORB_END:
+            hi, lo, n = max(hi, float(h)), min(lo, float(l)), n + 1
+    if n < 3:
+        raise RuntimeError(f"opening range candles not available ({n} found)")
+    return hi, lo
 
 
 def get_levels(ids):
-    """{commodity: (PDH, PDL)}, cached per day so the next job starts at once."""
+    """{commodity: (range high, range low)}, cached per day so the next job starts at once."""
     today = str(now().date())
     old = {}
-    if os.path.exists("mcx_opt_levels.json"):
+    if os.path.exists("mcx_orb_levels.json"):
         try:
-            with open("mcx_opt_levels.json") as f:
+            with open("mcx_orb_levels.json") as f:
                 j = json.load(f)
             if j.get("date") == today:
                 old = j.get("levels", {})
@@ -173,19 +179,82 @@ def get_levels(ids):
             out[c] = tuple(old[c])
             continue
         try:
-            day, high, low = previous_day(sid)
+            high, low = opening_range(sid)
             out[c] = (high, low)
-            log(f"{c} previous session {day}: high {high} low {low}")
+            log(f"{c} opening range {ORB_START:%H:%M}-{ORB_END:%H:%M}: high {high} low {low}")
         except Exception as e:
             if "HTTP 401" in str(e) or "HTTP 403" in str(e):
                 raise
             print(f"{c}: no levels ({e}). Skipped.", flush=True)
         time.sleep(0.4)
     if not out:
-        raise RuntimeError("No levels fetched for any commodity")
-    with open("mcx_opt_levels.json", "w") as f:
+        raise RuntimeError("No opening range for any commodity")
+    with open("mcx_orb_levels.json", "w") as f:
         json.dump(dict(date=today, levels={k: list(v) for k, v in out.items()}), f)
     return out
+
+
+# ---------- HMA-GANN TREND ----------
+def wma(v, n):
+    """weighted moving average; None until n valid values"""
+    out = [None] * len(v)
+    w = n * (n + 1) / 2
+    for i in range(n - 1, len(v)):
+        seg = v[i - n + 1:i + 1]
+        if any(x is None for x in seg):
+            continue
+        out[i] = sum((k + 1) * x for k, x in enumerate(seg)) / w
+    return out
+
+
+def hma(v, n):
+    """Hull moving average"""
+    half, root = max(1, n // 2), max(1, int(round(n ** 0.5)))
+    a, b = wma(v, half), wma(v, n)
+    raw = [None if x is None or y is None else 2 * x - y for x, y in zip(a, b)]
+    return wma(raw, root)
+
+
+def gann_trend(highs, lows, closes, n=None):
+    """HMA-Gann: 1 = up, -1 = down, 0 = not enough candles. Uses the last finished candle."""
+    n = n or HMA_LEN
+    hi, lo = hma(highs, n), hma(lows, n)
+    trend = 0
+    for i in range(1, len(closes)):
+        if hi[i - 1] is None or lo[i - 1] is None:
+            continue
+        if closes[i] > hi[i - 1]:
+            trend = 1
+        elif closes[i] < lo[i - 1]:
+            trend = -1
+    return trend
+
+
+def last_bar_start(n):
+    """start of the most recent finished 5-minute candle (n: naive IST datetime)"""
+    t = n - dt.timedelta(seconds=BAR_DELAY)
+    floor = t.replace(minute=t.minute - t.minute % BAR_MIN, second=0, microsecond=0)
+    return floor - dt.timedelta(minutes=BAR_MIN)
+
+
+def fetch_trend(secid):
+    """HMA-Gann trend of the futures from finished 5-minute candles"""
+    today = now().date()
+    d = post("/charts/intraday", {
+        "securityId": str(secid), "exchangeSegment": SEG, "instrument": "FUTCOM",
+        "interval": str(BAR_MIN), "oi": False,
+        "fromDate": f"{today - dt.timedelta(days=TREND_DAYS)} 09:00:00",
+        "toDate": f"{today} 23:59:59"})
+    cut = now().replace(tzinfo=None) - dt.timedelta(seconds=BAR_DELAY)
+    highs, lows, closes = [], [], []
+    for t, h, l, c in zip(d.get("timestamp") or [], d.get("high") or [], d.get("low") or [], d.get("close") or []):
+        start = dt.datetime.fromtimestamp(float(t), IST).replace(tzinfo=None)
+        if start + dt.timedelta(minutes=BAR_MIN) <= cut:          # finished candles only
+            highs.append(float(h)); lows.append(float(l)); closes.append(float(c))
+    return gann_trend(highs, lows, closes), len(closes)
+
+
+TREND_NAME = {1: "UP", -1: "DOWN", 0: "unknown"}
 
 
 # ---------- BOOK ----------
@@ -236,7 +305,7 @@ class Book:
         nid = 1 + max([int(t["trade_id"]) for t in self.trades] +
                       [p["id"] for p in self.pos] + [0])
         p = dict(id=nid, stock=stock, symbol=name, secid=opt["secid"],
-                 setup="PDH BREAK" if opt["side"] == "CE" else "PDL BREAK",
+                 setup="ORB BREAKOUT" if opt["side"] == "CE" else "ORB BREAKDOWN",
                  entry_date=str(now().date()), entry_time=f"{now():%H:%M:%S}",
                  fill=fill, qty=qty, sl=round(fill - SL_RS / qty, 2),
                  t1p=round(fill + T1_RS / qty, 2),
@@ -314,8 +383,11 @@ class Book:
 
 
 # ---------- ONE PASS ----------
-def step(book, px, t, ids, options, lv, up, down):
-    """exits, then entries. px: {secid: price}. Returns True if something was bought or sold."""
+NOTED = set()
+
+
+def step(book, px, t, ids, options, lv, up, down, trend):
+    """exits, then entries. px: {secid: price}, trend: {commodity: 1/-1}. Returns True if something was bought or sold."""
     event = False
     for p in list(book.pos):
         if px.get(p["secid"], 0) > 0:
@@ -343,6 +415,13 @@ def step(book, px, t, ids, options, lv, up, down):
                 down.discard(c)
         if side and not book.can_try(c):
             side = None
+        if side and trend.get(c) != (1 if side == "CE" else -1):
+            key = (str(now().date()), c, side, trend.get(c))
+            if key not in NOTED:
+                NOTED.add(key)
+                print(f"{c} {'breakout' if side == 'CE' else 'breakdown'} skipped: HMA-Gann trend is "
+                      f"{TREND_NAME.get(trend.get(c), 'unknown')}", flush=True)
+            side = None
         if side:
             opt = min((o for o in options[c] if o["side"] == side),
                       key=lambda o: abs(o["strike"] - spot))
@@ -355,8 +434,8 @@ def step(book, px, t, ids, options, lv, up, down):
             if price > 0 and book.buy(c, opt, price):
                 event = True
                 continue
-        for ok, tag, level in ((c in up, "CE above PDH", high),
-                               (c in down, "PE below PDL", low)):
+        for ok, tag, level in ((c in up, "CE above ORH", high),
+                               (c in down, "PE below ORL", low)):
             if abs(spot / level - 1) > NEAR:
                 continue
             book.watch.append(dict(
@@ -377,17 +456,23 @@ def main():
         return
 
     ids, options = load_contracts()
-    lv = get_levels(ids)
-    ids = {c: i for c, i in ids.items() if c in lv}
-
     book = Book()
     book.write()
     base.sync()
-    while now().time() < START:
+    wait_until = dt.datetime.combine(now().date(), ORB_END) + dt.timedelta(seconds=ORB_DELAY)
+    while now().replace(tzinfo=None) < wait_until:
+        if stop_at and now().time() >= stop_at:
+            log("Handing over to next job")
+            return
         time.sleep(5)
+    lv = get_levels(ids)
+    ids = {c: i for c, i in ids.items() if c in lv}
     log("MCX options watcher started")
 
-    up, down = set(), set()
+    # started right after the range closed: a break in the first minutes counts as a fresh break
+    fresh = now().time() < dt.time(9, 30)
+    up, down = (set(ids), set(ids)) if fresh else (set(), set())
+    trend, trend_bar = {}, None
     last_sync = last_beat = time.time()
     fails = 0
     while True:
@@ -409,11 +494,25 @@ def main():
                 raise
             time.sleep(10)
             continue
-        event = step(book, px, t, ids, options, lv, up, down)
+        bar = last_bar_start(now().replace(tzinfo=None))
+        if bar != trend_bar:                                       # a new 5-minute candle has finished
+            trend_bar = bar
+            for c, sid in ids.items():
+                try:
+                    tr, n_bars = fetch_trend(sid)
+                    if trend.get(c) != tr:
+                        log(f"{c} HMA-Gann trend {TREND_NAME[tr]} ({n_bars} candles)")
+                    trend[c] = tr
+                except Exception as e:
+                    if "HTTP 401" in str(e) or "HTTP 403" in str(e):
+                        raise
+                    print(f"{c}: trend error: {e}", flush=True)
+                time.sleep(0.4)
+        event = step(book, px, t, ids, options, lv, up, down, trend)
         book.write()
         if time.time() - last_beat >= 300:
             last_beat = time.time()
-            print(f"[{now():%H:%M}] " + " | ".join(f"{c} {px.get(i, 0):g} (PDH {lv[c][0]:g}, PDL {lv[c][1]:g})"
+            print(f"[{now():%H:%M}] " + " | ".join(f"{c} {px.get(i, 0):g} (ORH {lv[c][0]:g}, ORL {lv[c][1]:g}, trend {TREND_NAME[trend.get(c, 0)]})"
                                                    for c, i in ids.items()) +
                   f" | open {len(book.pos)}", flush=True)
         if event or time.time() - last_sync >= SYNC_EVERY:
