@@ -1,1 +1,2 @@
 id,symbol,setup,flags,signal_date,entry_date,entry_time,fill,qty,sl,sl0,t1p,t2,days,last_price,st_line,open_pnl,sec_id,t3,qty0,k,part_net,part_gross,part_cost,sold_qty,sold_val,leg1_date,leg1_time,leg1_qty,leg1_price,exit_flag
+1,FSL,EMA50 BREAK,line 295.90 SL 270.60 risk 8.9%,2026-12-07,2026-12-08,09:15,296.25,135,270.6,270.6,311.06,325.88,1,293.9,282.94,-317.25,,340.69,135,0,0,0,0,0,0,,,,,
