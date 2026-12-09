@@ -119,5 +119,16 @@
       "positions": "mcx_opt_positions.csv",
       "pending": "mcx_opt_pending.csv"
     }
+  },
+    {
+    "name": "ORB Options (Rs 1 lakh)",
+    "tag": "NSE F&O",
+    "capital": 100000,
+    "files": {
+      "account": "orb_account.csv",
+      "trades": "orb_trades.csv",
+      "positions": "orb_positions.csv",
+      "pending": "orb_pending.csv"
+    }
     }
 ]
