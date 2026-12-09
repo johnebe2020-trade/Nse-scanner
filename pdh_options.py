@@ -19,7 +19,7 @@ SLIP = 0.003                      # 0.3% of premium each side
 CHARGES = 60                      # approx rupees per round trip
 POLL = 5
 SYNC_EVERY = 2 * 60
-START = dt.time(9, 15)
+START = dt.time(9, 20)
 LAST_ENTRY = dt.time(14, 45)
 SQUARE_OFF = dt.time(15, 15)
 
@@ -270,7 +270,7 @@ def main():
         book.watch = []
         for s in SYMBOLS:                              # entries
             spot = px.get(ids[s])
-            if not spot or book.traded_today(s) or t >= LAST_ENTRY:
+            if not spot or book.traded_today(s) or t >= LAST_ENTRY or t < ENTRY_FROM:
                 continue
             high, low = lv[s]
             side = None
