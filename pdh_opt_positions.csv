@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-982,SIEMENS,SIEMENS 3650 PE,139413,PDL BREAK,2026-12-09,12:07:39,93.28,175,90.42,96.14,98.99,0,90.7,93.0,90.7,12:07:39
 984,VEDL,VEDL 240 PE,149782,PDL BREAK,2026-12-09,12:18:46,5.99,1150,5.56,6.42,6.86,0,5.88,5.97,5.88,12:18:46
