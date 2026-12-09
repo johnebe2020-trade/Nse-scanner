@@ -1,12 +1,10 @@
 """Opening range breakout on MCX CRUDEOIL and NATURALGAS OPTIONS - LIVE PAPER (no real orders).
-  RANGE : high and low of the futures between 9:15 and 9:20 (the first 5-minute candle).
-  TREND : HMA-Gann trend on 5-minute futures candles (Hull MA of the highs and of the lows, the
-          Gann HiLo activator: UP when a candle closes above the HMA of highs, DOWN when it closes
-          below the HMA of lows, otherwise the old trend stays).
-  BUY CALL when the futures price breaks above the range high (not more than 0.3% above it) AND the
-       trend is UP. BUY PUT when it breaks below the range low (not more than 0.3% below) AND the
-       trend is DOWN. A break against the trend is skipped (it can still enter while the price is
-       within 0.3% of the level, if the trend turns).
+  ENTRY : BUY CALL when the HMA-Gann trend turns UP (green) on a finished 5-minute futures candle.
+          BUY PUT when it turns DOWN (red). No range needed. (Set ENTRY_MODE = "ORB" to go back to
+          the 9:15-9:20 range break + trend rule.)
+  TREND : HMA-Gann on 5-minute candles (Hull MA of the highs and of the lows, Gann HiLo activator:
+          UP when a candle closes above the HMA of highs, DOWN when it closes below the HMA of lows).
+          The first trend read after the job starts is only a baseline, entries come from the next turn.
   ATM strike (nearest to the futures price), nearest option expiry. One trade per commodity per day.
   Money rules per trade (rupees, on the whole lot):
      STOP LOSS   : premium falls so the loss is Rs 1000
@@ -54,6 +52,7 @@ LAST_ENTRY = dt.time(22, 45)
 SQUARE_OFF = dt.time(23, 25)
 END = dt.time(23, 30)
 SEG = "MCX_COMM"
+ENTRY_MODE = "HMA_FLIP"           # "HMA_FLIP": buy when the HMA turns green/red. "ORB": range break + trend
 
 base.COLS = COLS = {
     "mcx_opt_positions.csv": ["id", "stock", "symbol", "secid", "setup",
@@ -305,7 +304,8 @@ class Book:
         nid = 1 + max([int(t["trade_id"]) for t in self.trades] +
                       [p["id"] for p in self.pos] + [0])
         p = dict(id=nid, stock=stock, symbol=name, secid=opt["secid"],
-                 setup="ORB BREAKOUT" if opt["side"] == "CE" else "ORB BREAKDOWN",
+                 setup=(("HMA GREEN" if opt["side"] == "CE" else "HMA RED") if ENTRY_MODE == "HMA_FLIP"
+                        else ("ORB BREAKOUT" if opt["side"] == "CE" else "ORB BREAKDOWN")),
                  entry_date=str(now().date()), entry_time=f"{now():%H:%M:%S}",
                  fill=fill, qty=qty, sl=round(fill - SL_RS / qty, 2),
                  t1p=round(fill + T1_RS / qty, 2),
@@ -386,7 +386,7 @@ class Book:
 NOTED = set()
 
 
-def step(book, px, t, ids, options, lv, up, down, trend):
+def step(book, px, t, ids, options, lv, up, down, trend, flip=None):
     """exits, then entries. px: {secid: price}, trend: {commodity: 1/-1}. Returns True if something was bought or sold."""
     event = False
     for p in list(book.pos):
@@ -413,9 +413,13 @@ def step(book, px, t, ids, options, lv, up, down, trend):
                 side = "PE"
             else:
                 down.discard(c)
+        if ENTRY_MODE == "HMA_FLIP":
+            side = {1: "CE", -1: "PE"}.get((flip or {}).get(c))
+            if side and trend.get(c) != (1 if side == "CE" else -1):
+                side = None
         if side and not book.can_try(c):
             side = None
-        if side and trend.get(c) != (1 if side == "CE" else -1):
+        if ENTRY_MODE != "HMA_FLIP" and side and trend.get(c) != (1 if side == "CE" else -1):
             key = (str(now().date()), c, side, trend.get(c))
             if key not in NOTED:
                 NOTED.add(key)
@@ -434,6 +438,8 @@ def step(book, px, t, ids, options, lv, up, down, trend):
             if price > 0 and book.buy(c, opt, price):
                 event = True
                 continue
+        if ENTRY_MODE == "HMA_FLIP":
+            continue
         for ok, tag, level in ((c in up, "CE above ORH", high),
                                (c in down, "PE below ORL", low)):
             if abs(spot / level - 1) > NEAR:
@@ -472,7 +478,7 @@ def main():
     # started right after the range closed: a break in the first minutes counts as a fresh break
     fresh = now().time() < dt.time(9, 30)
     up, down = (set(ids), set(ids)) if fresh else (set(), set())
-    trend, trend_bar = {}, None
+    trend, trend_bar, flip = {}, None, {}
     last_sync = last_beat = time.time()
     fails = 0
     while True:
@@ -500,15 +506,17 @@ def main():
             for c, sid in ids.items():
                 try:
                     tr, n_bars = fetch_trend(sid)
-                    if trend.get(c) != tr:
+                    old = trend.get(c)
+                    if old != tr:
                         log(f"{c} HMA-Gann trend {TREND_NAME[tr]} ({n_bars} candles)")
+                    flip[c] = tr if (old in (1, -1) and tr != old and tr in (1, -1)) else None
                     trend[c] = tr
                 except Exception as e:
                     if "HTTP 401" in str(e) or "HTTP 403" in str(e):
                         raise
                     print(f"{c}: trend error: {e}", flush=True)
                 time.sleep(0.4)
-        event = step(book, px, t, ids, options, lv, up, down, trend)
+        event = step(book, px, t, ids, options, lv, up, down, trend, flip)
         book.write()
         if time.time() - last_beat >= 300:
             last_beat = time.time()
