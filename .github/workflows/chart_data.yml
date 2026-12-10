@@ -1,0 +1,38 @@
+name: Chart Data
+on:
+  schedule:
+    - cron: "*/5 3-18 * * 1-5"   # every 5 minutes, 8:30 AM to midnight IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: chart-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Restore earlier charts
+        run: |
+          git clone --depth 1 --branch chart-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" charts_out || { rm -rf charts_out; mkdir charts_out; }
+      - name: Fetch candles
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+        run: python chart_data.py
+      - name: Publish to chart-data branch
+        run: |
+          cd charts_out
+          rm -rf .git
+          git init -q -b chart-data
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "charts" || true
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" chart-data
