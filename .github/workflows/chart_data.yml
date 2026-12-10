@@ -33,6 +33,7 @@ jobs:
           git init -q -b chart-data
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
+          date -u > updated.txt
           git add -A
           git commit -q -m "charts" || true
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" chart-data
