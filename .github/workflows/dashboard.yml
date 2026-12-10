@@ -2,7 +2,7 @@ name: Dashboard
 
 on:
   workflow_run:
-    workflows: ["Paper Trader", "Supertrend Paper", "VCP Paper", "EMA Break Paper", "Momentum Paper", "Gap Reversal Paper", "MCX Options", "ORB Options"]
+    workflows: ["Paper Trader", "Supertrend Paper", "VCP Paper", "EMA Break Paper", "Momentum Paper", "Gap Reversal Paper", "MCX Options", "ORB Options", "EMA44 Paper"]
     types: [completed]
   workflow_dispatch:
   schedule:
