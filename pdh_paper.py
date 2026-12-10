@@ -198,7 +198,7 @@ def live_prices(ids):
     return {s: float(data[str(i)]["last_price"])
             for s, i in ids.items() if str(i) in data}
 
-
+_LAST_CHART = 0
 def sync():
     """Push CSVs and redeploy the dashboard (only inside GitHub Actions)."""
     if os.getenv("GITHUB_ACTIONS") != "true":
@@ -220,6 +220,14 @@ def sync():
             "--ref", os.getenv("GITHUB_REF_NAME", "main"))
     if d.returncode:
         print("dashboard trigger failed:", d.stderr, flush=True)
+
+    global _LAST_CHART
+    if time.time() - _LAST_CHART >= 300:           # refresh the trade charts at most every 5 minutes
+        _LAST_CHART = time.time()
+        c = run("gh", "workflow", "run", "chart_data.yml",
+                "--ref", os.getenv("GITHUB_REF_NAME", "main"))
+        if c.returncode:
+            print("chart trigger failed:", c.stderr, flush=True)
 
 
 class Book:
