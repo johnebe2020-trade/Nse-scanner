@@ -130,5 +130,16 @@
       "positions": "orb_positions.csv",
       "pending": "orb_pending.csv"
     }
+  },
+    {
+    "name": "EMA44 Breakout (F&O)",
+    "tag": "NSE EQ",
+    "capital": 100000,
+    "files": {
+      "account": "paper_ema44_account.csv",
+      "trades": "paper_ema44_trades.csv",
+      "positions": "paper_ema44_positions.csv",
+      "pending": "paper_ema44_pending.csv"
+    }
     }
 ]
