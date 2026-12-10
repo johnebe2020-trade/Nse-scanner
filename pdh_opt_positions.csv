@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+1008,FEDERALBNK,FEDERALBNK 355 PE,90325,PDL BREAK,2026-12-10,09:20:07,8.83,2500,8.63,9.03,9.23,0,8.8,8.8,8.8,09:20:07
