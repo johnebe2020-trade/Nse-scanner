@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 59,TATAPOWER,TATAPOWER 325 CE,151010,ORB BREAKOUT,2026-12-10,14:01:15,8.83,1450,8.49,9.17,9.52,0,8.85,8.85,8.75,14:05:12
-60,LTF,LTF 265 PE,110125,ORB BREAKDOWN,2026-12-10,14:05:55,8.98,2250,8.76,9.2,9.42,0,8.95,8.95,8.95,14:05:55
