@@ -935,3 +935,6 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-10,14:35,IDEA,CE,11.77,11.91,11.76,11.88,16891231,11.82,11.68,0.73,0.8,1.86,0.51,REJECT,no fresh option price or no cash
 2026-12-10,14:35,DELHIVERY,PE,466.05,466.35,465.45,465.75,18441,469.0,466.0,0.33,0.67,0.99,0.05,REJECT,"body 0.33 < 0.6, close position 0.67 < 0.75, volume 0.99x < 1.2x"
 2026-12-10,14:40,CHOLAFIN,PE,1758.0,1758.5,1756.4,1757.3,5094,1771.5,1758.0,0.33,0.57,0.99,0.04,REJECT,"body 0.33 < 0.6, close position 0.57 < 0.75, volume 0.99x < 1.2x"
+2026-12-10,14:45,PAYTM,PE,1708.7,1709.1,1707.3,1708.0,23132,1734.6,1708.4,0.39,0.61,0.42,0.02,REJECT,"body 0.39 < 0.6, close position 0.61 < 0.75, volume 0.42x < 1.2x"
+2026-12-10,14:45,JINDALSTEL,PE,1125.2,1125.2,1123.7,1124.6,14128,1138.3,1125.2,0.4,0.4,1.13,0.05,REJECT,"body 0.40 < 0.6, close position 0.40 < 0.75, volume 1.13x < 1.2x"
+2026-12-10,14:45,ZYDUSLIFE,CE,1248.8,1252.4,1247.0,1252.3,57956,1251.0,1230.0,0.65,0.98,0.82,0.1,REJECT,volume 0.82x < 1.2x
