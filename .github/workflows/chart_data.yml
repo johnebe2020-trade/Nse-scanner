@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: chart-data
   cancel-in-progress: false
@@ -37,3 +38,7 @@ jobs:
           git add -A
           git commit -q -m "charts" || true
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" chart-data
+      - name: Refresh dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run dashboard.yml --ref main || true
