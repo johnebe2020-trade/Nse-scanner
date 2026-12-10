@@ -37,6 +37,12 @@ th{color:var(--mut);font-weight:500}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:12px}
 h2{font-size:13px;margin:14px 0 6px}
 .err{color:var(--y);font-size:12px}
+#cm{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10;overflow:auto;padding:12px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:1000px;margin:0 auto}
+.chd{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.chd button{background:#0e1218;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px}
+#cinfo{min-height:15px;margin-bottom:4px}
+canvas{display:block}
 </style>
 </head>
 <body>
@@ -45,6 +51,7 @@ h2{font-size:13px;margin:14px 0 6px}
 <div id="summary"></div>
 <div class="grid" id="grid"></div>
 <div id="detail"></div>
+<div id="cm"></div>
 
 <script>
 const inr = n => (n<0?"-":"") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
@@ -137,11 +144,90 @@ function curve(vals){
   </svg>`;
 }
 
+const CHARTED=new Set(["pdh_trades.csv","pdh_opt_trades.csv","pdh1l_trades.csv","orb_trades.csv","mcx_opt_trades.csv"]);
+let CROWS=[], CH=null;
+const slug=(s,d)=>(s+"|"+d).replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+const hhmm=t=>new Date(t*1000+19800000).toISOString().slice(11,16);
+async function openChart(id){
+  const r=CROWS[id], d=DATA[SEL].d;
+  const box=document.getElementById("cm");
+  box.style.display="block";
+  box.innerHTML=`<div class="cbox"><div class="chd"><b>${r.symbol}</b><span class="sm">${r.entry_date}</span><span style="flex:1"></span><button onclick="chartMode(false)">Trade</button><button onclick="chartMode(true)">Full day</button><button onclick="closeChart()">Close</button></div><div id="cinfo" class="sm">loading candles...</div><canvas id="cv"></canvas></div>`;
+  let ch=null;
+  try{ const x=await fetch("charts/"+slug(r.symbol,r.entry_date)+".json?t="+Date.now()); if(x.ok) ch=await x.json(); }catch(e){}
+  if(!ch){ document.getElementById("cinfo").textContent="No candle data for this trade. Charts cover today's intraday trades and refresh every few minutes."; return; }
+  const items=d.trades.concat(d.positions).filter(x=>x.symbol===r.symbol&&x.entry_date===r.entry_date);
+  CH={ch,items,full:false};
+  drawChart();
+}
+function chartMode(f){ if(CH){ CH.full=f; drawChart(); } }
+function closeChart(){ document.getElementById("cm").style.display="none"; CH=null; }
+function drawChart(){
+  const cv=document.getElementById("cv"); if(!cv||!CH) return;
+  const {ch,items,full}=CH, n=ch.t.length, mins=ch.t.map(hhmm);
+  const idx=t=>{ const k=String(t||"").slice(0,5); let i=mins.indexOf(k); if(i<0){ i=mins.findIndex(x=>x>k); if(i<0) i=n-1; } return i; };
+  const ent=items.map(x=>idx(x.entry_time)), ext=items.filter(x=>x.exit_time).map(x=>idx(x.exit_time));
+  const anyOpen=items.some(x=>!x.exit_time);
+  let lo=0, hi=n-1;
+  if(!full && ent.length){
+    lo=Math.max(0,Math.min(...ent)-20);
+    hi=anyOpen?n-1:Math.min(n-1,Math.max(...ent.concat(ext))+20);
+  }
+  const cnt=hi-lo+1;
+  const lines=[];
+  items.forEach(x=>{
+    const open=!x.exit_time;
+    lines.push({p:num(x.entry_price||x.fill),t:"entry",c:"#6ea8fe"});
+    if(open){
+      if(num(x.sl)) lines.push({p:num(x.sl),t:"stop",c:"#ff5c6c"});
+      if(num(x.t1p)) lines.push({p:num(x.t1p),t:"T1",c:"#3ddc84"});
+      if(num(x.t2)) lines.push({p:num(x.t2),t:"T2",c:"#3ddc84"});
+    } else lines.push({p:num(x.exit_price),t:"exit",c:"#ffd166"});
+  });
+  let pmin=1e18, pmax=-1e18;
+  for(let i=lo;i<=hi;i++){ pmin=Math.min(pmin,ch.l[i]); pmax=Math.max(pmax,ch.h[i]); }
+  lines.forEach(l=>{ if(l.p>0){ pmin=Math.min(pmin,l.p); pmax=Math.max(pmax,l.p); } });
+  const pad=(pmax-pmin)*0.06||1; pmin-=pad; pmax+=pad;
+  const dpr=window.devicePixelRatio||1, W=Math.max(300,Math.min(document.documentElement.clientWidth-44,980)), H=360;
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+"px"; cv.style.height=H+"px";
+  const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const L=6,R=58,T=10,B=22, pw=(W-L-R)/cnt;
+  const X=i=>L+(i-lo+0.5)*pw, Y=p=>T+(pmax-p)*(H-T-B)/(pmax-pmin);
+  g.font="10px system-ui"; g.fillStyle="#7d8896"; g.strokeStyle="#222a35"; g.lineWidth=1;
+  for(let k=0;k<=4;k++){ const p=pmin+(pmax-pmin)*k/4, y=Y(p); g.beginPath(); g.moveTo(L,y); g.lineTo(W-R,y); g.stroke(); g.fillText(p.toFixed(2),W-R+4,y+3); }
+  const step=Math.max(1,Math.ceil(cnt/6));
+  for(let i=lo;i<=hi;i+=step){ g.fillText(mins[i],Math.max(2,Math.min(X(i)-12,W-R-28)),H-6); }
+  const bw=Math.max(1,pw*0.65);
+  for(let i=lo;i<=hi;i++){
+    const up=ch.c[i]>=ch.o[i]; g.strokeStyle=g.fillStyle=up?"#3ddc84":"#ff5c6c";
+    g.beginPath(); g.moveTo(X(i),Y(ch.h[i])); g.lineTo(X(i),Y(ch.l[i])); g.stroke();
+    const y1=Y(Math.max(ch.o[i],ch.c[i])), y2=Y(Math.min(ch.o[i],ch.c[i]));
+    g.fillRect(X(i)-bw/2,y1,bw,Math.max(1,y2-y1));
+  }
+  g.setLineDash([4,3]); g.lineWidth=1;
+  lines.forEach(l=>{ if(l.p<=0) return; g.strokeStyle=g.fillStyle=l.c; g.beginPath(); g.moveTo(L,Y(l.p)); g.lineTo(W-R,Y(l.p)); g.stroke(); g.fillText(l.t+" "+l.p.toFixed(2),W-R+4,Y(l.p)+3); });
+  g.setLineDash([]);
+  const tri=(x,y,up,c)=>{ g.fillStyle=c; g.beginPath(); if(up){g.moveTo(x,y-2);g.lineTo(x-6,y+10);g.lineTo(x+6,y+10);}else{g.moveTo(x,y+2);g.lineTo(x-6,y-10);g.lineTo(x+6,y-10);} g.closePath(); g.fill(); };
+  items.forEach(x=>{
+    const e=idx(x.entry_time); if(e>=lo&&e<=hi) tri(X(e),Y(num(x.entry_price||x.fill)),true,"#6ea8fe");
+    if(x.exit_time){ const q=idx(x.exit_time); if(q>=lo&&q<=hi){ tri(X(q),Y(num(x.exit_price)),false,"#ffd166"); g.fillStyle="#ffd166"; g.fillText(x.exit_reason||"exit",Math.min(X(q)+8,W-R-70),Y(num(x.exit_price))-8); } }
+  });
+  const info=document.getElementById("cinfo");
+  const tot=items.filter(x=>x.net_pnl!==undefined&&x.exit_time).reduce((a,x)=>a+num(x.net_pnl),0);
+  const base=`${items.length} trade${items.length===1?"":"s"} on this contract today`+(items.some(x=>x.exit_time)?` · net ${inr(tot)}`:"")+" · tap the chart for candle values";
+  info.textContent=base;
+  cv.onpointerdown=cv.onpointermove=ev=>{
+    const rc=cv.getBoundingClientRect(), i=Math.round((ev.clientX-rc.left-L)/pw-0.5)+lo;
+    if(i>=lo&&i<=hi) info.textContent=`${mins[i]}  O ${ch.o[i]}  H ${ch.h[i]}  L ${ch.l[i]}  C ${ch.c[i]}`;
+  };
+}
+
 function table(rows, cols, empty){
   if(!rows.length) return `<div class="sm">${empty}</div>`;
   return `<table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr>`+
     rows.map(r=>`<tr>${cols.map(c=>{
       let v=r[c[0]];
+      if(c[2]==="chart"){const id=CROWS.push(r)-1;return `<td><a href="#" onclick="openChart(${id});return false" style="color:var(--b)">chart</a></td>`;}
       if(c[2]==="pnl"){const n=num(v);return `<td class="${cls(n)}">${inr2(n)}</td>`;}
       return `<td>${v}</td>`;}).join("")}</tr>`).join("")+`</table>`;
 }
@@ -190,23 +276,25 @@ function portfolio(DATA){
     <tr><th>#</th><th>Strategy</th><th>Capital</th><th>Net P&L</th><th>Return</th><th>Booked</th><th>Open</th>
     <th>Gross (booked)</th><th>Brokerage + taxes</th><th>Trades</th><th>Win</th><th>Cash in use</th><th>Peak cash used</th></tr>`+
     rows.map(line).join("")+line(tot)+`</table>
-    <div class="sm" style="margin-top:6px">Net = booked + open, after costs. Costs = modeled brokerage, STT and charges per trade (slippage is already inside the fill prices). Cash in use = money in open positions now. Peak cash used = highest end-of-day amount in open positions (all strategies together for the total row).</div></div>`;
+    <div class="sm" style="margin-top:6px">Net = booked + open, after costs. Costs = modeled brokerage, STT and charges per trade (slippage is already inside the fill prices). Cash in use = money in open positions now. Peak cash used = highest amount held in open positions at any moment, from entry and exit times (all strategies together for the total row).</div></div>`;
 }
 let DATA=[], SEL=null, VIEW="latest";
 function show(i,quiet){
   SEL=i;
   const {s,d,m}=DATA[i];
+  CROWS=[];
+  const cc=CHARTED.has(s.files.trades)?[["","Chart","chart"]]:[];
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
   const all=[...d.trades].reverse();
   const trades=VIEW==="today"?all.filter(t=>t.exit_date===today):all.slice(0,50);
   document.getElementById("detail").innerHTML=
     `<h2>${s.name}: equity curve</h2><div class="wrap">${curve(m.eq)}</div>
      <h2>Open positions (${d.positions.length})</h2>
-     <div class="wrap">${table(d.positions,[["symbol","Symbol"],["setup","Setup"],["entry_date","Entry date"],["entry_time","Time"],["fill","Fill"],["qty","Qty"],["sl","Stop"],["t1p","T1"],["t2","T2"],["days","Days"]],"No open positions.")}</div>
+     <div class="wrap">${table(d.positions,[["symbol","Symbol"],["setup","Setup"],["entry_date","Entry date"],["entry_time","Time"],["fill","Fill"],["qty","Qty"],["sl","Stop"],["t1p","T1"],["t2","T2"],["days","Days"]].concat(cc),"No open positions.")}</div>
      <h2>Pending orders for next session (${d.pending.length})</h2>
      <div class="wrap">${table(d.pending,[["symbol","Symbol"],["setup","Setup"],["entry","Buy above"],["sl","Stop"],["t1","T1"],["t2","T2"],["qty","Qty"]],"No pending orders.")}</div>
      <h2>Closed trades (${VIEW==="today"?"today: "+trades.length:"latest 50"}) <button onclick="VIEW=VIEW==='today'?'latest':'today';show(SEL,true)">${VIEW==="today"?"Show latest 50":"Show today"}</button></h2>
-     <div class="wrap">${table(trades,[["symbol","Symbol"],["entry_date","Entry"],["exit_date","Exit"],["entry_price","Entry px"],["exit_price","Exit px"],["exit_reason","Reason"],["net_pnl","Net P&L","pnl"],["r_multiple","R"]],"No closed trades yet.")}</div>`;
+     <div class="wrap">${table(trades,[["symbol","Symbol"],["entry_date","Entry"],["exit_date","Exit"],["entry_price","Entry px"],["exit_price","Exit px"],["exit_reason","Reason"],["net_pnl","Net P&L","pnl"],["r_multiple","R"]].concat(cc),"No closed trades yet.")}</div>`;
   if(!quiet) document.getElementById("detail").scrollIntoView({behavior:"smooth"});
 }
 
