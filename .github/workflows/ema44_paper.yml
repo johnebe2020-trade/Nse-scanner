@@ -23,7 +23,8 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add paper_ema44_*.csv ema44_universe.txt
+          git add ema44_universe.txt
+          git add paper_ema44_*.csv || true
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
