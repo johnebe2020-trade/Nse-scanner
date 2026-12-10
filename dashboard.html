@@ -146,14 +146,26 @@ function table(rows, cols, empty){
       return `<td>${v}</td>`;}).join("")}</tr>`).join("")+`</table>`;
 }
 const RANK_BY = "ret";   // "ret" = rank by return % on capital, "net" = rank by rupees
-
+function peakCash(list){
+  const key=(d,t)=>(d||"")+" "+(t?(String(t).length===5?t+":00":String(t)):"00:00:00");
+  const ev=[];
+  list.forEach(d=>{
+    (d.trades||[]).forEach(t=>{const v=num(t.entry_price)*num(t.qty);
+      ev.push([key(t.entry_date,t.entry_time),v],[key(t.exit_date,t.exit_time),-v]);});
+    (d.positions||[]).forEach(p=>ev.push([key(p.entry_date,p.entry_time),num(p.fill)*num(p.qty)]));
+  });
+  ev.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]);
+  let cur=0,pk=0;
+  ev.forEach(e=>{cur+=e[1]; if(cur>pk) pk=cur;});
+  return pk;
+}
 function portfolio(DATA){
   const rows=DATA.map(({s,d,m})=>{
     const T=d.trades, A=d.account;
     const gross=T.reduce((a,t)=>a+num(t.gross_pnl),0);
     const costs=T.reduce((a,t)=>a+num(t.costs),0);
     const last=A[A.length-1]||{};
-    const peak=A.reduce((a,r)=>Math.max(a,num(r.invested_at_cost)),0);
+    const peak=peakCash([d]);
     return {name:s.name,cap:s.capital,net:m.net,ret:s.capital?100*m.net/s.capital:0,
       booked:m.booked,open:m.open,gross,costs,trades:m.closed,win:m.win,pf:m.pf,
       cash:num(last.invested_at_cost),peak};
@@ -164,7 +176,7 @@ function portfolio(DATA){
   const sum=k=>rows.reduce((a,r)=>a+r[k],0);
   const tot={name:"ALL STRATEGIES",cap:sum("cap"),net:sum("net"),booked:sum("booked"),open:sum("open"),
     gross:sum("gross"),costs:sum("costs"),trades:sum("trades"),cash:sum("cash"),
-    peak:Math.max(0,...Object.values(byDate))};
+    peak:peakCash(DATA.map(x=>x.d))};
   tot.ret=tot.cap?100*tot.net/tot.cap:0;
   const pct=n=>(n>0?"+":"")+n.toFixed(2)+"%";
   const td=(v,c)=>`<td class="${c||""}">${v}</td>`;
