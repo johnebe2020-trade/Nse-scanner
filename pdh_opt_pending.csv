@@ -1,36 +1,35 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
-ADANIENT,PE below PDL (no chase),2501.0,-,-,-,309,2482.9
-ADANIPOWER,PE below PDL,187.01,-,-,-,3550,188.35
-AMBUJACEM,PE below PDL,362.5,-,-,-,1200,363.8
-AUBANK,CE above PDH,967.9,-,-,-,500,961.5
-AUROPHARMA,CE above PDH,1914.5,-,-,-,550,1904.0
-BEL,CE above PDH,422.0,-,-,-,1425,420.5
-BRITANNIA,CE above PDH,4948.0,-,-,-,125,4914.3
+ADANIENT,PE below PDL (no chase),2501.0,-,-,-,309,2485.2
+ADANIPOWER,PE below PDL,187.01,-,-,-,3550,188.37
+AMBUJACEM,PE below PDL,362.5,-,-,-,1200,363.9
+AUBANK,CE above PDH,967.9,-,-,-,500,961.6
+AUROPHARMA,CE above PDH,1914.5,-,-,-,550,1904.4
+BEL,CE above PDH,422.0,-,-,-,1425,420.4
+BRITANNIA,CE above PDH,4948.0,-,-,-,125,4912.0
 COALINDIA,CE above PDH,393.6,-,-,-,1350,390.1
 COCHINSHIP,PE below PDL (no chase),1131.1,-,-,-,400,1126.5
-DATAPATTNS,CE above PDH,4775.0,-,-,-,125,4734.1
-DIXON,PE below PDL (no chase),12550.0,-,-,-,50,12469.0
-DLF,CE above PDH,797.0,-,-,-,950,792.2
-GLENMARK,PE below PDL,2967.0,-,-,-,375,2968.6
-HAL,PE below PDL,5450.0,-,-,-,150,5495.5
-HDFCLIFE,CE above PDH,586.7,-,-,-,1100,586.4
-HINDALCO,PE below PDL (no chase),910.4,-,-,-,700,905.15
-IDFCFIRSTB,CE above PDH,84.2,-,-,-,9275,83.99
+DATAPATTNS,CE above PDH,4775.0,-,-,-,125,4736.5
+DIXON,PE below PDL (no chase),12550.0,-,-,-,50,12471.0
+DLF,CE above PDH,797.0,-,-,-,950,792.45
+GLENMARK,PE below PDL,2967.0,-,-,-,375,2970.6
+HAL,PE below PDL,5450.0,-,-,-,150,5497.5
+HINDALCO,PE below PDL (no chase),910.4,-,-,-,700,905.6
+IDFCFIRSTB,CE above PDH,84.2,-,-,-,9275,84.0
 IRFC,PE below PDL (no chase),79.23,-,-,-,5425,79.05
-KAYNES,PE below PDL (no chase),2706.1,-,-,-,150,2694.7
-LICI,PE below PDL (no chase),405.25,-,-,-,1400,404.9
+KAYNES,PE below PDL (no chase),2706.1,-,-,-,150,2694.9
+LICI,PE below PDL,405.25,-,-,-,1400,405.35
 LUPIN,PE below PDL,2086.3,-,-,-,425,2098.9
-MANKIND,CE above PDH,2779.9,-,-,-,250,2764.9
-NYKAA,PE below PDL,370.1,-,-,-,3125,371.6
+MANKIND,CE above PDH,2779.9,-,-,-,250,2768.6
+NYKAA,PE below PDL,370.1,-,-,-,3125,372.5
 PFC,PE below PDL (no chase),318.65,-,-,-,1300,317.6
-PHOENIXLTD,CE above PDH,2294.4,-,-,-,350,2282.1
-RECLTD,PE below PDL (no chase),289.0,-,-,-,1575,288.35
-SIEMENS,PE below PDL (no chase),3657.0,-,-,-,175,3627.0
-SUNPHARMA,CE above PDH,1946.3,-,-,-,350,1937.0
+PHOENIXLTD,CE above PDH,2294.4,-,-,-,350,2282.3
+RECLTD,PE below PDL (no chase),289.0,-,-,-,1575,288.4
+SIEMENS,PE below PDL (no chase),3657.0,-,-,-,175,3628.9
+SUNPHARMA,CE above PDH,1946.3,-,-,-,350,1937.5
 SUZLON,PE below PDL (no chase),34.2,-,-,-,12700,33.93
-TATASTEEL,PE below PDL (no chase),161.38,-,-,-,2750,160.73
-TCS,PE below PDL,2630.2,-,-,-,225,2647.3
-TITAN,PE below PDL (no chase),4775.4,-,-,-,175,4749.0
+TATASTEEL,PE below PDL (no chase),161.38,-,-,-,2750,160.77
+TCS,PE below PDL,2630.2,-,-,-,225,2648.0
+TITAN,PE below PDL (no chase),4775.4,-,-,-,175,4749.3
 TORNTPHARM,PE below PDL,4961.5,-,-,-,125,4993.0
-TVSMOTOR,CE above PDH,4423.5,-,-,-,175,4392.0
-WIPRO,PE below PDL (no chase),198.5,-,-,-,3000,197.57
+TVSMOTOR,CE above PDH,4423.5,-,-,-,175,4393.0
+WIPRO,PE below PDL (no chase),198.5,-,-,-,3000,197.65
