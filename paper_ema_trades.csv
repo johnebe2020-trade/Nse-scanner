@@ -1,1 +1,2 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,leg1_date,leg1_time,leg1_qty,leg1_price,exit_date,exit_time,exit_qty,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after
+1,DIXON,EMA50 BREAK,line 13655.00 SL 12605.00 risk 7.8%,2026-12-08,2026-12-09,09:15,13660.83,2,27321.66,12605.0,14343.87,15026.91,,,,,2026-12-10,09:15,2,12843.58,EMA_EXIT,2,-1634.51,83.3,-1717.81,-6.29,-0.81,378570.46
