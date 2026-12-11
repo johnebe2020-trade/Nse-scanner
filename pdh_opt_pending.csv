@@ -1,45 +1,47 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
-ADANIPOWER,PE below PDL,187.01,-,-,-,3550,188.19
-ALKEM,CE above PDH,5144.0,-,-,-,125,5094.0
-ALKEM,PE below PDL,5058.0,-,-,-,125,5094.0
-AMBUJACEM,PE below PDL,362.5,-,-,-,1200,363.45
-AUBANK,PE below PDL,947.7,-,-,-,500,951.6
-AUROPHARMA,CE above PDH,1914.5,-,-,-,550,1899.9
-BEL,CE above PDH,422.0,-,-,-,1425,420.15
-BRITANNIA,PE below PDL,4850.0,-,-,-,125,4887.4
-CIPLA,CE above PDH,1507.4,-,-,-,425,1506.7
-COALINDIA,PE below PDL,385.35,-,-,-,1350,388.75
-COCHINSHIP,PE below PDL (no chase),1131.1,-,-,-,400,1120.0
-CUMMINSIND,PE below PDL (no chase),4226.0,-,-,-,100,4197.8
-DATAPATTNS,CE above PDH,4775.0,-,-,-,125,4729.8
-DLF,PE below PDL,782.5,-,-,-,950,783.4
+ADANIENT,PE below PDL (no chase),2501.0,-,-,-,309,2478.8
+ADANIPOWER,PE below PDL,187.01,-,-,-,3550,188.23
+ALKEM,CE above PDH,5144.0,-,-,-,125,5097.0
+ALKEM,PE below PDL,5058.0,-,-,-,125,5097.0
+AMBUJACEM,PE below PDL,362.5,-,-,-,1200,363.5
+AUBANK,PE below PDL,947.7,-,-,-,500,953.0
+AUROPHARMA,CE above PDH,1914.5,-,-,-,550,1901.1
+BEL,CE above PDH,422.0,-,-,-,1425,420.05
+BRITANNIA,PE below PDL,4850.0,-,-,-,125,4892.0
+COALINDIA,PE below PDL,385.35,-,-,-,1350,388.9
+COCHINSHIP,PE below PDL (no chase),1131.1,-,-,-,400,1120.7
+CUMMINSIND,PE below PDL (no chase),4226.0,-,-,-,100,4199.8
+DATAPATTNS,CE above PDH,4775.0,-,-,-,125,4732.5
+DIXON,PE below PDL (no chase),12550.0,-,-,-,50,12447.0
+DLF,PE below PDL,782.5,-,-,-,950,783.45
 GLENMARK,PE below PDL,2967.0,-,-,-,375,2973.7
-HAL,PE below PDL,5450.0,-,-,-,150,5488.0
-HAVELLS,PE below PDL (no chase),1090.4,-,-,-,500,1083.0
-HINDALCO,PE below PDL (no chase),910.4,-,-,-,700,906.0
-ICICIBANK,PE below PDL (no chase),1655.2,-,-,-,700,1650.4
-ICICILIFE,PE below PDL,450.0,-,-,-,925,454.45
-IDFCFIRSTB,PE below PDL,82.81,-,-,-,9275,83.22
-INDHOTEL,PE below PDL,903.5,-,-,-,1000,910.35
-INDUSINDBK,PE below PDL,960.45,-,-,-,700,961.9
-IOC,PE below PDL,145.16,-,-,-,4875,146.4
-IRFC,PE below PDL (no chase),79.23,-,-,-,5425,78.64
-JINDALSTEL,PE below PDL (no chase),1116.9,-,-,-,625,1106.0
+HAL,PE below PDL,5450.0,-,-,-,150,5491.0
+HAVELLS,PE below PDL (no chase),1090.4,-,-,-,500,1086.6
+HINDALCO,PE below PDL (no chase),910.4,-,-,-,700,906.55
+ICICIBANK,PE below PDL (no chase),1655.2,-,-,-,700,1650.2
+ICICILIFE,PE below PDL,450.0,-,-,-,925,454.3
+IDFCFIRSTB,PE below PDL,82.81,-,-,-,9275,83.25
+INDHOTEL,PE below PDL,903.5,-,-,-,1000,910.7
+INDUSINDBK,PE below PDL,960.45,-,-,-,700,962.85
+IOC,PE below PDL,145.16,-,-,-,4875,146.45
+IRFC,PE below PDL (no chase),79.23,-,-,-,5425,78.72
+JINDALSTEL,PE below PDL (no chase),1116.9,-,-,-,625,1106.3
 JSWSTEEL,PE below PDL (no chase),1311.2,-,-,-,675,1308.3
-KAYNES,PE below PDL (no chase),2706.1,-,-,-,150,2696.4
-LICI,PE below PDL (no chase),405.25,-,-,-,1400,401.5
-LUPIN,PE below PDL,2086.3,-,-,-,425,2099.7
-MANKIND,CE above PDH,2779.9,-,-,-,250,2760.8
-NBCC,PE below PDL (no chase),73.72,-,-,-,6500,73.3
-NYKAA,PE below PDL,370.1,-,-,-,3125,370.95
-PFC,PE below PDL (no chase),318.65,-,-,-,1300,317.0
-PHOENIXLTD,PE below PDL,2238.9,-,-,-,350,2250.4
-POLICYBZR,PE below PDL,1211.1,-,-,-,350,1219.5
-RECLTD,PE below PDL (no chase),289.0,-,-,-,1575,287.25
-SUNPHARMA,CE above PDH,1946.3,-,-,-,350,1931.8
-SUZLON,PE below PDL (no chase),34.2,-,-,-,12700,33.86
-TATASTEEL,PE below PDL (no chase),161.38,-,-,-,2750,160.34
-TCS,PE below PDL,2630.2,-,-,-,225,2638.1
-TITAN,PE below PDL (no chase),4775.4,-,-,-,175,4747.3
-TORNTPHARM,PE below PDL,4961.5,-,-,-,125,4986.0
-WIPRO,PE below PDL (no chase),198.5,-,-,-,3000,197.2
+KAYNES,PE below PDL (no chase),2706.1,-,-,-,150,2697.7
+LICHSGFIN,PE below PDL (no chase),574.4,-,-,-,1000,569.2
+LICI,PE below PDL (no chase),405.25,-,-,-,1400,401.8
+LUPIN,PE below PDL,2086.3,-,-,-,425,2101.0
+MANKIND,CE above PDH,2779.9,-,-,-,250,2765.0
+NBCC,PE below PDL (no chase),73.72,-,-,-,6500,73.31
+NYKAA,PE below PDL,370.1,-,-,-,3125,370.9
+PFC,PE below PDL (no chase),318.65,-,-,-,1300,317.1
+PHOENIXLTD,PE below PDL,2238.9,-,-,-,350,2253.0
+POLICYBZR,PE below PDL,1211.1,-,-,-,350,1220.0
+RECLTD,PE below PDL (no chase),289.0,-,-,-,1575,287.4
+SUNPHARMA,CE above PDH,1946.3,-,-,-,350,1936.3
+SUZLON,PE below PDL (no chase),34.2,-,-,-,12700,33.89
+TATASTEEL,PE below PDL (no chase),161.38,-,-,-,2750,160.42
+TCS,PE below PDL,2630.2,-,-,-,225,2641.7
+TITAN,PE below PDL (no chase),4775.4,-,-,-,175,4750.5
+TORNTPHARM,PE below PDL,4961.5,-,-,-,125,4989.0
+WIPRO,PE below PDL (no chase),198.5,-,-,-,3000,197.27
