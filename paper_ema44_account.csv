@@ -1,2 +1,3 @@
 date,cash,invested_at_cost,open_positions,market_value,equity,realized_pnl_total,closed_trades,pending_orders
-2026-12-09,100000,0,0,0,100000,0,0,1
+2026-12-09,100000.0,0.0,0,0.0,100000.0,0,0,1
+2026-12-11,80008.9,19991.1,1,20113.2,100122.1,0,0,0
