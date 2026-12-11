@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 1289,APLAPOLLO,APLAPOLLO 1600 PE,78331,PDL BREAK,2026-12-11,11:50:20,40.02,350,38.59,41.45,42.88,0,40.0,40.0,39.9,11:53:24
-1292,SRF,SRF 2660 PE,142251,PDL BREAK,2026-12-11,12:05:13,47.74,200,45.24,50.24,52.74,0,47.6,47.6,47.6,12:05:13
