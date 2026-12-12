@@ -1,0 +1,33 @@
+PDH Options back-test, trades from 2026-11-30: 1314 of 1314 replayed
+Data notes: no contract/candles 0, no stock level 0, entry minute without a break of the level 3, recorded entry 1% or more away from the candle price 503, Dhan call failures 0
+Recorded (actual paper) net on these trades: 288,771
+
+variant                   taken  skip  win%       net  avg win avg loss   SL   T2 trail    PF
+base                       1266    48    59   151,909      651     -640  490  370   399  1.46
+exits                      1266    48    50   167,077    1,043     -790  615  351   274  1.34
+confirm                     786   528    52     5,366      612     -637  352  195   232  1.02
+futures                     944   370    60   117,340      625     -628  352  269   319  1.50
+itm                        1213   101    61   221,841      729     -671  447  445   308  1.70
+exits+confirm               786   528    44   -21,801      965     -796  435  169   158  0.94
+exits+confirm+futures       589   725    44   -13,191      965     -787  327  128   120  0.95
+all_four                    562   752    47    50,961    1,089     -794  287  161   101  1.22
+
+Net by day
+variant                     11-30    12-01    12-02    12-03    12-04    12-07    12-08    12-09    12-10    12-11
+base                          -17   15,086   19,209    6,666   34,233   12,098   25,152   23,893   16,844   -1,255
+exits                        -316    5,429   23,303    2,058   35,558   17,958   33,897   29,451   23,062   -3,324
+confirm                       261    9,070    2,022      -91    8,706   -2,317   -4,769    2,899  -10,677      262
+futures                      -604   19,364   17,479    6,148   14,805    9,408   19,043   17,950   11,497    2,249
+itm                          -490    7,979   38,306   18,437   40,126   17,547   35,180   38,118   28,806   -2,167
+exits+confirm                -753   -1,875    2,699  -11,595    6,562   -5,198   -5,150    5,539     -341  -11,688
+exits+confirm+futures        -753    5,047    7,169   -9,276   -2,901   -4,742    3,853   -2,248     -947   -8,393
+all_four                     -763    3,527   18,758    3,913   -6,996    2,130   19,737    5,459   10,785   -5,589
+actual (recorded)             189    5,947   24,086    8,644  112,022   65,282   46,979   31,988    9,191  -15,557
+
+Net by entry time (base vs all_four)
+before 9:20              trades  197   base    36,960   all four    17,794
+9:20-9:30                trades  208   base    16,338   all four    -3,421
+9:30-10:00               trades  252   base    34,057   all four     5,772
+10-11                    trades  307   base    27,827   all four     4,956
+11-13                    trades  244   base    32,899   all four    28,272
+after 13:00              trades  106   base     3,827   all four    -2,411
