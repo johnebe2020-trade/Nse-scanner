@@ -2,19 +2,31 @@
 import os, csv, io, time, datetime as dt
 import requests
 import pdh_paper as base          # reuses stocks list, Dhan calls, sync
-from pdh_paper import now, log, load, save, post
+from pdh_paper import now, log, load, save, post, IST
 
 # ---------- SETTINGS ----------
 SYMBOLS = base.SYMBOLS            # all F&O stocks, built in pdh_paper.py
 NEAR = base.NEAR
 base.EXTRA_FILES.append("pdh_opt_levels.json")
-CAPITAL = 500000
+base.EXTRA_FILES.append("pdh_opt_shadow.csv")
+CAPITAL = 750000                  # was 500000 (ITM options cost about 24% more)
 LOTS = 1
-SL_RS = 500                       # first stop: loss in rupees
-T1_RS = 500                       # trailing starts here
-T2_RS = 1000                      # full exit here
-TRAIL_RS = 250                    # stop stays this far below best profit
-MAX_CHASE = 0.003
+SL_RS = 650                       # first stop: loss in rupees (was 500)
+T1_RS = 1000                      # trailing starts here (was 500)
+T2_RS = 1500                      # full exit here (was 1000)
+TRAIL_RS = 500                    # stop stays this far below best profit (was 250)
+MAX_CHASE = 0.003                 # skip a fresh break if price is >0.3% beyond the level
+CONFIRM_ON = False                # True = wait CONFIRM_SECS before buying (switched OFF)
+CONFIRM_SECS = 40                 # price must stay beyond the level this long before we buy
+CONFIRM_CHASE = 0.005             # while confirming, allow up to 0.5% beyond the level
+ITM_STEPS = 1                     # strike: ATM moved this many steps in the money
+FUT_FILTER = False                # True = futures trend must agree (CE: up, PE: down) (switched OFF)
+SHADOW_FILE = "pdh_opt_shadow.csv"  # logs what the wait and the filter WOULD have said
+HMA_LEN = 34                      # HMA-Gann length on futures 5-minute candles
+TREND_DAYS = 5                    # days of candles used to warm up the HMA
+BAR_MIN = 5
+BAR_DELAY = 8
+TREND_CACHE_SECS = 30             # reuse a stock's futures trend for this long
 SLIP = 0.003                      # 0.3% of premium each side
 CHARGES = 60                      # approx rupees per round trip
 POLL = 5
@@ -76,6 +88,130 @@ def quotes(eq_ids, opt_ids):
     data = post("/marketfeed/ohlc", body)["data"]
     return {int(k): float(v["last_price"])
             for seg in data.values() for k, v in seg.items()}
+
+
+def load_futures():
+    """{stock: secid, expiry} of the nearest stock future (NSE FUTSTK) from the Dhan master."""
+    today = str(now().date())
+    best = {}
+    for r in csv.DictReader(io.StringIO(base.master_text())):
+        if (r.get("SEM_EXM_EXCH_ID") != "NSE"
+                or r.get("SEM_INSTRUMENT_NAME") != "FUTSTK"):
+            continue
+        parts = r["SEM_TRADING_SYMBOL"].split("-")       # NAME-Dec2026-FUT
+        if len(parts) < 3:
+            continue
+        s = "-".join(parts[:-2])
+        exp = r["SEM_EXPIRY_DATE"][:10]
+        if s in SYMBOLS and exp >= today and (s not in best or exp < best[s]["expiry"]):
+            best[s] = dict(secid=int(r["SEM_SMST_SECURITY_ID"]), expiry=exp)
+    return best
+
+
+def pick_option(rows, side, spot):
+    """ATM strike, then ITM_STEPS strikes in the money (CE: lower strike, PE: higher strike)."""
+    strikes = sorted({o["strike"] for o in rows if o["side"] == side})
+    atm = min(range(len(strikes)), key=lambda i: abs(strikes[i] - spot))
+    i = atm - ITM_STEPS if side == "CE" else atm + ITM_STEPS
+    i = max(0, min(len(strikes) - 1, i))
+    return next(o for o in rows if o["side"] == side and o["strike"] == strikes[i])
+
+
+def wma(v, n):
+    """weighted moving average; None until n valid values"""
+    out = [None] * len(v)
+    w = n * (n + 1) / 2
+    for i in range(n - 1, len(v)):
+        seg = v[i - n + 1:i + 1]
+        if any(x is None for x in seg):
+            continue
+        out[i] = sum((k + 1) * x for k, x in enumerate(seg)) / w
+    return out
+
+
+def hma(v, n):
+    """Hull moving average"""
+    half, root = max(1, n // 2), max(1, int(round(n ** 0.5)))
+    a, b = wma(v, half), wma(v, n)
+    raw = [None if x is None or y is None else 2 * x - y for x, y in zip(a, b)]
+    return wma(raw, root)
+
+
+def gann_trend(highs, lows, closes, n=None):
+    """HMA-Gann: 1 = up, -1 = down, 0 = not enough candles. Uses finished candles."""
+    n = n or HMA_LEN
+    hi, lo = hma(highs, n), hma(lows, n)
+    trend = 0
+    for i in range(1, len(closes)):
+        if hi[i - 1] is None or lo[i - 1] is None:
+            continue
+        if closes[i] > hi[i - 1]:
+            trend = 1
+        elif closes[i] < lo[i - 1]:
+            trend = -1
+    return trend
+
+
+def fetch_trend(secid):
+    """HMA-Gann trend of the stock future from finished 5-minute candles -> (trend, candles)"""
+    today = now().date()
+    d = post("/charts/intraday", {
+        "securityId": str(secid), "exchangeSegment": "NSE_FNO", "instrument": "FUTSTK",
+        "interval": str(BAR_MIN), "oi": False,
+        "fromDate": f"{today - dt.timedelta(days=TREND_DAYS)} 09:00:00",
+        "toDate": f"{today} 23:59:59"})
+    cut = now().replace(tzinfo=None) - dt.timedelta(seconds=BAR_DELAY)
+    highs, lows, closes = [], [], []
+    for t, h, l, c in zip(d.get("timestamp") or [], d.get("high") or [],
+                          d.get("low") or [], d.get("close") or []):
+        start = dt.datetime.fromtimestamp(float(t), IST).replace(tzinfo=None)
+        if start + dt.timedelta(minutes=BAR_MIN) <= cut:      # finished candles only
+            highs.append(float(h)); lows.append(float(l)); closes.append(float(c))
+    return gann_trend(highs, lows, closes), len(closes)
+
+
+FUTS = {}                         # stock -> future contract
+TREND = {}                        # stock -> (time, trend)
+TREND_NAME = {1: "UP", -1: "DOWN", 0: "unknown"}
+
+
+def get_trend(s):
+    """Futures trend of a stock: 1 up, -1 down, 0 unknown (cached)."""
+    fut = FUTS.get(s)
+    if not fut:
+        return 0
+    c = TREND.get(s)
+    if not c or (now() - c[0]).total_seconds() > TREND_CACHE_SECS:
+        try:
+            time.sleep(0.25)                              # data API: 5 calls a second
+            tr, n = fetch_trend(fut["secid"])
+        except Exception as e:
+            print(f"  {s}: futures trend error: {e}", flush=True)
+            tr, n = 0, 0
+        TREND[s] = (now(), tr)
+        print(f"  {s}: futures trend {TREND_NAME[tr]} ({n} candles)", flush=True)
+    return TREND[s][1]
+
+
+def trend_ok(s, side):
+    """CE needs the stock future in an uptrend, PE needs it turned to a downtrend."""
+    return get_trend(s) == (1 if side == "CE" else -1)
+
+
+SHADOW_COLS = ["trade_id", "date", "symbol", "side", "entry_time", "entry_fill",
+               "level", "spot_entry", "spot_after", "wait_would_confirm",
+               "option_after", "futures_trend"]
+
+
+def shadow_write(row):
+    new = not os.path.exists(SHADOW_FILE)
+    with open(SHADOW_FILE, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SHADOW_COLS)
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
 def fresh_price(opt, spot):
     """Option price only if the contract has really traded today and is not below its intrinsic value."""
     data = post("/marketfeed/ohlc", {"NSE_FNO": [opt["secid"]]})["data"]
@@ -97,6 +233,7 @@ def fresh_price(opt, spot):
         print(f"  {opt['strike']:g} {opt['side']}: price {ltp} is below intrinsic {intrinsic:.2f}, ignored", flush=True)
         return 0
     return ltp
+
 
 class Book:
     def __init__(self):
@@ -229,6 +366,20 @@ def main():
     options = load_options()
     SYMBOLS[:] = [s for s in SYMBOLS if s in options]
     lv = base.get_levels(ids, "pdh_opt_levels.json")
+    global FUT_FILTER
+    try:
+        FUTS.update(load_futures())          # needed for the filter and for shadow logging
+    except Exception as e:
+        print("futures load error:", e, flush=True)
+    if len(FUTS) < 0.5 * len(SYMBOLS):
+        log(f"Futures found for only {len(FUTS)} of {len(SYMBOLS)} stocks. "
+            f"Futures filter switched OFF for today.")
+        FUT_FILTER = False
+    else:
+        log(f"Futures loaded for {len(FUTS)} of {len(SYMBOLS)} stocks")
+    log(f"Rules: SL Rs {SL_RS}, T1 Rs {T1_RS}, T2 Rs {T2_RS}, trail Rs {TRAIL_RS}, "
+        f"{CONFIRM_SECS}s wait {'ON' if CONFIRM_ON else 'OFF'}, {ITM_STEPS} strike ITM, "
+        f"futures filter {'ON' if FUT_FILTER else 'OFF'}")
 
     book = Book()
     book.write()
@@ -238,6 +389,8 @@ def main():
     log("Options watcher started")
 
     up, down = set(), set()      # stocks ready for a fresh break
+    shadow = []                  # entries waiting for their 40 s look-back
+    arm = {}                     # stock -> (side, time of first break) while confirming
     last_sync = last_beat = time.time()
     fails = 0
     while True:
@@ -268,6 +421,25 @@ def main():
         if t >= dt.time(15, 30):
             break
 
+        for sh in list(shadow):                        # what would the 40 s wait have said?
+            if (now() - sh["at"]).total_seconds() < CONFIRM_SECS:
+                continue
+            shadow.remove(sh)
+            try:
+                sp = px.get(ids[sh["s"]]) or 0
+                lvl = sh["level"]
+                if sp <= 0:
+                    ok = ""
+                elif sh["side"] == "CE":
+                    ok = "YES" if lvl < sp <= lvl * (1 + CONFIRM_CHASE) else "NO"
+                else:
+                    ok = "YES" if lvl * (1 - CONFIRM_CHASE) <= sp < lvl else "NO"
+                op = px.get(sh["secid"]) or ""
+                shadow_write(dict(sh["row"], spot_after=sp or "",
+                                  wait_would_confirm=ok, option_after=op))
+            except Exception as e:
+                print("shadow error:", e, flush=True)
+
         book.watch = []
         for s in SYMBOLS:                              # entries
             spot = px.get(ids[s])
@@ -275,25 +447,38 @@ def main():
                 continue
             high, low = lv[s]
             side = None
+            lim = CONFIRM_CHASE if (CONFIRM_ON and s in arm) else MAX_CHASE
             if spot <= high:
                 up.add(s)
             elif s in up:
-                if spot <= high * (1 + MAX_CHASE):
+                if spot <= high * (1 + lim):
                     side = "CE"
                 else:
                     up.discard(s)
             if spot >= low:
                 down.add(s)
             elif s in down:
-                if spot >= low * (1 - MAX_CHASE):
+                if spot >= low * (1 - lim):
                     side = "PE"
                 else:
                     down.discard(s)
+            if not CONFIRM_ON:
+                pass
+            elif side:                                 # wait CONFIRM_SECS beyond the level
+                a = arm.get(s)
+                if not a or a[0] != side:
+                    arm[s] = (side, now())
+                    side = None
+                elif (now() - a[1]).total_seconds() < CONFIRM_SECS:
+                    side = None
+            else:
+                arm.pop(s, None)                       # fell back: start again next time
             if side and not book.can_try(s):
                 side = None
+            if side and FUT_FILTER and not trend_ok(s, side):
+                side = None
             if side:
-                opt = min((o for o in options[s] if o["side"] == side),
-                          key=lambda o: abs(o["strike"] - spot))
+                opt = pick_option(options[s], side, spot)
                 try:
                     time.sleep(1.2)
                     price = fresh_price(opt, spot)
@@ -302,13 +487,27 @@ def main():
                     price = 0
                 if price > 0 and book.buy(s, opt, price):
                     event = True
+                    try:                               # shadow row, finished 40 s later
+                        p = book.pos[-1]
+                        lvl = high if side == "CE" else low
+                        ft = TREND_NAME[get_trend(s)] if FUTS.get(s) else "n/a"
+                        shadow.append(dict(
+                            at=now(), s=s, side=side, level=lvl, secid=p["secid"],
+                            row=dict(trade_id=p["id"], date=str(now().date()),
+                                     symbol=p["symbol"], side=side,
+                                     entry_time=p["entry_time"], entry_fill=p["fill"],
+                                     level=lvl, spot_entry=spot, futures_trend=ft)))
+                    except Exception as e:
+                        print("shadow error:", e, flush=True)
                     continue
             for ok, tag, level in ((s in up, "CE above PDH", high),
                                    (s in down, "PE below PDL", low)):
                 if abs(spot / level - 1) > NEAR:
                     continue
                 book.watch.append(dict(
-                    symbol=s, setup=tag if ok else tag + " (no chase)",
+                    symbol=s,
+                    setup=((tag + " (confirming)" if (CONFIRM_ON and s in arm) else tag)
+                           if ok else tag + " (no chase)"),
                     entry=level, sl="-", t1="-", t2="-",
                     qty=options[s][0]["lot"] * LOTS, ltp=spot))
 
