@@ -1,39 +1,39 @@
-PDH Options back-test, trades from 2026-11-30: 1314 of 1314 replayed
-Data notes: no contract/candles 0, no stock level 0, entry minute without a break of the level 3, recorded entry 1% or more away from the candle price 503, Dhan call failures 0
-Recorded (actual paper) net on these trades: 288,771
+PDH Options back-test, trades from 2026-11-30: 30 of 30 replayed
+Data notes: no contract/candles 0, no stock level 0, entry minute without a break of the level 0, recorded entry 1% or more away from the candle price 5, Dhan call failures 0
+Recorded (actual paper) net on these trades: -412
 
 variant                   taken  skip  win%       net  avg win avg loss   SL   T2 trail    PF
-base                       1266    48    59   151,909      651     -640  490  370   399  1.46
-exits                      1266    48    50   167,077    1,043     -790  615  351   274  1.34
-confirm10                   754   560    58    68,596      621     -656  290  214   244  1.33
-confirm20                   783   531    56    66,381      642     -627  313  220   243  1.31
-confirm40                   786   528    52     5,366      612     -637  352  195   232  1.02
-futures                     944   370    60   117,340      625     -628  352  269   319  1.50
-itm                        1213   101    61   221,841      729     -671  447  445   308  1.70
-itm+exits                  1213   101    52   245,225    1,136     -817  566  408   215  1.52
-itm+confirm10               720   594    60   104,471      693     -692  269  256   186  1.53
-itm+exits+confirm10         720   594    52   124,755    1,111     -829  338  242   123  1.43
-all_four                    562   752    47    50,961    1,089     -794  287  161   101  1.22
+base                         30     0    53     1,452      633     -620   14    8     8  1.17
+exits                        30     0    40    -1,578    1,027     -772   18    7     5  0.89
+confirm10                    17    13    47       145      719     -623    9    6     2  1.03
+confirm20                    20    10    65     4,025      643     -619    7    8     5  1.93
+confirm40                    19    11    63     3,700      676     -630    7    7     5  1.84
+futures                      15    15    53     1,323      703     -614    7    5     3  1.31
+itm                          29     1    48    -1,838      549     -635   13    6    10  0.81
+itm+exits                    29     1    34    -4,816      992     -776   18    6     4  0.67
+itm+confirm10                16    14    50       -20      604     -607    7    4     5  1.00
+itm+exits+confirm10          16    14    50     1,003      909     -783    8    4     4  1.16
+all_four                      8    22    38      -521    1,133     -784    5    2     1  0.87
 
 Net by day
-variant                     11-30    12-01    12-02    12-03    12-04    12-07    12-08    12-09    12-10    12-11
-base                          -17   15,086   19,209    6,666   34,233   12,098   25,152   23,893   16,844   -1,255
-exits                        -316    5,429   23,303    2,058   35,558   17,958   33,897   29,451   23,062   -3,324
-confirm10                    -484   10,844   10,850   -2,734   22,132    8,717    8,110    9,556    1,773     -167
-confirm20                     250   13,087    8,270      868   27,793    4,867    5,402    8,945   -2,882     -219
-confirm40                     261    9,070    2,022      -91    8,706   -2,317   -4,769    2,899  -10,677      262
-futures                      -604   19,364   17,479    6,148   14,805    9,408   19,043   17,950   11,497    2,249
-itm                          -490    7,979   38,306   18,437   40,126   17,547   35,180   38,118   28,806   -2,167
-itm+exits                  -1,691    3,464   38,022   16,686   34,830   14,789   47,404   49,465   42,354     -100
-itm+confirm10                -249    7,095   16,716    7,255   28,144    9,272   19,806   14,429    7,779   -5,776
-itm+exits+confirm10          -115    9,276   19,289   11,331   14,988   12,019   20,154   17,054   18,004    2,753
-all_four                     -763    3,527   18,758    3,913   -6,996    2,130   19,737    5,459   10,785   -5,589
-actual (recorded)             189    5,947   24,086    8,644  112,022   65,282   46,979   31,988    9,191  -15,557
+variant                     11-30    12-01
+base                          -17    1,469
+exits                        -316   -1,262
+confirm10                    -484      629
+confirm20                     250    3,775
+confirm40                     261    3,439
+futures                      -604    1,927
+itm                          -490   -1,348
+itm+exits                  -1,691   -3,125
+itm+confirm10                -249      230
+itm+exits+confirm10          -115    1,118
+all_four                     -763      242
+actual (recorded)             189     -600
 
 Net by entry time (base vs all_four)
-before 9:20              trades  197   base    36,960   all four    17,794
-9:20-9:30                trades  208   base    16,338   all four    -3,421
-9:30-10:00               trades  252   base    34,057   all four     5,772
-10-11                    trades  307   base    27,827   all four     4,956
-11-13                    trades  244   base    32,899   all four    28,272
-after 13:00              trades  106   base     3,827   all four    -2,411
+before 9:20              trades    0   base         0   all four         0
+9:20-9:30                trades    0   base         0   all four         0
+9:30-10:00               trades    0   base         0   all four         0
+10-11                    trades   29   base       865   all four      -521
+11-13                    trades    1   base       587   all four         0
+after 13:00              trades    0   base         0   all four         0
