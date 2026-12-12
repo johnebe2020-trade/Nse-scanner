@@ -1,6 +1,6 @@
 """ORB (opening range breakout / breakdown) on stock OPTIONS, Rs 1 lakh - LIVE PAPER (no real orders).
 Stocks: the same F&O stocks as the PDH options strategies.
-  RANGE : high and low of the 5-minute candles from 9:15 to 9:45. Trades start after 9:45.
+  RANGE : high and low of the 5-minute candles from 9:15 to 9:30. Trades start after 9:30.
   ENTRY : a 5-minute candle must CLOSE outside the range, and the candle must show that the side
           is in control:
             breakout  (buy CALL): green candle, body >= 60% of the candle, close in the top 25% of the
@@ -40,7 +40,7 @@ SLIP = 0.003
 CHARGES = 60
 BAR_MIN = 5
 RANGE_START = dt.time(9, 15)
-RANGE_END = dt.time(9, 45)
+RANGE_END = dt.time(9, 30)
 BODY_MIN = 0.60                   # candle body as a share of the whole candle
 CLOSE_LOC = 0.75                  # close must sit in the top (bottom) 25% of the candle
 VOL_MULT = 1.2                    # candle volume vs the median volume of the range candles
@@ -343,7 +343,7 @@ def build_ranges(ids, today, tick):
             continue
         time.sleep(CALL_GAP)
         rb = [b for b in bars if RANGE_START <= b["start"].time() < RANGE_END]
-        if len(rb) < 4:
+        if len(rb) < 3:
             skipped["no data"] += 1
             continue
         hi = max(b["high"] for b in rb)
