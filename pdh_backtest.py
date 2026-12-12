@@ -32,15 +32,18 @@ BAR_DELAY = 8
 SQUARE_OFF = dt.time(15, 15)
 MAX_CARRY = dt.timedelta(minutes=15)                  # an option with no candle for 15 min has no price
 
-VARIANTS = [                                          # name, new exits, confirm, futures, itm
+VARIANTS = [                                          # name, new exits, confirm seconds, futures, itm
     ("base", 0, 0, 0, 0),
     ("exits", 1, 0, 0, 0),
-    ("confirm", 0, 1, 0, 0),
+    ("confirm10", 0, 10, 0, 0),
+    ("confirm20", 0, 20, 0, 0),
+    ("confirm40", 0, 40, 0, 0),
     ("futures", 0, 0, 1, 0),
     ("itm", 0, 0, 0, 1),
-    ("exits+confirm", 1, 1, 0, 0),
-    ("exits+confirm+futures", 1, 1, 1, 0),
-    ("all_four", 1, 1, 1, 1),
+    ("itm+exits", 1, 0, 0, 1),
+    ("itm+confirm10", 0, 10, 0, 1),
+    ("itm+exits+confirm10", 1, 10, 0, 1),
+    ("all_four", 1, 40, 1, 1),
 ]
 
 _last = [0.0]
@@ -302,7 +305,7 @@ def main():
             lot = itm_lot if itm else qty
             res = ("", "", "skip: no data")
             if ser is not None and ser.rows and lot:
-                t = ts + dt.timedelta(seconds=CONFIRM_SECS) if cf else ts
+                t = ts + dt.timedelta(seconds=cf)
                 ok, why = True, ""
                 if cf:
                     if lv is None or stock_ser is None:
