@@ -1,0 +1,35 @@
+name: PDH Backtest
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of trades for a quick test (blank = all)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: pdh-backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests
+      - run: python -u pdh_backtest.py
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          BT_LIMIT: ${{ github.event.inputs.limit }}
+      - name: Save results
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add pdh_backtest_trades.csv pdh_backtest_summary.txt
+          git commit -m "PDH options back-test results" || echo "nothing to commit"
+          git pull --rebase -q || true
+          git push || true
