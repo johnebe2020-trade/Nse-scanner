@@ -212,6 +212,12 @@ def sync():
         return
     run("git", "commit", "-m", "pdh paper update")
     pull = run("git", "pull", "--rebase", "--autostash")
+    if pull.returncode or run("git", "diff", "--name-only", "--diff-filter=U").stdout.strip():
+        # stuck on a conflict (a file shared with another job): clean up and pull again
+        run("git", "rebase", "--abort")
+        run("git", "merge", "--abort")
+        run("git", "reset", "--hard", "HEAD")
+        pull = run("git", "pull", "--rebase")
     push = run("git", "push")
     if pull.returncode or push.returncode:
         print("git sync failed:", pull.stderr, push.stderr, flush=True)
