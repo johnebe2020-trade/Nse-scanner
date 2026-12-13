@@ -3,6 +3,10 @@ import os, csv, io, time, datetime as dt
 import requests
 import pdh_paper as base          # reuses stocks list, Dhan calls, sync
 from pdh_paper import now, log, load, save, post, IST
+try:
+    import feed as livefeed          # Dhan live websocket price feed (feed.py)
+except Exception as _e:              # no feed.py: the script simply keeps using REST prices
+    livefeed = None
 
 # ---------- SETTINGS ----------
 SYMBOLS = base.SYMBOLS            # all F&O stocks, built in pdh_paper.py
@@ -29,7 +33,15 @@ BAR_DELAY = 8
 TREND_CACHE_SECS = 30             # reuse a stock's futures trend for this long
 SLIP = 0.003                      # 0.3% of premium each side
 CHARGES = 60                      # approx rupees per round trip
-POLL = 5
+POLL = 5                          # seconds between price checks when the live feed is NOT working (REST)
+FEED_ON = True                    # True = use the Dhan websocket feed, REST stays as the fallback
+POLL_FEED = 1                     # seconds between checks while the live feed works
+FILL_BIDASK = True                # buy at the best ask, sell at the best bid (live feed, small spread only)
+MAX_SPREAD = 0.05                 # ignore bid/ask when the spread is wider than 5% of the price
+EQ_COVER = 0.8                    # use the feed only if it has prices for 80% of the stocks
+OPT_MAX_AGE = 10                  # option tick older than this many seconds -> ask REST for that option
+OPT_REST_EVERY = 5                # ... at most once in this many seconds
+REST_GAP = 1.1                    # Dhan quote API: 1 request per second
 SYNC_EVERY = 2 * 60
 START = dt.time(9, 20)
 LAST_ENTRY = dt.time(14, 45)
@@ -79,15 +91,91 @@ def load_options():
     return res
 
 
-def quotes(eq_ids, opt_ids):
+_LAST_REST = [0.0]
+
+
+def rpost(path, body):
+    """REST call to the quote API with at least REST_GAP seconds between calls (429 = wait and retry in post)."""
+    wait = REST_GAP - (time.time() - _LAST_REST[0])
+    if wait > 0:
+        time.sleep(wait)
+    try:
+        return post(path, body)
+    finally:
+        _LAST_REST[0] = time.time()
+
+
+def rest_quotes(eq_ids, opt_ids):
     body = {}
     if eq_ids:
         body["NSE_EQ"] = list(eq_ids)
     if opt_ids:
         body["NSE_FNO"] = list(opt_ids)
-    data = post("/marketfeed/ohlc", body)["data"]
+    data = rpost("/marketfeed/ohlc", body)["data"]
     return {int(k): float(v["last_price"])
             for seg in data.values() for k, v in seg.items()}
+
+
+FEED = None                       # live websocket feed (set in main)
+_OPT_REST = dict(t=0.0, px={})
+
+
+def feed_ok():
+    return bool(FEED and FEED.healthy())
+
+
+def quotes(eq_ids, opt_ids):
+    """Prices from the live feed when it works, otherwise from REST."""
+    if feed_ok():
+        out = {}
+        for i in eq_ids:
+            t = FEED.get("NSE_EQ", i)
+            if t and t.get("ltp", 0) > 0:
+                out[i] = float(t["ltp"])
+        if len(out) >= EQ_COVER * len(eq_ids):
+            miss = []
+            for i in opt_ids:
+                t = FEED.get("NSE_FNO", i, OPT_MAX_AGE)
+                if t and t.get("ltp", 0) > 0:
+                    out[i] = float(t["ltp"])
+                else:
+                    miss.append(i)
+            if miss:                                   # quiet option: ask REST, but not too often
+                if time.time() - _OPT_REST["t"] >= OPT_REST_EVERY:
+                    _OPT_REST["t"] = time.time()
+                    try:
+                        _OPT_REST["px"] = rest_quotes([], miss)
+                    except Exception as e:
+                        print("option REST price error:", e, flush=True)
+                for i in miss:
+                    if i in _OPT_REST["px"]:
+                        out[i] = _OPT_REST["px"][i]
+            return out
+    return rest_quotes(eq_ids, opt_ids)
+
+
+def option_book(opt):
+    """(best bid, best ask) of an option from the live feed, (0, 0) if not available."""
+    if not (FILL_BIDASK and feed_ok()):
+        return 0.0, 0.0
+    try:
+        FEED.subscribe([("NSE_FNO", opt["secid"])], "full")
+        end = time.time() + 1.5
+        while time.time() < end:
+            t = FEED.get("NSE_FNO", opt["secid"], 5)
+            if t and t.get("bid", 0) > 0 and t.get("ask", 0) > 0:
+                return float(t["bid"]), float(t["ask"])
+            time.sleep(0.1)
+    except Exception as e:
+        print("bid/ask error:", e, flush=True)
+    return 0.0, 0.0
+
+
+def best_bid(secid):
+    if not (FILL_BIDASK and feed_ok()):
+        return 0.0
+    t = FEED.get("NSE_FNO", secid, OPT_MAX_AGE)
+    return float(t.get("bid", 0) or 0) if t else 0.0
 
 
 def load_futures():
@@ -214,7 +302,7 @@ def shadow_write(row):
 
 def fresh_price(opt, spot):
     """Option price only if the contract has really traded today and is not below its intrinsic value."""
-    data = post("/marketfeed/ohlc", {"NSE_FNO": [opt["secid"]]})["data"]
+    data = rpost("/marketfeed/ohlc", {"NSE_FNO": [opt["secid"]]})["data"]
     v = {int(k): x for seg in data.values() for k, x in seg.items()}.get(opt["secid"])
     if not v:
         return 0
@@ -267,8 +355,11 @@ class Book:
     def can_try(self, stock):
         return stock not in self.blocked or self.cash() > self.blocked[stock] + 1
 
-    def buy(self, stock, opt, price):
+    def buy(self, stock, opt, price, bid=0.0, ask=0.0):
+        basis = "ltp+slip"
         fill = round(price * (1 + SLIP), 2)
+        if ask > 0 and bid > 0 and ask / bid - 1 <= MAX_SPREAD and abs(ask / price - 1) <= MAX_SPREAD:
+            fill, basis = round(ask, 2), f"ask (bid {bid})"
         qty = opt["lot"] * LOTS
         if fill * qty > self.cash():
             if stock not in self.blocked:
@@ -288,11 +379,11 @@ class Book:
                  days=0, ltp=price, best=price, worst=price,
                  best_time=f"{now():%H:%M:%S}")
         self.pos.append(p)
-        log(f"BUY {name} {qty} @ {fill} (value Rs {fill * qty:.0f}) "
+        log(f"BUY {name} {qty} @ {fill} [{basis}] (value Rs {fill * qty:.0f}) "
             f"SL {p['sl']} T1 {p['t1p']} T2 {p['t2']}")
         return True
 
-    def manage(self, p, price, t):
+    def manage(self, p, price, t, bid=0.0):
         """Returns True if the position was closed."""
         p["ltp"] = price
         if price > p["best"]:
@@ -308,7 +399,7 @@ class Book:
         elif t >= SQUARE_OFF:
             reason = "3:15 EXIT"
         if reason:
-            self.sell(p, price, reason)
+            self.sell(p, price, reason, bid)
             return True
         if price >= p["t1p"] or p["best"] >= p["t1p"]:
             new = round(p["best"] - TRAIL_RS / p["qty"], 2)
@@ -318,8 +409,10 @@ class Book:
                 p["sl"] = new
         return False
 
-    def sell(self, p, price, reason):
+    def sell(self, p, price, reason, bid=0.0):
         px = round(price * (1 - SLIP), 2)
+        if bid > 0 and 0.95 * price <= bid <= price * 1.05 and price / bid - 1 <= MAX_SPREAD:
+            px = round(bid, 2)
         gross = (px - p["fill"]) * p["qty"]
         net = gross - CHARGES
         self.trades.append(dict(
@@ -384,6 +477,16 @@ def main():
     book = Book()
     book.write()
     base.sync()
+    global FEED
+    if FEED_ON and livefeed:
+        try:
+            FEED = livefeed.Feed(os.environ["DHAN_CLIENT_ID"], os.environ["DHAN_TOKEN"], log=log).start()
+            FEED.subscribe([("NSE_EQ", ids[s]) for s in SYMBOLS], "quote")
+            FEED.subscribe([("NSE_FNO", p["secid"]) for p in book.pos], "full")
+        except Exception as e:
+            log(f"Live feed could not start ({e}). Using REST prices.")
+            FEED = None
+    log(f"Prices: live websocket feed {'ON' if FEED else 'OFF (REST only)'}")
     while now().time() < START:
         time.sleep(5)
     log("Options watcher started")
@@ -417,7 +520,10 @@ def main():
         event = False
         for p in list(book.pos):                       # exits
             if px.get(p["secid"], 0) > 0:
-                event |= book.manage(p, px[p["secid"]], t)
+                closed = book.manage(p, px[p["secid"]], t, best_bid(p["secid"]))
+                event |= closed
+                if closed and FEED:
+                    FEED.unsubscribe([("NSE_FNO", p["secid"])])
         if t >= dt.time(15, 30):
             break
 
@@ -480,12 +586,14 @@ def main():
             if side:
                 opt = pick_option(options[s], side, spot)
                 try:
-                    time.sleep(1.2)
                     price = fresh_price(opt, spot)
                 except Exception as e:
                     print("option price error:", e, flush=True)
                     price = 0
-                if price > 0 and book.buy(s, opt, price):
+                bid = ask = 0.0
+                if price > 0:
+                    bid, ask = option_book(opt)
+                if price > 0 and book.buy(s, opt, price, bid, ask):
                     event = True
                     try:                               # shadow row, finished 40 s later
                         p = book.pos[-1]
@@ -516,14 +624,18 @@ def main():
             last_beat = time.time()
             print(f"[{now():%H:%M}] watching {len(SYMBOLS)} | CE-ready {len(up)} | "
                   f"PE-ready {len(down)} | open {len(book.pos)} | "
-                  f"near trigger {len(book.watch)}", flush=True)
+                  f"near trigger {len(book.watch)} | feed {'live' if feed_ok() else 'REST'}", flush=True)
+            if FEED:
+                print("  feed:", FEED.status(), flush=True)
         if event or time.time() - last_sync >= SYNC_EVERY:
             base.sync()
             last_sync = time.time()
         if t >= SQUARE_OFF and not book.pos:
             break
-        time.sleep(POLL)
+        time.sleep(POLL_FEED if feed_ok() else POLL)
 
+    if FEED:
+        FEED.stop()
     book.write()
     base.sync()
     log(f"Done. Total realised net Rs {book.realized():.0f}")
