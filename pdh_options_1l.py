@@ -1,6 +1,6 @@
 """PDH/PDL breakout on stock OPTIONS, Rs 1 lakh version - LIVE PAPER (no real orders).
 Same rules, stops and targets as pdh_options.py, but with a small account:
-  capital Rs 1,00,000 | 1 lot only | max 3 open positions | one lot must cost at most Rs 30,000
+  capital Rs 1,00,000 | 1 lot only | max 3 open positions | one lot must cost at most Rs 37,500
   (a stock whose 1 lot costs more is skipped for the day) | own files pdh1l_*.csv
   DAILY TARGET: when the day's net profit (closed + open, after slippage and charges) reaches
   Rs 3,000, no new trade is taken for the rest of the day. Trades already open are NOT closed:
@@ -12,6 +12,7 @@ import requests
 import pdh_paper as base          # reuses stocks list, Dhan calls, sync
 from pdh_paper import now, log, load, save, post
 base.EXTRA_FILES.append("pdh1l_halt.txt")      # remembers that the daily target was hit
+base.EXTRA_FILES.append("pdh1l_levels.json")   # own levels file (was shared with PDH Options = git conflict)
 
 # ---------- SETTINGS ----------
 SYMBOLS = base.SYMBOLS            # all F&O stocks, built in pdh_paper.py
@@ -19,13 +20,14 @@ NEAR = base.NEAR
 CAPITAL = 100000
 LOTS = 1
 MAX_OPEN = 3                      # max open positions at a time
-MAX_LOT_VALUE = 30000             # 1 lot (premium x lot size) must cost at most this
+MAX_LOT_VALUE = 37500             # 1 lot (premium x lot size) must cost at most this (was 30000, ITM costs more)
 DAILY_TARGET = 3000               # net Rs for the day, then no new trades (open ones keep running)
 SL_RS = 500                       # first stop: loss in rupees
 T1_RS = 500                       # trailing starts here
 T2_RS = 1000                      # full exit here
 TRAIL_RS = 250                    # stop stays this far below best profit
 MAX_CHASE = 0.003
+ITM_STEPS = 1                     # strike: ATM moved this many steps in the money (CE lower, PE higher)
 SLIP = 0.003                      # 0.3% of premium each side
 CHARGES = 60                      # approx rupees per round trip
 POLL = 8
@@ -87,6 +89,15 @@ def quotes(eq_ids, opt_ids):
     data = post("/marketfeed/ohlc", body)["data"]
     return {int(k): float(v["last_price"])
             for seg in data.values() for k, v in seg.items()}
+
+
+def pick_option(rows, side, spot):
+    """ATM strike, then ITM_STEPS strikes in the money (CE: lower strike, PE: higher strike)."""
+    strikes = sorted({o["strike"] for o in rows if o["side"] == side})
+    atm = min(range(len(strikes)), key=lambda i: abs(strikes[i] - spot))
+    i = atm - ITM_STEPS if side == "CE" else atm + ITM_STEPS
+    i = max(0, min(len(strikes) - 1, i))
+    return next(o for o in rows if o["side"] == side and o["strike"] == strikes[i])
 
 
 def fresh_price(opt, spot):
@@ -281,7 +292,7 @@ def main():
     ids = base.security_ids()
     options = load_options()
     SYMBOLS[:] = [s for s in SYMBOLS if s in options]
-    lv = base.get_levels(ids, "pdh_opt_levels.json")
+    lv = base.get_levels(ids, "pdh1l_levels.json")
 
     book = Book()
     book.write()
@@ -349,8 +360,7 @@ def main():
             if side and (len(book.pos) >= MAX_OPEN or not book.can_try(s)):
                 side = None
             if side:
-                opt = min((o for o in options[s] if o["side"] == side),
-                          key=lambda o: abs(o["strike"] - spot))
+                opt = pick_option(options[s], side, spot)
                 try:
                     time.sleep(1.2)
                     price = fresh_price(opt, spot)
