@@ -1,2 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,t3,t4,days,ltp,best,worst,best_time
-10,CRUDEOIL,CRUDEOIL 7200 PE,586083,HMA RED,2026-12-14,10:21:17,121.76,100,142.5,131.76,141.76,151.76,171.76,0,145.2,150.0,117.1,11:33:43
