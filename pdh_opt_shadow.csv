@@ -1,0 +1,2 @@
+trade_id,date,symbol,side,entry_time,entry_fill,level,spot_entry,spot_after,wait_would_confirm,option_after,futures_trend
+1315,2026-12-14,M&M 3450 CE,CE,09:20:09,106.1,3502.3,3503.0,3503.800048828125,YES,104.0,UP
