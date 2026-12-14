@@ -11,6 +11,29 @@ AT = dt.time(9, 30, 5)
 COLS = ["date", "time", "stock", "prev_close", "ltp", "chg_pct", "rank_gain", "rank_loss"]
 
 
+def prev_closes(ids, syms):
+    """Previous completed daily close of each stock (from daily candles, so it is right at any time of day)."""
+    out = {}
+    today = now().date()
+    for s in syms:
+        try:
+            d = post("/charts/historical", {
+                "securityId": str(ids[s]), "exchangeSegment": "NSE_EQ",
+                "instrument": "EQUITY", "expiryCode": 0, "oi": False,
+                "fromDate": str(today - dt.timedelta(days=15)), "toDate": str(today)})
+            days = [(dt.datetime.fromtimestamp(t, base.IST).date(), float(c))
+                    for t, c in zip(d["timestamp"], d["close"])]
+            days = [x for x in days if x[0] < today]
+            if days:
+                out[s] = max(days)[1]
+        except Exception as e:
+            if "HTTP 401" in str(e) or "HTTP 403" in str(e):
+                raise
+            print(f"{s}: no previous close ({e})", flush=True)
+        time.sleep(0.35)
+    return out
+
+
 def main():
     if now().weekday() >= 5:
         log("Weekend. Exit.")
@@ -18,6 +41,8 @@ def main():
     base.setup_symbols()
     ids = base.security_ids()
     syms = list(base.SYMBOLS)
+    pc = prev_closes(ids, syms)                          # done before 9:30, while waiting
+    log(f"Previous close ready for {len(pc)} stocks")
     while now().time() < AT:
         if now().time() >= dt.time(10, 30):
             log("Too late for the 9:30 snapshot. Exit.")
@@ -40,7 +65,7 @@ def main():
         if not v:
             continue
         ltp = float(v["last_price"])
-        prev = float((v.get("ohlc") or {}).get("close", 0) or 0)   # previous day close
+        prev = pc.get(s, 0)                                   # previous day close (daily candles)
         if ltp <= 0 or prev <= 0:
             continue
         rows.append(dict(stock=s, prev_close=prev, ltp=ltp,
