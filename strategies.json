@@ -24,7 +24,7 @@
   {
     "name": "PDH Options (CE/PE)",
     "tag": "STOCK OPT",
-    "capital": 500000,
+    "capital": 750000,
     "files": {
       "account": "pdh_opt_account.csv",
       "trades": "pdh_opt_trades.csv",
