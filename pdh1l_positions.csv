@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+173,EICHERMOT,EICHERMOT 8200 CE,105633,PDH BREAK,2026-12-15,09:20:16,241.72,100,236.72,246.72,251.72,0,241.0,241.0,241.0,09:20:16
