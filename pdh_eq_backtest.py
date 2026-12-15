@@ -9,7 +9,7 @@ import pdh_paper as base
 from pdh_paper import post, log, IST
 
 CAPITAL = 500000
-TARGET_RS = 2000                 # planned gross profit per trade (sizes the quantity, like the live script)
+TARGET_RS = 1000                 # planned gross profit per trade (sizes the quantity, like the live script)
 SLIP = 0.0002                    # each side
 COST_INTRA = 0.0006              # round trip, intraday
 COST_DELIV = 0.0023              # round trip, delivery (any trade that may be carried overnight)
