@@ -1,0 +1,40 @@
+name: PDH Equity Backtest
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of stocks for a quick test (blank = all)"
+        required: false
+        default: ""
+      days:
+        description: "Calendar days of history (blank = 85)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: pdh-eq-backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests
+      - run: python -u pdh_eq_backtest.py
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          BT_LIMIT: ${{ github.event.inputs.limit }}
+          BT_DAYS: ${{ github.event.inputs.days }}
+      - name: Save results
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add pdh_eq_backtest_summary*.txt pdh_eq_backtest_trades*.csv
+          git commit -m "PDH equity back-test results" || echo "nothing to commit"
+          git pull --rebase -q || true
+          git push || true
