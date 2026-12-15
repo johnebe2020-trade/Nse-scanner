@@ -1,0 +1,26 @@
+PDH equity back-test | 20 stocks | 2026-11-15 to 2026-12-15 | cash-limited = Rs 500,000 like the live paper
+unlimited = every signal taken at planned size; cash-limited = earliest signals get the cash (alphabetical on ties)
+
+variant                                                                         sig |  win% tgt% stp%  be% open    PF days  UNLIMITED Rs | taken  CASH-LTD Rs  maxDD Rs
+BASE  earliest 9:20, cap 0.3%, SL 1% / T 2%, stop->entry at +1%, carry (no limit)  110 |    20   18   54   25    4  0.43  0.6       -47,455 |    85      -41,109    42,860
+entry from 9:45                                                                  90 |    21   18   51   26    5  0.44  0.7       -36,720 |    72      -31,127    31,630
+entry from 10:00                                                                 87 |    22   18   52   24    5  0.46  0.8       -34,964 |    71      -29,202    31,245
+chase cap 0.6%                                                                  128 |    21   20   49   28    4  0.49  0.5       -45,987 |    93      -40,958    42,458
+no chase cap                                                                    141 |    21   19   48   30    5  0.50  0.5       -48,401 |    96      -43,765    45,264
+SL 0.8% / T 1.6%                                                                110 |    25   24   58   15    3  0.49  0.4       -48,049 |    84      -40,595    43,648
+SL 0.6% / T 1.2%                                                                110 |    30   29   65    5    1  0.47  0.2       -56,579 |    83      -43,695    45,593
+SL 1.5% / T 3%                                                                  110 |    18   15   45   35    6  0.46  1.2       -35,752 |    73      -17,781    23,578
+no stop->entry move                                                             110 |    28   25   66    0   10  0.51  0.8       -47,185 |    73      -35,881    37,631
+stop->entry at +0.7%                                                            110 |    16   15   45   37    2  0.40  0.5       -45,662 |    92      -43,114    44,614
+exit 3:15 same day                                                              110 |    29    6   35    9    0  0.52  0.0       -24,985 |    99      -25,621    29,613
+max hold 2 days                                                                 110 |    18   14   52   23    3  0.37  0.5       -52,250 |    92      -47,449    49,200
+max hold 3 days                                                                 110 |    20   17   54   24    3  0.41  0.6       -49,533 |    89      -46,248    47,999
+max hold 5 days                                                                 110 |    20   18   54   25    4  0.43  0.6       -47,455 |    85      -41,109    42,860
+OLD-LIKE: 3:15 exit, SL 0.8% / T 1.6%, no move                                  110 |    32   10   43    0    0  0.56  0.0       -27,505 |    89      -24,792    32,342
+
+BASE setup, cash-limited, net Rs by week of exit:
+  2026-W47:     -6,969
+  2026-W48:     -9,305
+  2026-W49:    -12,147
+  2026-W50:    -10,088
+  2026-W51:     -2,602
