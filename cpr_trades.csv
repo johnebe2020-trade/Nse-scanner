@@ -1,3 +1,4 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
 11,IRFC,IRFC 78 PE,2026-12-16,09:25:23,1.82,10850,2026-12-16,09:26:15,1.8,STOP LOSS,-217.0,60,-277.0,-0.06,1.81,1.81,-0.0055,-0.0055,09:25:23
 8,CONCOR,CONCOR 400 PE,2026-12-16,09:25:19,7.17,2500,2026-12-16,09:26:26,6.13,STOP LOSS,-2600.0,60,-2660.0,-0.59,7.15,6.15,-0.0028,-0.1423,09:25:19
+2,ADANIGREEN,ADANIGREEN 1140 PE,2026-12-16,09:25:10,32.0,600,2026-12-16,09:26:45,29.86,STOP LOSS,-1284.0,60,-1344.0,-0.28,31.9,29.95,-0.0031,-0.0641,09:25:10
