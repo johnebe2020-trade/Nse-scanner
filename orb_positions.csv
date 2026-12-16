@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-188,OIL,OIL 420 PE,140614,ORB BREAKDOWN,2026-12-16,12:05:27,7.47,1400,7.11,7.83,8.18,0,7.45,7.45,7.45,12:05:27
+188,OIL,OIL 420 PE,140614,ORB BREAKDOWN,2026-12-16,12:05:27,7.47,1400,7.11,7.83,8.18,0,7.7,7.7,7.45,12:23:24
