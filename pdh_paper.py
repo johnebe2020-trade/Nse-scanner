@@ -156,7 +156,12 @@ def previous_day(sec_id):
     if not days:
         raise RuntimeError(f"No daily candles for {sec_id}")
     return max(days)
-
+       
+def prev_weekday():
+    d = now().date() - dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d
 
 def get_levels(ids, cache):
     """{symbol: (PDH, PDL)}. Cached per day so the 2nd job starts instantly."""
@@ -176,7 +181,12 @@ def get_levels(ids, cache):
             out[s] = tuple(old[s])
             continue
         try:
-            _, high, low = previous_day(ids[s])
+            while True:
+                d0, high, low = previous_day(ids[s])
+                if d0 >= prev_weekday() or now().time() >= dt.time(9, 10):
+                    break
+                print(f"{s}: latest candle {d0} is older than {prev_weekday()}, waiting for data", flush=True)
+                time.sleep(60)
             out[s] = (high, low)
         except Exception as e:
             if "HTTP 401" in str(e) or "HTTP 403" in str(e):
