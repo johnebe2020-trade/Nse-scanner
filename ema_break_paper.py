@@ -34,8 +34,8 @@ PIV_L, PIV_R = 5, 5          # pivot bars left / right (CHECK against the Pine s
 EXIT_MODE = "Close below EMA"   # or "Touch EMA" (low <= EMA), as in the Pine script
 MAX_SL_PCT = 0.10
 GAP_LIMIT = 0.03
-T_PCT = (0.05, 0.10, 0.15)
-POSITION_VALUE = 40000
+T_PCT = (0.02, 0.03, 0.04)     # T1 = Rs 1000, T2 = Rs 1500, T3 = Rs 2000 on the full position
+POSITION_VALUE = 50000        # 50,000 x 2% = Rs 1000 at T1 (quantity adjusts to the price)
 MAX_POSITIONS = 12
 SLIP_PCT = 0.0005
 COST_PCT = 0.0025
@@ -166,13 +166,26 @@ def bar_at(df, d):
     return float(r["Open"]), float(r["High"]), float(r["Low"]), float(r["Close"])
 
 
-def process_day(data, sig, d, pos, pen, trd, acc, init):
-    ds = f"{d:%Y-%m-%d}"
-    cash = CAPITAL + sum(num(t["net_pnl"]) for t in trd) + sum(num(p["part_net"]) for p in pos) \
-        - sum(num(p["fill"]) * int(p["qty"]) for p in pos)
-    next_id = max([int(t["trade_id"]) for t in trd] + [0]) + 1
-    pid = max([int(p["id"]) for p in pos] + [0]) + 1
-    new_trades = []
+for risk, sym, cl, lo_, ln in cands[:max(MAX_POSITIONS - len(pos), 0)]:
+        if init:
+            continue
+        fill = round(cl * (1 + SLIP_PCT), 2)           # entry at the signal candle's close
+        qty = int(POSITION_VALUE // fill)
+        if qty < 1 or qty * fill > cash:
+            continue
+        cash -= qty * fill
+        pos.append({"id": pid, "symbol": sym, "setup": "EMA50 BREAK",
+                    "flags": "line %.2f SL %.2f risk %.1f%%" % (ln, lo_, 100 * risk),
+                    "signal_date": ds, "entry_date": ds, "entry_time": "15:25", "fill": fill,
+                    "qty": qty, "sl": round(lo_, 2), "sl0": round(lo_, 2),
+                    "t1p": round(fill * (1 + T_PCT[0]), 2), "t2": round(fill * (1 + T_PCT[1]), 2),
+                    "days": 0, "last_price": round(cl, 2), "st_line": "", "open_pnl": 0, "sec_id": "",
+                    "t3": round(fill * (1 + T_PCT[2]), 2), "qty0": qty, "k": 0,
+                    "part_net": 0, "part_gross": 0, "part_cost": 0, "sold_qty": 0, "sold_val": 0,
+                    "leg1_date": "", "leg1_time": "", "leg1_qty": "", "leg1_price": "", "exit_flag": ""})
+        pid += 1
+        bought.append(sym)
+    print(f"  scan {ds}: {len(cands)} breakouts, entered today at the close")
 
     def sell_leg(p, qty, raw_px):
         nonlocal cash
