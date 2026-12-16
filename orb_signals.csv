@@ -3275,3 +3275,5 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-16,14:45,NYKAA,PE,375.2,375.25,374.7,374.9,46935,378.2,375.0,0.55,0.64,0.65,0.03,REJECT,"body 0.55 < 0.6, close position 0.64 < 0.75, volume 0.65x < 1.2x"
 2026-12-16,14:45,IDFCFIRSTB,PE,80.65,80.69,80.58,80.62,106563,81.64,80.63,0.27,0.64,0.21,0.01,REJECT,"body 0.27 < 0.6, close position 0.64 < 0.75, volume 0.21x < 1.2x"
 2026-12-16,14:45,DMART,CE,3519.7,3520.2,3517.7,3519.6,1080,3519.4,3485.0,0.04,0.76,0.32,0.01,REJECT,"wrong colour, body 0.04 < 0.6, volume 0.32x < 1.2x"
+2026-12-16,14:50,INDIGO,CE,5799.0,5804.0,5798.0,5804.0,3288,5800.5,5767.0,0.83,1.0,0.68,0.06,REJECT,volume 0.68x < 1.2x
+2026-12-16,14:50,HINDUNILVR,PE,2179.9,2180.1,2173.4,2174.6,14718,2187.5,2176.0,0.79,0.82,1.38,0.06,REJECT,after the last entry time
