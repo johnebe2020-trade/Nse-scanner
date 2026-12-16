@@ -163,6 +163,18 @@ def get_cpr_levels(ids):
                 "fromDate": str(today - dt.timedelta(days=24)), "toDate": str(today)})
             days = sorted((dt.datetime.fromtimestamp(t, base.IST).date(), float(h), float(l), float(c))
                           for t, h, l, c in zip(d["timestamp"], d["high"], d["low"], d["close"]))
+            exp = today - dt.timedelta(days=1)
+            while exp.weekday() >= 5:
+                exp -= dt.timedelta(days=1)
+            while days and days[-1][0] < exp and now().time() < dt.time(9, 10):
+                print(f"{s}: latest candle {days[-1][0]} older than {exp}, waiting", flush=True)
+                time.sleep(60)
+                d = post("/charts/historical", {
+                    "securityId": str(ids[s]), "exchangeSegment": "NSE_EQ", "instrument": "EQUITY",
+                    "expiryCode": 0, "oi": False,
+                    "fromDate": str(today - dt.timedelta(days=24)), "toDate": str(today)})
+                days = sorted((dt.datetime.fromtimestamp(t, base.IST).date(), float(h), float(l), float(c))
+                              for t, h, l, c in zip(d["timestamp"], d["high"], d["low"], d["close"]))
             lv = build_levels(days, today)
             if lv:
                 out[s] = lv
