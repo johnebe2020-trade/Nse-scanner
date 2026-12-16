@@ -141,5 +141,8 @@
       "positions": "paper_ema44_positions.csv",
       "pending": "paper_ema44_pending.csv"
     }
-    }
+  },
+  {"name": "CPR Options (Rs 5 lakh)", "tag": "cpr", "capital": 500000,
+ "files": {"account": "cpr_account.csv", "trades": "cpr_trades.csv",
+           "positions": "cpr_positions.csv", "pending": "cpr_pending.csv"}}
 ]
