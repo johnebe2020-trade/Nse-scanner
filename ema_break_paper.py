@@ -30,7 +30,7 @@ import pandas as pd
 UNIVERSE_FILE = "ind_nifty500list.csv"
 CAPITAL = 500000
 EMA_LEN = 50
-PIV_L, PIV_R = 5, 5          # pivot bars left / right (CHECK against the Pine script inputs)
+PIV_L, PIV_R = 3, 3          # pivot bars left / right (matches the Pine script)
 EXIT_MODE = "Close below EMA"   # or "Touch EMA" (low <= EMA), as in the Pine script
 MAX_SL_PCT = 0.10
 GAP_LIMIT = 0.03
@@ -173,11 +173,11 @@ for risk, sym, cl, lo_, ln in cands[:max(MAX_POSITIONS - len(pos), 0)]:
         qty = int(POSITION_VALUE // fill)
         if qty < 1 or qty * fill > cash:
             continue
-        cash -= qty * fill
+        mid = round((ln + lo_) / 2, 2)                 # first stop: middle of resistance line and support
         pos.append({"id": pid, "symbol": sym, "setup": "EMA50 BREAK",
-                    "flags": "line %.2f SL %.2f risk %.1f%%" % (ln, lo_, 100 * risk),
+                    "flags": "line %.2f support %.2f SL %.2f risk %.1f%%" % (ln, lo_, mid, 100 * (fill - mid) / fill),
                     "signal_date": ds, "entry_date": ds, "entry_time": "15:25", "fill": fill,
-                    "qty": qty, "sl": round(lo_, 2), "sl0": round(lo_, 2),
+                    "qty": qty, "sl": mid, "sl0": mid,
                     "t1p": round(fill * (1 + T_PCT[0]), 2), "t2": round(fill * (1 + T_PCT[1]), 2),
                     "days": 0, "last_price": round(cl, 2), "st_line": "", "open_pnl": 0, "sec_id": "",
                     "t3": round(fill * (1 + T_PCT[2]), 2), "qty0": qty, "k": 0,
