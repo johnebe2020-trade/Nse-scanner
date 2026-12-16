@@ -488,6 +488,9 @@ def cycle(now, uni, res):
             keep.append(r)
             continue
         ltp = v[0]
+        if mins < parse_hm("09:16"):
+            keep.append(r)
+            continue
         qty, fill = int(r["qty"]), float(r["fill"])
         lot_sz = max(1, int(float(lot)))
         lots_held = max(1, qty // lot_sz)
