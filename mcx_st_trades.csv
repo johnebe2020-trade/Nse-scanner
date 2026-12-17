@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,NATURALGAS,NATURALGAS 23DEC 365 PE,2026-12-17,10:18:51,16.95,1250,2026-12-17,11:26:37,17.3,TRAIL STOP,437.5,80,357.5,0.36,17.85,16.5,0.0531,-0.0265,11:23:21
