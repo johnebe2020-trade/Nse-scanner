@@ -1,1 +1,2 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,exit_date,exit_time,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after
+1,YESBANK,EMA44 BREAK,resistance 23.38 SL 17.67 risk 3.4% RR 8.2,2026-12-09,2026-12-11,09:15,18.01,1110,19991.1,17.67,23.38,23.38,2026-12-17,15:15,17.66,SL,4,-387.21,64.98,-452.18,-2.26,-1.2,99547.82
