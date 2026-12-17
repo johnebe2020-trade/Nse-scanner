@@ -166,26 +166,13 @@ def bar_at(df, d):
     return float(r["Open"]), float(r["High"]), float(r["Low"]), float(r["Close"])
 
 
-for risk, sym, cl, lo_, ln in cands[:max(MAX_POSITIONS - len(pos), 0)]:
-        if init:
-            continue
-        fill = round(cl * (1 + SLIP_PCT), 2)           # entry at the signal candle's close
-        qty = int(POSITION_VALUE // fill)
-        if qty < 1 or qty * fill > cash:
-            continue
-        mid = round((ln + lo_) / 2, 2)                 # first stop: middle of resistance line and support
-        pos.append({"id": pid, "symbol": sym, "setup": "EMA50 BREAK",
-                    "flags": "line %.2f support %.2f SL %.2f risk %.1f%%" % (ln, lo_, mid, 100 * (fill - mid) / fill),
-                    "signal_date": ds, "entry_date": ds, "entry_time": "15:25", "fill": fill,
-                    "qty": qty, "sl": mid, "sl0": mid,
-                    "t1p": round(fill * (1 + T_PCT[0]), 2), "t2": round(fill * (1 + T_PCT[1]), 2),
-                    "days": 0, "last_price": round(cl, 2), "st_line": "", "open_pnl": 0, "sec_id": "",
-                    "t3": round(fill * (1 + T_PCT[2]), 2), "qty0": qty, "k": 0,
-                    "part_net": 0, "part_gross": 0, "part_cost": 0, "sold_qty": 0, "sold_val": 0,
-                    "leg1_date": "", "leg1_time": "", "leg1_qty": "", "leg1_price": "", "exit_flag": ""})
-        pid += 1
-        bought.append(sym)
-    print(f"  scan {ds}: {len(cands)} breakouts, entered today at the close")
+def process_day(data, sig, d, pos, pen, trd, acc, init):
+    ds = f"{d:%Y-%m-%d}"
+    cash = CAPITAL + sum(num(t["net_pnl"]) for t in trd) + sum(num(p["part_net"]) for p in pos) \
+        - sum(num(p["fill"]) * int(p["qty"]) for p in pos)
+    next_id = max([int(t["trade_id"]) for t in trd] + [0]) + 1
+    pid = max([int(p["id"]) for p in pos] + [0]) + 1
+    new_trades = []
 
     def sell_leg(p, qty, raw_px):
         nonlocal cash
@@ -360,11 +347,26 @@ for risk, sym, cl, lo_, ln in cands[:max(MAX_POSITIONS - len(pos), 0)]:
         cands.append(((cl - low[i]) / cl, sym, cl, float(low[i]), float(line[i])))
     cands.sort()
     for risk, sym, cl, lo_, ln in cands[:max(MAX_POSITIONS - len(pos), 0)]:
-        pen.append({"symbol": sym, "setup": "EMA50 BREAK", "entry": round(cl, 2), "sl": round(lo_, 2),
-                    "t1": round(cl * (1 + T_PCT[0]), 2), "t2": round(cl * (1 + T_PCT[1]), 2), "qty": "",
-                    "signal_date": ds,
-                    "flags": "line %.2f SL %.2f risk %.1f%%" % (ln, lo_, 100 * risk)})
-    print(f"  scan {ds}: {len(cands)} breakouts, {len(pen)} orders for tomorrow")
+        if init:
+            continue
+        fill = round(cl * (1 + SLIP_PCT), 2)           # entry at the signal candle's close
+        qty = int(POSITION_VALUE // fill)
+        if qty < 1 or qty * fill > cash:
+            continue
+        cash -= qty * fill
+        mid = round((ln + lo_) / 2, 2)                 # first stop: middle of resistance line and support
+        pos.append({"id": pid, "symbol": sym, "setup": "EMA50 BREAK",
+                    "flags": "line %.2f support %.2f SL %.2f risk %.1f%%" % (ln, lo_, mid, 100 * (fill - mid) / fill),
+                    "signal_date": ds, "entry_date": ds, "entry_time": "15:25", "fill": fill,
+                    "qty": qty, "sl": mid, "sl0": mid,
+                    "t1p": round(fill * (1 + T_PCT[0]), 2), "t2": round(fill * (1 + T_PCT[1]), 2),
+                    "days": 0, "last_price": round(cl, 2), "st_line": "", "open_pnl": 0, "sec_id": "",
+                    "t3": round(fill * (1 + T_PCT[2]), 2), "qty0": qty, "k": 0,
+                    "part_net": 0, "part_gross": 0, "part_cost": 0, "sold_qty": 0, "sold_val": 0,
+                    "leg1_date": "", "leg1_time": "", "leg1_qty": "", "leg1_price": "", "exit_flag": ""})
+        pid += 1
+        bought.append(sym)
+    print(f"  scan {ds}: {len(cands)} breakouts, entered today at the close")
     trd = trd + new_trades
     mv = sum(num(p["last_price"]) * int(p["qty"]) for p in pos)
     inv = sum(num(p["fill"]) * int(p["qty"]) for p in pos)
