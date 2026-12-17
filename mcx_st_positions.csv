@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,t3,t4,days,ltp,best,worst,best_time
+5,NATURALGAS,NATURALGAS 23DEC 360 PE,586669,ST RED,2026-12-17,13:54:44,17.0,1250,16.2,17.8,18.6,19.4,21.0,0,16.95,16.95,16.95,13:54:44
