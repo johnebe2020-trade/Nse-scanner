@@ -144,5 +144,9 @@
   },
   {"name": "CPR Options (Rs 5 lakh)", "tag": "cpr", "capital": 500000,
  "files": {"account": "cpr_account.csv", "trades": "cpr_trades.csv",
-           "positions": "cpr_positions.csv", "pending": "cpr_pending.csv"}}
+           "positions": "cpr_positions.csv", "pending": "cpr_pending.csv"}},
+  
+      {"name": "MCX Supertrend 3m (Rs 1 lakh)", "tag": "MCX F&O", "capital": 100000,
+     "files": {"account": "mcx_st_account.csv", "trades": "mcx_st_trades.csv",
+               "positions": "mcx_st_positions.csv", "pending": "mcx_st_pending.csv"}}
 ]
