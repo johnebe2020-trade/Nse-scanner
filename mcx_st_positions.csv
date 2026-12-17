@@ -1,2 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,t3,t4,days,ltp,best,worst,best_time
-10,CRUDEOIL,CRUDEOIL 15JAN 7350 CE,588691,ST GREEN,2026-12-17,16:33:12,319.46,100,339.9,329.46,339.46,349.46,369.46,0,342.0,347.4,315.0,16:45:38
