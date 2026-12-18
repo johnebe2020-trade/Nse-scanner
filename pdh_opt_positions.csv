@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 2021,DABUR,DABUR 395 PE,86330,PDL BREAK,2026-12-18,11:37:40,7.8,1250,8.3,8.6,9.0,0,8.7,8.7,7.65,11:48:22
-2022,ANGELONE,ANGELONE 395 CE,43098,PDH BREAK,2026-12-18,11:53:10,13.5,2500,13.24,13.9,14.1,0,13.0,13.0,13.0,11:53:10
