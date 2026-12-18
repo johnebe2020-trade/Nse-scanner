@@ -1,23 +1,20 @@
-**4of4 Scan 17-Dec-26 22:26 IST | ACTIVE 3 | EXIT 2 | WATCH 11 | ERR 27 | scanned 350**
+**4of4 Scan 18-Dec-26 21:59 IST | ACTIVE 2 | EXIT 3 | WATCH 8 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
-| ACTIVE | ATHERENERG | AUTO | 72.2 | 2175.00 | 17-Dec-26 | 4/4 OK |
-| ACTIVE | LINCOLN | HEALTH CARE | 72.0 | 571.00 | 17-Dec-26 | 4/4 OK |
-| ACTIVE | MANAKCOAT | METAL | 73.6 | 204.25 | 17-Dec-26 | 4/4 OK |
-| EXIT | BAJAJHCARE | HEALTH CARE | 78.4 | 457.90 | 17-Dec-26 | FAIL R1 |
-| EXIT | INA | ENERGY | 76.0 | 92.07 | 17-Dec-26 | FAIL R1 |
-| WATCH | ADFFOODS | FMCG | 63.9 | 262.46 | - | 3/4 NEED RSI +6.1pt |
-| WATCH | APEX | FMCG | 69.2 | 380.05 | - | 3/4 NEED RSI +0.8pt |
-| WATCH | ARFIN | METAL | 76.8 | 121.85 | - | 3/4 NEED BB +7.7% |
-| WATCH | AWHCL | ENERGY | 68.4 | 361.95 | - | 3/4 NEED RSI +1.6pt |
-| WATCH | CESC | ENERGY | 63.0 | 131.95 | - | 3/4 NEED RSI +7.0pt |
-| WATCH | ETERNAL | HEALTH CARE | 73.1 | 412.35 | - | 3/4 NEED BB +1.8% |
-| WATCH | FERMENTA | HEALTH CARE | 60.9 | 470.35 | - | 3/4 NEED RSI +9.1pt |
-| WATCH | HALDER | FMCG | 77.8 | 377.75 | - | 3/4 NEED BB +4.1% |
-| WATCH | POONAWALLA | BANK | 66.4 | 536.15 | - | 3/4 NEED RSI +3.6pt |
-| WATCH | RKFORGE | AUTO | 77.2 | 925.10 | - | 3/4 NEED R1 +0.2% |
-| WATCH | ROSSARI | CHEMICAL | 70.6 | 464.60 | - | 3/4 NEED R1 +0.0% |
+| ACTIVE | BAJAJHCARE | HEALTH CARE | 80.6 | 477.00 | 18-Dec-26 | 4/4 OK |
+| ACTIVE | MINDACORP | AUTO | 75.8 | 829.40 | 18-Dec-26 | 4/4 OK |
+| EXIT | ATHERENERG | AUTO | 73.5 | 2200.10 | 18-Dec-26 | FAIL R1 |
+| EXIT | LINCOLN | HEALTH CARE | 71.4 | 570.10 | 18-Dec-26 | FAIL R1 |
+| EXIT | MANAKCOAT | METAL | 73.9 | 204.87 | 18-Dec-26 | FAIL R1 BB |
+| WATCH | ACI | CHEMICAL | 76.2 | 578.60 | - | 3/4 NEED BB +3.8% |
+| WATCH | ARFIN | METAL | 78.4 | 123.78 | - | 3/4 NEED BB +7.3% |
+| WATCH | GROWW | BANK | 71.8 | 246.12 | - | 3/4 NEED BB +0.2% |
+| WATCH | PPLPHARMA | HEALTH CARE | 70.9 | 273.77 | - | 3/4 NEED BB +1.6% |
+| WATCH | SBIFUNDS | BANK | 66.3 | 548.90 | - | 3/4 NEED RSI +3.7pt |
+| WATCH | SCANSTL | METAL | 62.8 | 49.27 | - | 3/4 NEED RSI +7.2pt |
+| WATCH | SLONE | IT | 58.7 | 140.00 | - | 3/4 NEED RSI +11.3pt |
+| WATCH | TREJHARA | AI | 60.3 | 131.17 | - | 3/4 NEED RSI +9.7pt |
 | ERR | AMBAAUTO | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | ANZEN | ENERGY/AI | - | - | - | E1 INVALID SYMBOL |
 | ERR | AVIENCE | HEALTH CARE | - | - | - | E1 INVALID SYMBOL |
