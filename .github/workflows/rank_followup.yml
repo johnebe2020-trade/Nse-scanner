@@ -1,0 +1,23 @@
+name: Rank Followup
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rank-followup
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests
+      - run: git config user.name bot && git config user.email bot@users.noreply.github.com
+      - run: python -u rank_followup.py
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
