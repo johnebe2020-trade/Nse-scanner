@@ -78,7 +78,7 @@ BAR_DELAY = 8
 HMA_LEN = 34
 TREND_DAYS = 5
 TREND_CACHE_SECS = 30
-CAND_DELAY = 3
+CAND_DELAY = 14 if VARIANT == "1L" else 8     # staggered so the scans do not hit Dhan together
 MAX_LATE = 90
 SLIP = 0.003
 CHARGES = 60
