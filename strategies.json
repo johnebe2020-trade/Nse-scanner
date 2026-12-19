@@ -160,5 +160,27 @@
       "positions": "pdh2_positions.csv",
       "pending": "pdh2_pending.csv"
     }
+  },
+    {
+    "name": "PDH Options V2 (Rs 5 lakh)",
+    "tag": "STOCK OPT",
+    "capital": 500000,
+    "files": {
+      "account": "pdh_opt2_account.csv",
+      "trades": "pdh_opt2_trades.csv",
+      "positions": "pdh_opt2_positions.csv",
+      "pending": "pdh_opt2_pending.csv"
     }
+  },
+  {
+    "name": "PDH Options 1L V2 (Rs 1 lakh)",
+    "tag": "NSE F&O",
+    "capital": 100000,
+    "files": {
+      "account": "pdh1l2_account.csv",
+      "trades": "pdh1l2_trades.csv",
+      "positions": "pdh1l2_positions.csv",
+      "pending": "pdh1l2_pending.csv"
+    }
+  }
 ]
