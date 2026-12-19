@@ -148,5 +148,17 @@
   
       {"name": "MCX Supertrend 3m (Rs 1 lakh)", "tag": "MCX F&O", "capital": 100000,
      "files": {"account": "mcx_st_account.csv", "trades": "mcx_st_trades.csv",
-               "positions": "mcx_st_positions.csv", "pending": "mcx_st_pending.csv"}}
+               "positions": "mcx_st_positions.csv", "pending": "mcx_st_pending.csv"}
+      },
+    {
+    "name": "PDH Breakout V2 (candle + volume + trend)",
+    "tag": "NSE INTRADAY",
+    "capital": 500000,
+    "files": {
+      "account": "pdh2_account.csv",
+      "trades": "pdh2_trades.csv",
+      "positions": "pdh2_positions.csv",
+      "pending": "pdh2_pending.csv"
+    }
+    }
 ]
