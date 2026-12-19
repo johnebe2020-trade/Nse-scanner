@@ -182,5 +182,16 @@
       "positions": "pdh1l2_positions.csv",
       "pending": "pdh1l2_pending.csv"
     }
+  },
+    {
+    "name": "CPR Options V2 (Rs 5 lakh)",
+    "tag": "cpr",
+    "capital": 500000,
+    "files": {
+      "account": "cpr2_account.csv",
+      "trades": "cpr2_trades.csv",
+      "positions": "cpr2_positions.csv",
+      "pending": "cpr2_pending.csv"
+    }
   }
 ]
