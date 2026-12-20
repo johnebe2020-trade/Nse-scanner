@@ -2,7 +2,7 @@ name: Dashboard
 
 on:
   workflow_run:
-    workflows: ["Paper Trader", "Supertrend Paper", "VCP Paper", "EMA Break Paper", "Momentum Paper", "Gap Reversal Paper", "MCX Options", "ORB Options", "EMA44 Paper", "CPR Options", "MCX Options",rank_a_*.csv,rank_d_*.csv,rank_c_*.csv]
+    workflows: ["Paper Trader", "Supertrend Paper", "VCP Paper", "EMA Break Paper", "Momentum Paper", "Gap Reversal Paper", "MCX Options", "ORB Options", "EMA44 Paper", "CPR Options", "MCX Options",rank_a_*.csv,rank_b_*.csv,rank_c_*.csv]
     types: [completed]
   workflow_dispatch:
   schedule:
