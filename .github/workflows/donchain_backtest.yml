@@ -20,7 +20,7 @@ jobs:
         env:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
-        run: python -u donchian_backtest.py
+        run: python -u donchain_backtest.py
       - name: Save results
         run: |
           git config user.name "paper-bot"
