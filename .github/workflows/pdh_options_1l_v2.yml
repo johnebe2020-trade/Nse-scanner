@@ -42,7 +42,7 @@ jobs:
       - run: git config user.name bot && git config user.email bot@users.noreply.github.com
       - run: python -u pdh_options_v2.py
         env:
-          OPT_VARIANT: "5L"
+          OPT_VARIANT: "1L"
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
