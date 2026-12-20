@@ -1,0 +1,56 @@
+name: Stock Equity Paper
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = trade, check = test the setup only"
+        default: "auto"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: so-equity-paper
+  cancel-in-progress: false
+
+jobs:
+  morning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy requests
+      - run: git config user.name paper-bot && git config user.email paper-bot@users.noreply.github.com
+      - name: Run
+        env:
+          STOP_AT: "12:20"
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u so_equity_paper.py ${{ inputs.mode }}
+
+  afternoon:
+    needs: morning
+    if: ${{ inputs.mode != 'check' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy requests
+      - run: git config user.name paper-bot && git config user.email paper-bot@users.noreply.github.com
+      - name: Run
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u so_equity_paper.py
