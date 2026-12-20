@@ -193,5 +193,16 @@
       "positions": "cpr2_positions.csv",
       "pending": "cpr2_pending.csv"
     }
+  },
+    {
+    "name": "ORB Options V2 (3 entries)",
+    "tag": "NSE F&O",
+    "capital": 100000,
+    "files": {
+      "account": "orb2_account.csv",
+      "trades": "orb2_trades.csv",
+      "positions": "orb2_positions.csv",
+      "pending": "orb2_pending.csv"
+    }
   }
 ]
