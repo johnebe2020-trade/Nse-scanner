@@ -1,5 +1,5 @@
 """MCX CRUDEOIL + NATURALGAS OPTIONS on the SUPERTREND (10, 3) of the 3-minute futures chart - LIVE PAPER.
-  Every colour change (after 9:45) is an entry: turns GREEN -> buy ATM CALL, turns RED -> buy ATM PUT.
+  Every colour change (after 9:30) is an entry: turns GREEN -> buy ATM CALL, turns RED -> buy ATM PUT.
   The old position of that commodity is closed on the flip (reason TREND FLIP). One position per commodity.
   Money rules per trade (rupees, on the whole lot):
      STOP LOSS   : premium falls so the loss is Rs 1000
@@ -8,8 +8,9 @@
      T3  +Rs 3000: the trail widens again (stop = best profit - Rs 1000), kept there after T3
      T4 5000, T5 7000, T6 9000: only logged, NO fixed target. The trade rides until the trail stop,
      the opposite Supertrend flip or the 23:25 square off.
-  Trading starts 9:45, last entry 22:45, square off 23:25. 3-minute candles are built from 1-minute candles
-  (Dhan has no 3-minute interval). Only flips after 9:45 count; the first read after the job starts is a baseline.
+  Trading starts 9:30, last entry 22:45, square off 23:25. 3-minute candles are built from 1-minute candles
+  (Dhan has no 3-minute interval). Only flips after 9:30 count; the first read after the job starts is a baseline.
+  20 EMA gate: a GREEN flip is taken only if the price is above the 20 EMA (3-minute closes), a RED flip only if below.
 Uses prices from Dhan (secrets DHAN_CLIENT_ID, DHAN_TOKEN). Reuses pdh_paper.py for Dhan calls and git sync."""
 import os, csv, io, json, time, datetime as dt
 import pdh_paper as base
@@ -39,7 +40,9 @@ ST_LEN, ST_MULT = 10, 3.0
 BAR_MIN = 3
 BAR_DELAY = 8
 HIST_DAYS = 5                     # days of 1-minute candles used to warm up the Supertrend
-START_TRADING = dt.time(9, 45)
+START_TRADING = dt.time(9, 30)
+EMA_LEN = 20
+EMA_SIDE = {}                      # secid -> 1 price above 20 EMA, -1 below, 0 unknown
 LAST_ENTRY = dt.time(22, 45)
 SQUARE_OFF = dt.time(23, 25)
 END = dt.time(23, 30)
@@ -168,6 +171,17 @@ def supertrend(highs, lows, closes, n=ST_LEN, mult=ST_MULT):
     return dirs
 
 
+def ema_side(closes):
+    """1 if the last close is above its 20 EMA, -1 if below, 0 if not enough candles"""
+    if len(closes) < EMA_LEN:
+        return 0
+    k = 2 / (EMA_LEN + 1)
+    e = sum(closes[:EMA_LEN]) / EMA_LEN
+    for x in closes[EMA_LEN:]:
+        e = x * k + e * (1 - k)
+    return 1 if closes[-1] > e else (-1 if closes[-1] < e else 0)
+
+
 def three_min(rows, cut):
     """rows: sorted (naive datetime, o, h, l, c) 1-minute candles -> finished 3-minute candles
     [(bar_end, high, low, close)], buckets aligned to 9:00."""
@@ -206,6 +220,7 @@ def fetch_trend(secid):
     cut = now().replace(tzinfo=None) - dt.timedelta(seconds=BAR_DELAY)
     bars = three_min(rows, cut)
     dirs = supertrend([b[1] for b in bars], [b[2] for b in bars], [b[3] for b in bars])
+    EMA_SIDE[secid] = ema_side([b[3] for b in bars])
     if len(dirs) < 2 or dirs[-1] == 0:
         return 0, False, None, len(bars)
     flipped = dirs[-2] in (1, -1) and dirs[-1] != dirs[-2]
@@ -425,11 +440,15 @@ def main():
                     if trend.get(c) != tr:
                         log(f"{c} Supertrend {TREND_NAME[tr]} ({n_bars} candles)")
                     trend[c] = tr
-                    # a flip counts once, only when the flipping candle closed at or after 9:45
+                    # a flip counts once, only when the flipping candle closed at or after 9:30
                     if flipped and bar_end and bar_end != last_bar.get(c) and bar_end.time() >= START_TRADING:
-                        flip[c] = tr
                         last_bar[c] = bar_end
-                        log(f"{c} Supertrend turned {TREND_NAME[tr]} at {bar_end:%H:%M}")
+                        if EMA_SIDE.get(sid) == tr:
+                            flip[c] = tr
+                            log(f"{c} Supertrend turned {TREND_NAME[tr]} at {bar_end:%H:%M} (20 EMA agrees)")
+                        else:
+                            flip[c] = None
+                            log(f"{c} Supertrend turned {TREND_NAME[tr]} at {bar_end:%H:%M} but price is on the wrong side of the 20 EMA, no entry")
                     elif bar_end and bar_end != last_bar.get(c):
                         flip[c] = None
                 except Exception as e:
