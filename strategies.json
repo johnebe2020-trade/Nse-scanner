@@ -206,5 +206,8 @@
       "positions": "orb2_positions.csv",
       "pending": "orb2_pending.csv"
     }
-  }
+  },
+    {"name": "Rank Options A (ride)", "tag": "NSE F&O", "capital": 100000, "files": {"account": "rank_a_account.csv", "trades": "rank_a_trades.csv", "positions": "rank_a_positions.csv", "pending": "rank_a_pending.csv"}},
+  {"name": "Rank Options B (half + ride)", "tag": "NSE F&O", "capital": 100000, "files": {"account": "rank_b_account.csv", "trades": "rank_b_trades.csv", "positions": "rank_b_positions.csv", "pending": "rank_b_pending.csv"}},
+  {"name": "Rank Options C (fixed)", "tag": "NSE F&O", "capital": 100000, "files": {"account": "rank_c_account.csv", "trades": "rank_c_trades.csv", "positions": "rank_c_positions.csv", "pending": "rank_c_pending.csv"}}
 ]
