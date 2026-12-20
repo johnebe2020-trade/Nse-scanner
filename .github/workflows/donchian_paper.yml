@@ -1,0 +1,42 @@
+name: Donchian Paper
+
+on:
+  schedule:
+    - cron: "0 11 * * 1-5"   # 4:30 PM IST, Monday to Friday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donchian-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy yfinance requests
+      - name: Run
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+        run: python -u donchian_paper.py
+      - name: Save results
+        run: |
+          if ! ls paper_don_*.csv >/dev/null 2>&1; then echo "nothing to save yet"; exit 0; fi
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add -A paper_don_*.csv
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "donchian paper update"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 5
+          done
+          exit 1
