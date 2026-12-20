@@ -76,6 +76,7 @@
       "pending": "paper_ema_pending.csv"
     }
   },
+    {"name": "Donchian Support (Nifty 500)", "tag": "NSE EQ", "capital": 500000, "files": {"account": "paper_don_account.csv", "trades": "paper_don_trades.csv", "positions": "paper_don_positions.csv", "pending": "paper_don_pending.csv"}}
     {
     "name": "PDH Options 1L (Rs 1 lakh)",
     "tag": "NSE F&O",
