@@ -21,6 +21,6 @@
     {"workflow": "ema44_paper.yml", "gap": 30},
     {"workflow": "vcp_paper.yml", "gap": 30},
     {"workflow": "donchian_paper.yml", "gap": 30},
-    {"workflow": "rank_followup.yml", "gap": 0},
+    {"workflow": "rank_followup.yml", "gap": 0}
   ]
 }
