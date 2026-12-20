@@ -54,6 +54,7 @@
       "pending": "paper_so_pending.csv"
     }
   },
+    {"name": "Stock Equity (BB+ST+R1+RSI, Nifty 500)", "tag": "NSE EQ", "capital": 250000, "files": {"account": "paper_soeq_account.csv", "trades": "paper_soeq_trades.csv", "positions": "paper_soeq_positions.csv", "pending": "paper_soeq_pending.csv"}},
     {
     "name": "VCP Breakout (Nifty 500)",
     "tag": "NSE EQ",
