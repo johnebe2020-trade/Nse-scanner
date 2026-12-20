@@ -5,6 +5,7 @@
   TREND : HMA-Gann on 5-minute candles (Hull MA of the highs and of the lows, Gann HiLo activator:
           UP when a candle closes above the HMA of highs, DOWN when it closes below the HMA of lows).
           The first trend read after the job starts is only a baseline, entries come from the next turn.
+  20 EMA gate: CE only when the 5-minute close is above its 20 EMA, PE only when below. No entry before 9:30.
   ATM strike (nearest to the futures price), nearest option expiry. One trade per commodity per day.
   Money rules per trade (rupees, on the whole lot):
      STOP LOSS   : premium falls so the loss is Rs 1000
@@ -44,6 +45,9 @@ SYNC_EVERY = 2 * 60
 ORB_START = dt.time(9, 15)        # opening range window
 ORB_END = dt.time(9, 20)
 ORB_DELAY = 10                    # seconds after the window ends before reading the candles
+EMA_LEN = 20
+EMA_SIDE = {}                      # secid -> 1 price above 20 EMA, -1 below, 0 unknown
+FIRST_ENTRY = dt.time(9, 30)       # no entries before this
 HMA_LEN = 34                      # HMA-Gann length (set it to the length in your indicator)
 TREND_DAYS = 5                    # days of 5-minute candles used to warm up the HMA
 BAR_MIN = 5
@@ -236,6 +240,17 @@ def last_bar_start(n):
     return floor - dt.timedelta(minutes=BAR_MIN)
 
 
+def ema_side(closes):
+    """1 if the last close is above its 20 EMA, -1 if below, 0 if not enough candles"""
+    if len(closes) < EMA_LEN:
+        return 0
+    k = 2 / (EMA_LEN + 1)
+    e = sum(closes[:EMA_LEN]) / EMA_LEN
+    for x in closes[EMA_LEN:]:
+        e = x * k + e * (1 - k)
+    return 1 if closes[-1] > e else (-1 if closes[-1] < e else 0)
+
+
 def fetch_trend(secid):
     """HMA-Gann trend of the futures from finished 5-minute candles"""
     today = now().date()
@@ -250,6 +265,7 @@ def fetch_trend(secid):
         start = dt.datetime.fromtimestamp(float(t), IST).replace(tzinfo=None)
         if start + dt.timedelta(minutes=BAR_MIN) <= cut:          # finished candles only
             highs.append(float(h)); lows.append(float(l)); closes.append(float(c))
+    EMA_SIDE[secid] = ema_side(closes)
     return gann_trend(highs, lows, closes), len(closes)
 
 
@@ -417,6 +433,10 @@ def step(book, px, t, ids, options, lv, up, down, trend, flip=None):
             side = {1: "CE", -1: "PE"}.get((flip or {}).get(c))
             if side and trend.get(c) != (1 if side == "CE" else -1):
                 side = None
+            if side and EMA_SIDE.get(ids[c]) != (1 if side == "CE" else -1):
+                side = None                                  # price on the wrong side of the 20 EMA
+            if side and t < FIRST_ENTRY:
+                side = None                                  # nothing before 9:30
         if side and not book.can_try(c):
             side = None
         if ENTRY_MODE != "HMA_FLIP" and side and trend.get(c) != (1 if side == "CE" else -1):
