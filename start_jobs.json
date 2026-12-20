@@ -14,6 +14,7 @@
     {"workflow": "orb_options_v2.yml", "gap": 60},
     {"workflow": "so_paper.yml", "gap": 60},
     {"workflow": "so_equity_paper.yml", "gap": 60},
+    {"workflow": "rank_options.yml", "gap": 60},
     {"workflow": "rank_snapshot.yml", "gap": 0}
   ],
   "evening": [
