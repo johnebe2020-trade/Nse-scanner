@@ -1,0 +1,5 @@
+rule,old_avg_net,new_avg_net,new_minus_old,old_avg_pf,new_avg_pf
+pivots,-29477,-46713,-17236,0.99,0.99
+entry,-88953,12763,101715,0.94,1.04
+stop,-2061,-74129,-72068,1.03,0.95
+targets,101872,-178062,-279935,1.14,0.84
