@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,CRUDEOIL,CRUDEOIL 7550 CE,2026-12-21,09:31:35,313.94,100,2026-12-21,09:45:47,320.44,TRAIL STOP,650.0,80,570.0,0.57,326.5,312.0,0.04,-0.0062,09:41:29
