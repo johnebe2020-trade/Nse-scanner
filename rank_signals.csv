@@ -1,0 +1,17 @@
+date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,nifty,result,reason
+2026-12-21,09:30:34,KEI,CE,3,2.75,1.01,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,DATAPATTNS,CE,5,2.54,0.75,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,GVT&D,CE,7,1.68,0.94,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,ENRIN,CE,8,1.63,1.02,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,SOLARINDS,CE,9,1.43,0.86,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,POLYCAB,CE,10,1.35,2.16,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,CUB,PE,1,-6.56,0.68,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,ADANIENT,PE,2,-4.67,0.67,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,DRREDDY,PE,3,-4.52,0.65,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,MAHABANK,PE,4,-4.32,7.7,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,KALYANKJIL,PE,5,-4.31,1.28,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,KARURVYSYA,PE,6,-3.27,0.75,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,FORTIS,PE,7,-3.0,0.61,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,MAXHEALTH,PE,8,-2.79,0.7,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,MANAPPURAM,PE,9,-2.78,0.71,,SNAPSHOT,,,,,,DROPPED,one-candle spike
+2026-12-21,09:30:34,INDUSINDBK,PE,10,-2.6,5.09,,SNAPSHOT,,,,,,DROPPED,one-candle spike
