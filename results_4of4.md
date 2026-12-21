@@ -1,4 +1,4 @@
-**4of4 Scan 18-Dec-26 21:59 IST | ACTIVE 2 | EXIT 3 | WATCH 8 | ERR 27 | scanned 350**
+**4of4 Scan 22-Dec-26 01:27 IST | ACTIVE 2 | EXIT 3 | WATCH 8 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | WATCH | PPLPHARMA | HEALTH CARE | 70.9 | 273.77 | - | 3/4 NEED BB +1.6% |
 | WATCH | SBIFUNDS | BANK | 66.3 | 548.90 | - | 3/4 NEED RSI +3.7pt |
 | WATCH | SCANSTL | METAL | 62.8 | 49.27 | - | 3/4 NEED RSI +7.2pt |
-| WATCH | SLONE | IT | 58.7 | 140.00 | - | 3/4 NEED RSI +11.3pt |
+| WATCH | SLONE | IT | 61.4 | 145.10 | - | 3/4 NEED RSI +8.6pt |
 | WATCH | TREJHARA | AI | 60.3 | 131.17 | - | 3/4 NEED RSI +9.7pt |
 | ERR | AMBAAUTO | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | ANZEN | ENERGY/AI | - | - | - | E1 INVALID SYMBOL |
