@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
-1,ADANIPOWER,ADANIPOWER 190 PE,73468,CPR V2 R4 DOWN,2026-12-21,09:36:24,4.93,3550,189.9,0,185.76,0,4.92,4.92,4.92,09:36:24,PE,189.25,189.9,185.76,0.69,4,0
+1,ADANIPOWER,ADANIPOWER 190 PE,73468,CPR V2 R4 DOWN,2026-12-21,09:36:24,4.93,3550,189.9,0,185.76,0,4.67,4.92,4.67,09:36:24,PE,189.25,189.9,185.76,0.69,4,0
