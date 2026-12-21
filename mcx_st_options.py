@@ -267,7 +267,7 @@ class Book:
     def open_for(self, stock):
         return [p for p in self.pos if p["stock"] == stock]
 
-   def cooling(self, stock):
+    def cooling(self, stock):
         """True if this commodity had a STOP LOSS exit in the last COOL_OFF_MIN minutes"""
         n = now().replace(tzinfo=None)
         for t in self.trades:
