@@ -82,3 +82,4 @@ date,close_time,stock,side,kind,close,vol_ratio,pattern,oi_wall,oi_wall_dist_pct
 2026-12-21,11:30,HYUNDAI,PE,4,1869.3,2.65,OK,1800,3.71,1.58,NO,BUY,OK
 2026-12-21,11:30,NBCC,PE,4,71.8,0.2,OK,,,,,SKIP,LOW VOLUME
 2026-12-21,11:30,PNB,PE,4,142.77,0.74,OK,,,,,SKIP,LOW VOLUME
+2026-12-21,11:35,VMM,CE,4,84.72,3.86,OK,90,6.23,0.66,NO,BUY,OK
