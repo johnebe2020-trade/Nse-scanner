@@ -2,32 +2,32 @@ RANK SNAPSHOT FOLLOW-UP (top and bottom 10, snapshot days: ['2026-12-17', '2026-
 Stock simulation: stop 0.6%, after +0.8% trail 0.4% from the best, square off 15:15. Percent of the STOCK price, before costs.
 
 --- UP ---
-stocks 20, spikes 4, persistent 15
+stocks 20, spikes 3, persistent 15
 direction held (avg % move in the ranked direction):  10:00 +0.07  10:30 -0.10  11:00 -0.30  12:00 -0.27  13:00 -0.32  14:00 +0.17  15:15 +0.56
 close: 45% finished in the ranked direction; avg best +1.96%, avg worst -1.36%
 A all, enter at snapshot       : 20 trades, win 55%, avg +0.40%, total +8.0%, PF 2.49
-B no spikes, enter at snapshot : 16 trades, win 56%, avg +0.46%, total +7.3%, PF 2.74
+B no spikes, enter at snapshot : 17 trades, win 53%, avg +0.39%, total +6.7%, PF 2.40
 C persistent, enter at 9:45    : 15 trades, win 47%, avg +0.27%, total +4.1%, PF 1.84
-D persistent + no spike, 9:45  : 13 trades, win 46%, avg +0.28%, total +3.6%, PF 1.86
-   spikes only (snapshot)      : 4 trades, win 50%, avg +0.18%, total +0.7%, PF 1.60
+D persistent + no spike, 9:45  : 14 trades, win 43%, avg +0.21%, total +3.0%, PF 1.63
+   spikes only (snapshot)      : 3 trades, win 67%, avg +0.44%, total +1.3%, PF 3.20
 
 --- DOWN ---
-stocks 20, spikes 3, persistent 14
+stocks 20, spikes 2, persistent 14
 direction held (avg % move in the ranked direction):  10:00 +0.27  10:30 +0.65  11:00 +0.13  12:00 -0.06  13:00 +0.20  14:00 +0.19  15:15 +0.01
 close: 30% finished in the ranked direction; avg best +1.71%, avg worst -1.27%
 A all, enter at snapshot       : 20 trades, win 30%, avg +0.30%, total +6.0%, PF 1.72
-B no spikes, enter at snapshot : 17 trades, win 29%, avg +0.34%, total +5.8%, PF 1.81
+B no spikes, enter at snapshot : 18 trades, win 28%, avg +0.29%, total +5.2%, PF 1.67
 C persistent, enter at 9:45    : 14 trades, win 14%, avg +0.00%, total +0.0%, PF 1.01
-D persistent + no spike, 9:45  : 12 trades, win 8%, avg -0.10%, total -1.2%, PF 0.82
-   spikes only (snapshot)      : 3 trades, win 33%, avg +0.07%, total +0.2%, PF 1.16
+D persistent + no spike, 9:45  : 13 trades, win 8%, avg -0.14%, total -1.8%, PF 0.75
+   spikes only (snapshot)      : 2 trades, win 50%, avg +0.40%, total +0.8%, PF 2.33
 
 --- BOTH ---
-stocks 40, spikes 7, persistent 29
+stocks 40, spikes 5, persistent 29
 direction held (avg % move in the ranked direction):  10:00 +0.17  10:30 +0.27  11:00 -0.09  12:00 -0.17  13:00 -0.06  14:00 +0.18  15:15 +0.28
 close: 38% finished in the ranked direction; avg best +1.83%, avg worst -1.32%
 A all, enter at snapshot       : 40 trades, win 42%, avg +0.35%, total +14.1%, PF 2.02
-B no spikes, enter at snapshot : 33 trades, win 42%, avg +0.40%, total +13.1%, PF 2.15
+B no spikes, enter at snapshot : 35 trades, win 40%, avg +0.34%, total +11.9%, PF 1.95
 C persistent, enter at 9:45    : 29 trades, win 31%, avg +0.14%, total +4.1%, PF 1.34
-D persistent + no spike, 9:45  : 25 trades, win 28%, avg +0.10%, total +2.4%, PF 1.23
-   spikes only (snapshot)      : 7 trades, win 43%, avg +0.13%, total +0.9%, PF 1.38
+D persistent + no spike, 9:45  : 27 trades, win 26%, avg +0.05%, total +1.2%, PF 1.10
+   spikes only (snapshot)      : 5 trades, win 60%, avg +0.42%, total +2.1%, PF 2.76
 
