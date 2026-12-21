@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-8,MFSL,MFSL 1420 CE,114507,ORB BREAKOUT,2026-12-21,10:21:37,24.77,400,23.52,26.02,27.27,0,25.0,25.0,24.35,10:25:03
+8,MFSL,MFSL 1420 CE,114507,ORB BREAKOUT,2026-12-21,10:21:37,24.77,400,23.52,26.02,27.27,0,24.0,25.0,23.75,10:25:03
