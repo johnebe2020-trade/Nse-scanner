@@ -1,3 +1,4 @@
 trade_id,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple
 1,AUROPHARMA,2026-12-21,09:45:39,1961.89,64,2026-12-21,12:20:59,1945.61,STOP LOSS,-1041.92,75.34,-1117.26,-1.11
 4,POLICYBZR,2026-12-21,10:15:54,1248.25,99,2026-12-21,12:23:33,1237.55,STOP LOSS,-1059.3,74.15,-1133.45,-1.15
+5,ANGELONE,2026-12-21,12:35:34,404.88,309,2026-12-21,13:18:25,401.52,STOP LOSS,-1038.24,75.06,-1113.3,-1.11
