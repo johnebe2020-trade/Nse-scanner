@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+5,BIOCON,BIOCON 435 CE,2026-12-21,09:25:34,6.32,2500,2026-12-21,09:27:10,5.28,STOP LOSS,-2600.0,60,-2660.0,-0.67,6.3,5.3,-0.0032,-0.1614,09:25:34
