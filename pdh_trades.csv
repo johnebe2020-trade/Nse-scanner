@@ -1,1 +1,2 @@
 trade_id,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple
+4,OFSS,2026-12-21,09:15:09,9523.4,13,2026-12-21,09:24:53,9428.11,STOP LOSS,-1238.77,74.28,-1313.05,-1.33
