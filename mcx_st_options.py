@@ -10,6 +10,8 @@
      the opposite Supertrend flip or the 23:25 square off.
   Trading starts 9:30, last entry 22:45, square off 23:25. 3-minute candles are built from 1-minute candles
   (Dhan has no 3-minute interval). Only flips after 9:30 count; the first read after the job starts is a baseline.
+  Midday block: no new entries 12:30-16:00. Cool-off: after a STOP LOSS no new entry in that commodity for 45 minutes.
+  20 EMA gate: a GREEN flip is taken only if the price is above the 20 EMA (3-minute closes), a RED flip only if below.
   20 EMA gate: a GREEN flip is taken only if the price is above the 20 EMA (3-minute closes), a RED flip only if below.
 Uses prices from Dhan (secrets DHAN_CLIENT_ID, DHAN_TOKEN). Reuses pdh_paper.py for Dhan calls and git sync."""
 import os, csv, io, json, time, datetime as dt
@@ -44,6 +46,9 @@ START_TRADING = dt.time(9, 30)
 EMA_LEN = 20
 EMA_SIDE = {}                      # secid -> 1 price above 20 EMA, -1 below, 0 unknown
 LAST_ENTRY = dt.time(22, 45)
+NO_ENTRY_FROM = dt.time(12, 30)    # midday block: no new entries from 12:30 up to 16:00
+NO_ENTRY_TO = dt.time(16, 0)
+COOL_OFF_MIN = 45                  # after a STOP LOSS in a commodity, no new entry in it for 45 minutes
 SQUARE_OFF = dt.time(23, 25)
 END = dt.time(23, 30)
 SEG = "MCX_COMM"
@@ -262,6 +267,19 @@ class Book:
     def open_for(self, stock):
         return [p for p in self.pos if p["stock"] == stock]
 
+   def cooling(self, stock):
+        """True if this commodity had a STOP LOSS exit in the last COOL_OFF_MIN minutes"""
+        n = now().replace(tzinfo=None)
+        for t in self.trades:
+            if t["stock"] == stock and t["exit_reason"] == "STOP LOSS":
+                try:
+                    ex = dt.datetime.fromisoformat(f"{t['exit_date']} {t['exit_time']}")
+                except Exception:
+                    continue
+                if 0 <= (n - ex).total_seconds() < COOL_OFF_MIN * 60:
+                    return True
+        return False
+
     def can_try(self, stock):
         return stock not in self.blocked or self.cash() > self.blocked[stock] + 1
 
@@ -375,6 +393,14 @@ def step(book, px, t, ids, options, trend, flip):
                 event = True
         f = flip.get(c)
         if not f or book.open_for(c) or t < START_TRADING or t >= LAST_ENTRY or not book.can_try(c):
+            continue
+        if NO_ENTRY_FROM <= t < NO_ENTRY_TO:
+            print(f"{c} entry skipped: midday block {NO_ENTRY_FROM:%H:%M}-{NO_ENTRY_TO:%H:%M}", flush=True)
+            flip[c] = None
+            continue
+        if book.cooling(c):
+            print(f"{c} entry skipped: cooling off after a stop loss ({COOL_OFF_MIN} min)", flush=True)
+            flip[c] = None
             continue
         spot = px.get(ids[c])
         if not spot:
