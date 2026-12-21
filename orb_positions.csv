@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-27,POWERGRID,POWERGRID 267.5 CE,129450,ORB BREAKOUT,2026-12-21,14:26:24,2.66,1900,2.4,2.92,3.19,0,2.7,2.7,2.5,14:28:03
+27,POWERGRID,POWERGRID 267.5 CE,129450,ORB BREAKOUT,2026-12-21,14:26:24,2.66,1900,2.4,2.92,3.19,0,2.65,2.7,2.5,14:28:03
