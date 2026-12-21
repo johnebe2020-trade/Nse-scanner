@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-1,INFY,INFY 1100 CE,44040,PDH BREAK,2026-12-21,09:20:46,24.27,400,23.02,25.52,26.77,0,24.3,25.5,23.65,09:21:10
+1,INFY,INFY 1100 CE,44040,PDH BREAK,2026-12-21,09:20:46,24.27,400,25.77,25.52,26.77,0,26.4,26.4,23.65,09:26:04
