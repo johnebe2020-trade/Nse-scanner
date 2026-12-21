@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+2,LAURUSLABS,LAURUSLABS 2740 PE,2026-12-21,09:20:54,62.09,425,2026-12-21,09:21:58,58.17,STOP LOSS,-1666.0,60,-1726.0,-3.45,61.9,58.35,-0.0031,-0.0602,09:20:54
