@@ -6,6 +6,7 @@
           UP when a candle closes above the HMA of highs, DOWN when it closes below the HMA of lows).
           The first trend read after the job starts is only a baseline, entries come from the next turn.
   20 EMA gate: CE only when the 5-minute close is above its 20 EMA, PE only when below. No entry before 9:30.
+  Midday block: no new entries between 12:30 and 16:00.
   ATM strike (nearest to the futures price), nearest option expiry. One trade per commodity per day.
   Money rules per trade (rupees, on the whole lot):
      STOP LOSS   : premium falls so the loss is Rs 1000
@@ -53,6 +54,8 @@ TREND_DAYS = 5                    # days of 5-minute candles used to warm up the
 BAR_MIN = 5
 BAR_DELAY = 8
 LAST_ENTRY = dt.time(22, 45)
+NO_ENTRY_FROM = dt.time(12, 30)    # midday block: no new entries from 12:30 up to 16:00
+NO_ENTRY_TO = dt.time(16, 0)
 SQUARE_OFF = dt.time(23, 25)
 END = dt.time(23, 30)
 SEG = "MCX_COMM"
@@ -436,7 +439,10 @@ def step(book, px, t, ids, options, lv, up, down, trend, flip=None):
             if side and EMA_SIDE.get(ids[c]) != (1 if side == "CE" else -1):
                 side = None                                  # price on the wrong side of the 20 EMA
             if side and t < FIRST_ENTRY:
-                side = None                                  # nothing before 9:30
+                side = None
+            if side and NO_ENTRY_FROM <= t < NO_ENTRY_TO:
+                print(f"{c} entry skipped: midday block {NO_ENTRY_FROM:%H:%M}-{NO_ENTRY_TO:%H:%M}", flush=True)
+                side = None                                  # midday block# nothing before 9:30
         if side and not book.can_try(c):
             side = None
         if ENTRY_MODE != "HMA_FLIP" and side and trend.get(c) != (1 if side == "CE" else -1):
