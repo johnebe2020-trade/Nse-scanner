@@ -1,2 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,spot0,ssl,r0,fh,bestspot,lock,half,lot
-2,SWIGGY,SWIGGY 205 PE,145623,RANK DOWN RECROSS PE,2026-12-22,09:50:25,4.72,3650,4.58,4.86,4.99,0,4.64,4.73,4.64,09:50:53,PE,207.47,209.73,2.259999999999991,207.52,207.37,0,0,1825
