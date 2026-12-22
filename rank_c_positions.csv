@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,spot0,ssl,r0,fh,bestspot,lock,half,lot
+3,ATHERENERG,ATHERENERG 2160 PE,81807,RANK DOWN RECROSS PE,2026-12-22,10:05:46,55.92,375,54.59,57.25,58.59,0,55.75,55.75,55.75,10:05:46,PE,2151.4,2168.9,17.5,2157.0,2151.4,0,0,375
