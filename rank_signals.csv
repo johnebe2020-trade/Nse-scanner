@@ -23,3 +23,4 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-22,09:45:45,DMART,PE,7,-1.69,0.73,1,FIRST,3468.2,3480.0,3463.1,3464.4,-0.53% below avg,TAKEN,A: taken; B: taken; C: taken
 2026-12-22,09:50:25,SWIGGY,PE,10,-1.61,0.79,1,RECROSS,207.52,209.73,207.37,207.47,-0.55% below avg,TAKEN,A: taken; B: taken; C: taken
 2026-12-22,10:05:46,ATHERENERG,PE,4,-1.77,0.95,1,RECROSS,2157.0,2168.9,2151.0,2151.4,-0.56% below avg,TAKEN,A: taken; B: taken; C: taken
+2026-12-22,10:40:18,PFC,PE,9,-1.62,0.57,0,RECROSS,302.05,303.6,301.9,301.9,-0.54% below avg,TAKEN,A: taken; B: taken; C: taken
