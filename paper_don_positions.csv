@@ -1,1 +1,3 @@
 id,symbol,setup,flags,signal_date,entry_date,entry_time,fill,qty,sl,sl0,t1p,t2,days,last_price,st_line,open_pnl,sec_id,t3,qty0,k,part_net,part_gross,part_cost,sold_qty,sold_val,leg1_date,leg1_time,leg1_qty,leg1_price,exit_flag
+1,ANANTRAJ,DONCHIAN SUPPORT,"first length 180, 1 lengths fired, SL 402.80 risk 0.6%",2026-12-21,2026-12-21,15:25,405.05,123,402.8,402.8,,,0,404.85,,0,,,123,0,0,0,0,0,0,,,,,
+2,ADANIENT,DONCHIAN SUPPORT,"first length 170, 1 lengths fired, SL 2167.83 risk 4.4%",2026-12-21,2026-12-21,15:25,2266.93,22,2167.83,2167.83,,,0,2265.8,,0,,,22,0,0,0,0,0,0,,,,,
