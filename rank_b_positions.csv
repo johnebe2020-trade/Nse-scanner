@@ -1,2 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,spot0,ssl,r0,fh,bestspot,lock,half,lot
-4,PFC,PFC 300 PE,141774,RANK DOWN RECROSS PE,2026-12-22,10:40:18,3.11,2600,2.26,3.96,4.81,0,2.85,3.1,2.85,10:40:18,PE,301.9,303.6,1.7000000000000455,302.05,301.9,0,0,1300
