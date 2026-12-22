@@ -1,1 +1,2 @@
 trade_id,stock,symbol,setup,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time,spot_entry,spot_exit
+1,DMART,DMART 3450 PE,RANK DOWN FIRST PE,2026-12-22,09:45:45,42.23,300,2026-12-22,09:51:49,37.09,STORY FAILED,-1542.0,60,-1602.0,-0.68,42.8,37.2,0.0135,-0.1191,09:47:21,3464.4,3475.0
