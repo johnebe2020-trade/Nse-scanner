@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-52,DMART,DMART 3450 PE,88508,ORB BREAKDOWN,2026-12-22,13:03:38,44.98,150,41.65,48.31,51.65,0,47.15,47.8,44.85,13:13:45
+52,DMART,DMART 3450 PE,88508,ORB BREAKDOWN,2026-12-22,13:03:38,44.98,150,41.65,48.31,51.65,0,42.6,47.8,42.6,13:13:45
