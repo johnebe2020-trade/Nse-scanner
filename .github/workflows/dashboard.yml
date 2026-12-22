@@ -28,7 +28,7 @@ jobs:
           cp dashboard.html site/dashboard.html
           cp dashboard.html site/index.html
           cp strategies.json site/
-          for f in paper_*.csv pdh_*.csv pdh2_*.csv pdh1l_*.csv pdh1l2_*.csv mcx_opt_*.csv orb_*.csv orb2_*.csv mcx_st_*.csv cpr_*.csv cpr2_*.csv rank_a_*.csv rank_b_*.csv rank_c_*.csv nopt_csv*.; do
+          for f in paper_*.csv pdh_*.csv pdh2_*.csv pdh1l_*.csv pdh1l2_*.csv mcx_opt_*.csv orb_*.csv orb2_*.csv mcx_st_*.csv cpr_*.csv cpr2_*.csv rank_a_*.csv rank_b_*.csv rank_c_*.csv nopt_*.csv; do
             if [ -f "$f" ]; then cp "$f" site/; fi
           done
           mkdir -p site/charts
