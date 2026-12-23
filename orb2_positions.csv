@@ -1,3 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-134,SHREECEM,SHREECEM 22000 PE,145280,E1 BREAKDOWN PE,2026-12-23,13:27:12,200.6,25,180.6,220.6,240.6,0,200.0,200.0,200.0,13:27:12
-140,SAIL,SAIL 152.5 CE,134903,E3 RANGE TOP CE,2026-12-23,14:32:02,1.51,4700,1.4,1.62,1.72,0,1.51,1.51,1.51,14:32:02
