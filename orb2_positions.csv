@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-126,TMPV,TMPV 250 CE,147947,E1 BREAKOUT CE,2026-12-23,12:26:50,4.21,1600,3.9,4.52,4.83,0,4.2,4.3,4.2,12:28:47
+126,TMPV,TMPV 250 CE,147947,E1 BREAKOUT CE,2026-12-23,12:26:50,4.21,1600,4.44,4.52,4.83,0,4.45,4.6,4.2,12:34:19
