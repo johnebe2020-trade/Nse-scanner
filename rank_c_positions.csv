@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,spot0,ssl,r0,fh,bestspot,lock,half,lot
+6,TECHM,TECHM 930 PE,151454,RANK DOWN RECROSS PE,2026-12-23,10:00:25,13.94,1200,13.52,14.36,14.77,0,13.9,13.9,13.9,10:00:25,PE,925.45,933.0,7.5499999999999545,926.45,925.45,0,0,1200
