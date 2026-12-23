@@ -1,1 +1,2 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,leg1_date,leg1_time,leg1_qty,leg1_price,exit_date,exit_time,exit_qty,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after
+1,ANANTRAJ,DONCHIAN SUPPORT,"first length 180, 1 lengths fired, SL 402.80 risk 0.6%",2026-12-21,2026-12-21,15:25,405.05,123,49821.15,402.8,,,,,,,2026-12-22,15:15,123,402.6,SL,1,-301.52,139.55,-441.08,-0.89,-1.59,449686.46
