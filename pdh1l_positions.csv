@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 23,ASTRAL,ASTRAL 1180 PE,72578,PDL BREAK,2026-12-23,09:34:24,28.94,425,27.76,30.12,31.29,0,29.4,30.0,28.75,09:36:10
-26,TECHM,TECHM 940 PE,147606,PDL BREAK,2026-12-23,09:36:39,20.01,1200,19.59,20.43,20.84,0,19.95,20.3,19.95,09:36:50
