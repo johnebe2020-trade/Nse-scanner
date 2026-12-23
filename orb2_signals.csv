@@ -4078,3 +4078,4 @@ date,bar_start,stock,side,etype,open,high,low,close,volume,level,range_high,rang
 2026-12-23,10:45,VBL,CE,E3,424.2,426.0,424.15,425.85,106753,425.0,427.95,424.0,0.89,0.92,1.33,0.2,REJECT,3 positions already open
 2026-12-23,10:45,PRESTIGE,CE,E1,1663.3,1669.8,1662.4,1667.7,5494,1663.9,1663.9,1644.6,0.59,0.72,0.62,0.23,REJECT,"body 0.59 < 0.6, close position 0.72 < 0.75, volume 0.62x < 1.2x"
 2026-12-23,10:45,VOLTAS,CE,E3,1180.0,1183.0,1179.8,1182.0,3937,1180.9,1190.0,1174.1,0.62,0.69,0.36,0.09,REJECT,"close position 0.69 < 0.75, volume 0.36x < 1.2x"
+2026-12-23,10:45,NESTLEIND,CE,E1,1307.5,1311.0,1307.5,1310.1,4179,1308.0,1308.0,1300.6,0.74,0.74,0.51,0.16,REJECT,"close position 0.74 < 0.75, volume 0.51x < 1.2x"
