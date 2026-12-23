@@ -1720,3 +1720,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-23,13:45,YESBANK,CE,18.41,18.48,18.41,18.47,1976794,18.42,18.07,0.86,0.86,0.67,0.27,REJECT,volume 0.67x < 1.2x
 2026-12-23,13:45,JSWENERGY,CE,483.15,483.8,483.1,483.5,8851,483.2,479.6,0.5,0.57,0.4,0.06,REJECT,"body 0.50 < 0.6, close position 0.57 < 0.75, volume 0.40x < 1.2x"
 2026-12-23,13:45,SBILIFE,PE,1740.3,1740.8,1736.6,1737.0,21464,1751.5,1739.0,0.79,0.9,4.05,0.12,REJECT,3 positions already open
+2026-12-23,13:45,ITC,CE,303.05,304.2,302.9,304.15,516996,303.25,301.15,0.85,0.96,2.93,0.3,REJECT,already traded today
