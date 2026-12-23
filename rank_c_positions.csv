@@ -1,2 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,spot0,ssl,r0,fh,bestspot,lock,half,lot
-5,INDIGO,INDIGO 5350 PE,101831,RANK DOWN RECROSS PE,2026-12-23,09:55:34,79.24,300,77.57,80.91,82.57,0,79.0,79.0,79.0,09:55:34,PE,5335.0,5364.5,29.5,5335.5,5335.0,0,0,150
