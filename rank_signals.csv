@@ -30,3 +30,4 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-23,09:40:39,IDEA,PE,10,-1.02,0.67,,FIRST,10.65,10.72,10.64,10.66,-0.21% below avg,REJECT,price 10.66 is back inside the first candle level 10.65
 2026-12-23,09:55:34,INDIGO,PE,4,-1.99,0.49,1,RECROSS,5335.5,5364.5,5335.0,5335.0,-0.18% below avg,TAKEN,A: taken; B: taken; C: taken
 2026-12-23,10:00:25,TECHM,PE,3,-2.06,1.22,1,RECROSS,926.45,933.0,925.75,925.45,-0.19% below avg,TAKEN,A: taken; B: taken; C: taken
+2026-12-23,10:16:10,PREMIERENE,CE,4,2.47,4.04,0,RECROSS,715.0,710.0,716.45,716.25,-0.38% below avg,REJECT,Nifty not with the trade (-0.38% below avg)
