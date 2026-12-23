@@ -1,2 +1,3 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 148,UPL,UPL 480 PE,149474,PDL BREAK,2026-12-23,11:26:41,5.3,1355,4.82,6.04,8.99,0,5.35,5.45,5.15,11:27:10
+149,VOLTAS,VOLTAS 1160 PE,150252,PDL BREAK,2026-12-23,11:31:25,15.1,375,13.37,17.77,28.43,0,15.05,15.05,15.05,11:31:25
