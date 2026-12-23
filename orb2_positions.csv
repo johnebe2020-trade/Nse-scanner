@@ -1,2 +1,3 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 116,POWERGRID,POWERGRID 267.5 PE,129451,E1 BREAKDOWN PE,2026-12-23,11:16:55,2.81,1900,2.55,3.07,3.34,0,2.7,2.85,2.6,11:33:30
+118,ABB,ABB 7500 CE,67737,E3 RANGE TOP CE,2026-12-23,11:46:21,97.74,125,93.74,101.74,105.74,0,97.45,97.45,97.45,11:46:21
