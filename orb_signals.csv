@@ -1685,3 +1685,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-23,13:05,BPCL,PE,293.55,293.75,293.15,293.15,14431,294.85,293.5,0.67,1.0,0.25,0.12,REJECT,volume 0.25x < 1.2x
 2026-12-23,13:10,ITC,CE,303.4,303.8,303.25,303.4,116238,303.25,301.15,0.0,0.27,0.66,0.05,REJECT,"wrong colour, body 0.00 < 0.6, close position 0.27 < 0.75, volume 0.66x < 1.2x"
 2026-12-23,13:10,OIL,CE,416.5,417.55,416.5,417.35,52118,417.2,414.05,0.81,0.81,1.69,0.04,REJECT,3 positions already open
+2026-12-23,13:15,HEROMOTOCO,PE,5253.5,5255.5,5252.5,5252.5,507,5294.5,5253.5,0.33,1.0,0.09,0.02,REJECT,"body 0.33 < 0.6, volume 0.09x < 1.2x"
