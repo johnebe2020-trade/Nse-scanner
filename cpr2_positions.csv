@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
+100,PERSISTENT,PERSISTENT 6100 PE,123439,CPR V2 R4 DOWN,2026-12-24,09:38:34,48.04,500,6195.0,0,5925.0,0,47.9,47.9,47.9,09:38:34,PE,6150.0,6195.0,5925.0,45.0,4,0
