@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-169,ITC,ITC 300 PE,133582,PDL BREAK,2026-12-24,10:11:39,2.2,1725,1.82,2.78,5.1,0,2.25,2.25,2.15,10:14:56
+169,ITC,ITC 300 PE,133582,PDL BREAK,2026-12-24,10:11:39,2.2,1725,2.56,2.78,5.1,0,2.65,2.85,2.15,10:23:39
