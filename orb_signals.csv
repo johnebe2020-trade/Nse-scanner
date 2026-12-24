@@ -1914,3 +1914,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-24,10:10,VMM,CE,85.9,86.14,85.86,86.08,213736,85.99,84.37,0.64,0.79,0.49,0.1,REJECT,volume 0.49x < 1.2x
 2026-12-24,10:10,AXISBANK,PE,1397.7,1398.2,1394.0,1394.7,30323,1403.4,1395.8,0.71,0.83,0.7,0.08,REJECT,volume 0.70x < 1.2x
 2026-12-24,10:10,AMBUJACEM,PE,329.0,329.3,328.65,329.0,20174,333.2,329.8,0.0,0.46,0.24,0.24,REJECT,"wrong colour, body 0.00 < 0.6, close position 0.46 < 0.75, volume 0.24x < 1.2x"
+2026-12-24,10:10,LODHA,PE,1239.1,1239.7,1239.1,1239.7,3401,1255.7,1241.8,1.0,0.0,0.13,0.17,REJECT,"wrong colour, close position 0.00 < 0.75, volume 0.13x < 1.2x"
