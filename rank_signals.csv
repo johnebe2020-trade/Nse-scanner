@@ -39,3 +39,4 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-24,09:43:26,OFSS,PE,8,-1.26,0.52,,FIRST,9551.0,9599.5,9549.5,9542.5,-0.41% below avg,TAKEN,A: taken; B: taken; C: taken
 2026-12-24,09:52:40,MUTHOOTFIN,CE,4,1.83,1.12,1,RECROSS,2499.5,2491.0,2513.6,2515.1,-0.52% below avg,REJECT,Nifty not with the trade (-0.52% below avg)
 2026-12-24,09:52:40,ASTRAL,PE,6,-1.74,0.73,1,RECROSS,1137.7,1149.8,1132.1,1131.8,-0.52% below avg,REJECT,"stop 1.59% away, too wide"
+2026-12-24,09:56:18,UNITDSPR,PE,2,-4.62,0.91,1,RECROSS,1318.7,1326.7,1314.0,1313.4,-0.53% below avg,TAKEN,A: taken; B: taken; C: taken
