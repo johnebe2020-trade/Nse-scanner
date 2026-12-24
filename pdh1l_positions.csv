@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 35,CUMMINSIND,CUMMINSIND 4250 CE,85947,PDH BREAK,2026-12-24,09:24:10,72.72,100,67.72,77.72,82.72,0,71.5,72.5,71.5,09:24:10
-38,CAMS,CAMS 730 PE,79376,PDL BREAK,2026-12-24,09:29:23,19.71,825,19.1,20.32,20.92,0,19.65,19.65,19.65,09:29:23
