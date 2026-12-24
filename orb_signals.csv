@@ -2079,3 +2079,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-24,14:15,ICICIGI,CE,1662.6,1665.9,1662.6,1665.3,5887,1663.3,1648.0,0.82,0.82,1.01,0.12,REJECT,volume 1.01x < 1.2x
 2026-12-24,14:15,COALINDIA,CE,382.6,382.95,382.4,382.9,27076,382.65,381.3,0.55,0.91,0.34,0.07,REJECT,"body 0.55 < 0.6, volume 0.34x < 1.2x"
 2026-12-24,14:15,FEDERALBNK,CE,342.15,342.5,342.0,342.15,15049,341.9,339.65,0.0,0.3,0.56,0.07,REJECT,"wrong colour, body 0.00 < 0.6, close position 0.30 < 0.75, volume 0.56x < 1.2x"
+2026-12-24,14:15,GMRAIRPORT,CE,92.06,92.54,92.06,92.49,547618,92.46,91.85,0.9,0.9,1.64,0.03,REJECT,price 92.38 is back inside the range
