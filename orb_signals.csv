@@ -2054,3 +2054,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-24,13:25,CDSL,PE,1371.8,1371.8,1369.1,1369.2,6497,1378.6,1370.0,0.96,0.96,0.29,0.06,REJECT,volume 0.29x < 1.2x
 2026-12-24,13:25,IOC,CE,146.75,146.89,146.65,146.69,120911,146.42,145.51,0.25,0.17,0.71,0.18,REJECT,"wrong colour, body 0.25 < 0.6, close position 0.17 < 0.75, volume 0.71x < 1.2x"
 2026-12-24,13:25,PRESTIGE,PE,1666.7,1667.2,1661.0,1662.2,9372,1684.8,1664.8,0.73,0.81,1.2,0.16,TAKEN,
+2026-12-24,13:25,KPITTECH,PE,552.4,553.2,552.15,552.55,3331,558.45,552.8,0.14,0.62,0.14,0.05,REJECT,"wrong colour, body 0.14 < 0.6, close position 0.62 < 0.75, volume 0.14x < 1.2x"
