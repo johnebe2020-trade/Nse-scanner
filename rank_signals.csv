@@ -31,3 +31,9 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-23,09:55:34,INDIGO,PE,4,-1.99,0.49,1,RECROSS,5335.5,5364.5,5335.0,5335.0,-0.18% below avg,TAKEN,A: taken; B: taken; C: taken
 2026-12-23,10:00:25,TECHM,PE,3,-2.06,1.22,1,RECROSS,926.45,933.0,925.75,925.45,-0.19% below avg,TAKEN,A: taken; B: taken; C: taken
 2026-12-23,10:16:10,PREMIERENE,CE,4,2.47,4.04,0,RECROSS,715.0,710.0,716.45,716.25,-0.38% below avg,REJECT,Nifty not with the trade (-0.38% below avg)
+2026-12-24,09:43:23,MANAPPURAM,CE,5,1.73,0.5,,FIRST,262.65,261.8,263.45,263.3,-0.41% below avg,REJECT,Nifty not with the trade (-0.41% below avg)
+2026-12-24,09:43:23,COROMANDEL,CE,8,1.53,0.0,,FIRST,2114.6,2087.4,2116.8,2116.4,-0.41% below avg,REJECT,Nifty not with the trade (-0.41% below avg)
+2026-12-24,09:43:23,INOXWIND,CE,9,1.49,0.26,,FIRST,51.68,51.35,51.9,51.75,-0.41% below avg,REJECT,Nifty not with the trade (-0.41% below avg)
+2026-12-24,09:43:23,BOSCHLTD,PE,1,-5.35,1.36,,FIRST,3050.0,3095.0,3035.0,3035.0,-0.41% below avg,REJECT,"stop 1.98% away, too wide"
+2026-12-24,09:43:25,BHARTIARTL,PE,7,-1.53,0.68,,FIRST,1958.5,1962.2,1958.2,1955.7,-0.41% below avg,TAKEN,A: taken; B: taken; C: taken
+2026-12-24,09:43:26,OFSS,PE,8,-1.26,0.52,,FIRST,9551.0,9599.5,9549.5,9542.5,-0.41% below avg,TAKEN,A: taken; B: taken; C: taken
