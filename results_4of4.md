@@ -1,12 +1,13 @@
-**4of4 Scan 23-Dec-26 23:04 IST | ACTIVE 2 | EXIT 0 | WATCH 3 | ERR 27 | scanned 350**
+**4of4 Scan 24-Dec-26 22:56 IST | ACTIVE 3 | EXIT 1 | WATCH 2 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
-| ACTIVE | LINCOLN | HEALTH CARE | 81.6 | 619.30 | 23-Dec-26 | 4/4 OK |
-| ACTIVE | ZIMLAB | HEALTH CARE | 71.3 | 172.90 | 23-Dec-26 | 4/4 OK |
-| WATCH | BELRISE | AUTO | 80.5 | 284.75 | - | 3/4 NEED R1 +1.0% |
-| WATCH | COHANCE | HEALTH CARE | 71.5 | 600.20 | - | 3/4 NEED BB +1.0% |
-| WATCH | SLONE | IT | 67.3 | 157.25 | - | 3/4 NEED RSI +2.7pt |
+| ACTIVE | BELRISE | AUTO | 83.1 | 294.64 | 24-Dec-26 | 4/4 OK |
+| ACTIVE | FINEORG | CHEMICAL | 79.2 | 7271.50 | 24-Dec-26 | 4/4 OK |
+| ACTIVE | LINCOLN | HEALTH CARE | 86.0 | 657.60 | 23-Dec-26 | 4/4 OK |
+| EXIT | ZIMLAB | HEALTH CARE | 71.1 | 172.79 | 24-Dec-26 | FAIL R1 |
+| WATCH | CGVAK | IT | 63.4 | 155.22 | - | 3/4 NEED RSI +6.6pt |
+| WATCH | JAINREC | METAL | 57.9 | 291.00 | - | 3/4 NEED RSI +12.1pt |
 | ERR | AMBAAUTO | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | ANZEN | ENERGY/AI | - | - | - | E1 INVALID SYMBOL |
 | ERR | AVIENCE | HEALTH CARE | - | - | - | E1 INVALID SYMBOL |
