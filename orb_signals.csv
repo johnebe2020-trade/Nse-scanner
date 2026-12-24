@@ -1873,3 +1873,6 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-24,09:45,SAGILITY,CE,41.6,41.64,41.45,41.56,947719,41.23,40.29,0.21,0.58,0.26,0.8,REJECT,"wrong colour, body 0.21 < 0.6, close position 0.58 < 0.75, volume 0.26x < 1.2x"
 2026-12-24,09:45,COCHINSHIP,PE,1078.6,1079.8,1076.0,1076.5,4600,1086.7,1078.3,0.55,0.87,0.41,0.17,REJECT,"body 0.55 < 0.6, volume 0.41x < 1.2x"
 2026-12-24,09:45,HAVELLS,PE,1030.8,1031.6,1025.8,1026.7,5252,1037.3,1028.6,0.71,0.84,0.84,0.19,REJECT,volume 0.84x < 1.2x
+2026-12-24,09:45,HAL,PE,5708.0,5708.5,5697.5,5699.5,7698,5768.5,5733.0,0.77,0.82,0.5,0.59,REJECT,volume 0.50x < 1.2x
+2026-12-24,09:45,KPITTECH,CE,559.85,560.0,558.45,559.35,12077,558.45,552.8,0.32,0.58,0.51,0.16,REJECT,"wrong colour, body 0.32 < 0.6, close position 0.58 < 0.75, volume 0.51x < 1.2x"
+2026-12-24,09:45,NAM-INDIA,CE,986.2,986.85,983.65,984.05,7833,982.7,975.5,0.67,0.12,0.64,0.14,REJECT,"wrong colour, close position 0.12 < 0.75, volume 0.64x < 1.2x"
