@@ -1,2 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,spot0,ssl,r0,fh,bestspot,lock,half,lot
-9,UNITDSPR,UNITDSPR 1320 PE,149086,RANK DOWN RECROSS PE,2026-12-24,09:56:18,23.62,800,23.0,24.25,24.87,0,23.55,23.55,23.55,09:56:18,PE,1313.4,1326.7,13.299999999999955,1318.7,1313.4,0,0,400
