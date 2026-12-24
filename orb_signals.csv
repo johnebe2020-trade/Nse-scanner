@@ -1990,3 +1990,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-24,11:20,NAM-INDIA,CE,980.85,984.05,980.3,983.2,6078,982.7,975.5,0.63,0.77,0.49,0.05,REJECT,volume 0.49x < 1.2x
 2026-12-24,11:20,DIXON,PE,12423.0,12429.0,12403.0,12411.0,2133,12614.0,12423.0,0.46,0.69,0.28,0.1,REJECT,"body 0.46 < 0.6, close position 0.69 < 0.75, volume 0.28x < 1.2x"
 2026-12-24,11:20,JUBLFOOD,PE,415.2,415.25,411.0,413.2,650060,415.8,413.45,0.47,0.48,52.85,0.06,REJECT,"body 0.47 < 0.6, close position 0.48 < 0.75"
+2026-12-24,11:20,DLF,PE,785.55,786.55,785.0,786.1,4659,793.3,786.4,0.35,0.29,0.15,0.04,REJECT,"wrong colour, body 0.35 < 0.6, close position 0.29 < 0.75, volume 0.15x < 1.2x"
