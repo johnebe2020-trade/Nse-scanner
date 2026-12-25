@@ -1,0 +1,41 @@
+1643 trades, option path found for 1640. Trades without a path are left out.
+
+PER STRATEGY (own target each day), net over 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24
+strategy      actual |      H3k      H4k      H5k      H6k      H8k |   halt3k   halt4k   halt5k   halt6k   halt8k
+cpr           -25595 |    37720    46457    49171    48213    54403 |    16834    -1262    -1262     2073     2073
+cpr2          -21583 |    14790    12856    54329    55694    66733 |    29988    18605    19856    19856     8012
+pdh_opt        19131 |    21237    28221    27371    30008    30008 |    20252    25791    25791    18874    18874
+pdh_opt2      -21871 |     3002     4492     5579      765   -16630 |    15389    13401    14301    10376    -5636
+pdh1l             70 |    10092     -915     -846       68       70 |    12602       70       70       70       70
+pdh1l2        -23411 |   -10338    -9411   -23411   -23411   -23411 |   -18596   -18596   -23411   -23411   -23411
+orb             5517 |     5635     -327     1464     5676     9171 |     6050     -465     1855     6163     8555
+orb2          -32900 |   -30380   -28763   -28307   -32900   -32900 |   -30470   -30105   -30105   -32900   -32900
+rank_a        -11507 |   -10588    -9098   -16559   -15106   -11507 |    -3719    -3719   -11507   -11507   -11507
+ALL          -112149 |    41169    43512    68790    69006    75937 |    48330     3719    -4414   -10406   -35871
+   (H = close the open trades that are in profit at the target, let losers wait, no new trades; halt = only stop new trades)
+
+BY DAY, all strategies, own target Rs 5,000 per strategy
+  2026-12-21: actual    -91433   harvest     37590
+  2026-12-22: actual     82378   harvest     21140
+  2026-12-23: actual   -116648   harvest    -34692
+  2026-12-24: actual     13554   harvest     44752
+
+POOLED: all strategies together, one target per day
+  actual -112149
+  target   8000: harvest     69898   (triggered 12-21 9:30, 12-22 9:24, 12-23 9:42, 12-24 9:27)
+  target   8000: halt only      3600
+  target  10000: harvest     69898   (triggered 12-21 9:30, 12-22 9:24, 12-23 9:42, 12-24 9:27)
+  target  10000: halt only      3600
+  target  12000: harvest     69898   (triggered 12-21 9:30, 12-22 9:24, 12-23 9:42, 12-24 9:27)
+  target  12000: halt only      3600
+
+TRIGGER TIMES per strategy at Rs 5,000 (day: time)
+  cpr       12-21 9:30, 12-22 9:48, 12-23 9:42, 12-24 9:29
+  cpr2      12-21 9:53, 12-22 10:04, 12-23 9:43, 12-24 11:56
+  pdh_opt   12-21 10:14, 12-22 9:24, 12-23 9:23, 12-24 9:23
+  pdh_opt2  12-21 12:19, 12-22 12:11, 12-24 13:44
+  pdh1l     12-23 9:37
+  orb       12-22 11:08, 12-24 10:16
+  orb2      12-24 10:53
+  rank_a    12-24 9:57
+Note: 1-minute closes, closing price less 0.3% slippage, actual paper P&L used for trades that are not harvested.
