@@ -39,3 +39,18 @@ TRIGGER TIMES per strategy at Rs 5,000 (day: time)
   orb2      12-24 10:53
   rank_a    12-24 9:57
 Note: 1-minute closes, closing price less 0.3% slippage, actual paper P&L used for trades that are not harvested.
+
+ROBUSTNESS: per-strategy target, all strategies, net (actual -112149)
+  0.3% slip, instant, from 9:16 (as before)
+     harvest 4k     43512  5k     68790  6k     69006   halt-only 5k     -4414
+     5k by day: 12-21 37590, 12-22 21140, 12-23 -34692, 12-24 44752
+  1% slip, fills 1 min later
+     harvest 4k     33926  5k     54305  6k     60861   halt-only 5k     -4414
+     5k by day: 12-21 31851, 12-22 9933, 12-23 -31318, 12-24 43839
+  1% slip, 1 min later, rule starts 9:45
+     harvest 4k    106881  5k     93796  6k     82130   halt-only 5k     18114
+     5k by day: 12-21 43290, 12-22 11932, 12-23 9718, 12-24 28856
+  1% slip, 1 min later, rule starts 10:15
+     harvest 4k     81670  5k     71004  6k     57056   halt-only 5k    -25820
+     5k by day: 12-21 38318, 12-22 63339, 12-23 -71094, 12-24 40440
+  actual by day: 12-21 -91433, 12-22 82378, 12-23 -116648, 12-24 13554
