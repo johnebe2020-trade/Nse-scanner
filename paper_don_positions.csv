@@ -1,3 +1,7 @@
 id,symbol,setup,flags,signal_date,entry_date,entry_time,fill,qty,sl,sl0,t1p,t2,days,last_price,st_line,open_pnl,sec_id,t3,qty0,k,part_net,part_gross,part_cost,sold_qty,sold_val,leg1_date,leg1_time,leg1_qty,leg1_price,exit_flag
-2,ADANIENT,DONCHIAN SUPPORT,"first length 170, 1 lengths fired, SL 2167.83 risk 4.4%",2026-12-21,2026-12-21,15:25,2266.93,22,2167.83,2167.83,,,1,2268.3,2170.0,30.14,,,22,0,0,0,0,0,0,,,,,
-3,OLECTRA,DONCHIAN SUPPORT,"first length 190, 1 lengths fired, SL 889.11 risk 0.9%",2026-12-22,2026-12-22,15:25,897.15,55,889.11,889.11,,,0,896.7,,0.0,,,55,0,0,0,0,0,0,,,,,
+2,ADANIENT,DONCHIAN SUPPORT,"first length 170, 1 lengths fired, SL 2167.83 risk 4.4%",2026-12-21,2026-12-21,15:25,2266.93,22,2167.83,2167.83,,,3,2286.8,2170.0,437.14,,,22,0,0,0,0,0,0,,,,,
+3,OLECTRA,DONCHIAN SUPPORT,"first length 190, 1 lengths fired, SL 889.11 risk 0.9%",2026-12-22,2026-12-22,15:25,897.15,55,889.11,889.11,,,2,969.35,890.0,3971.0,,,55,0,0,0,0,0,0,,,,,
+4,SAIL,DONCHIAN SUPPORT,"first length 180, 1 lengths fired, SL 150.90 risk 1.7%",2026-12-23,2026-12-23,15:25,153.58,325,150.9,150.9,,,1,153.25,151.05,-107.25,,,325,0,0,0,0,0,0,,,,,
+5,TARIL,DONCHIAN SUPPORT,"first length 180, 1 lengths fired, SL 265.43 risk 3.0%",2026-12-23,2026-12-23,15:25,273.69,182,265.43,265.43,,,1,272.8,265.7,-161.98,,,182,0,0,0,0,0,0,,,,,
+6,CAPLIPOINT,DONCHIAN SUPPORT,"first length 140, 1 lengths fired, SL 1957.34 risk 0.4%",2026-12-24,2026-12-24,15:25,1964.98,25,1957.34,1957.34,,,0,1964.0,,0.0,,,25,0,0,0,0,0,0,,,,,
+7,BERGEPAINT,DONCHIAN SUPPORT,"first length 180, 1 lengths fired, SL 423.48 risk 0.5%",2026-12-24,2026-12-24,15:25,425.41,117,423.48,423.48,,,0,425.2,,0.0,,,117,0,0,0,0,0,0,,,,,
