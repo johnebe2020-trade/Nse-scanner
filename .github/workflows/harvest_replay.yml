@@ -1,0 +1,23 @@
+name: Harvest Replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: harvest-replay
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests
+      - run: git config user.name bot && git config user.email bot@users.noreply.github.com
+      - run: python -u harvest_replay.py
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
