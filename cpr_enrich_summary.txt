@@ -1,0 +1,96 @@
+=== V1: 309 trades, net -26909 ===
+PART 1  results by flag (net = actual paper P&L)
+  entry window
+     a before 10:15         n= 162 win= 32% net=   -46156 losers=  -294719
+     b 10:15-12:15          n=  91 win= 29% net=    -6132 losers=  -137077
+     c 12:15-14:00          n=  34 win= 35% net=     5609 losers=   -44905
+     d after 14:00          n=  22 win= 45% net=    19770 losers=   -12993
+  entry beyond PDH/PDL
+     False                  n= 303 win= 33% net=   -10947 losers=  -473732
+     True                   n=   6 win=  0% net=   -15962 losers=   -15962
+  entry beyond R1/S1
+     False                  n= 308 win= 32% net=   -31553 losers=  -489694
+     True                   n=   1 win=100% net=     4644 losers=        0
+  beyond all four (daily, weekly, PDH, R1)
+     False                  n= 309 win= 33% net=   -26909 losers=  -489694
+  time since first full break
+     30+ min                n=  11 win= 27% net=    -1562 losers=    -9320
+     5-30 min               n=   2 win=  0% net=    -5064 losers=    -5064
+     never beyond all 4     n= 296 win= 33% net=   -20283 losers=  -475309
+  a retest happened before entry
+     True                   n=  13 win= 23% net=    -6626 losers=   -14384
+     n/a                    n= 296 win= 33% net=   -20283 losers=  -475309
+  signal candle volume
+     a <1x                  n= 201 win= 33% net=   -27180 losers=  -322405
+     b 1-1.5x               n=  37 win= 27% net=    -9942 losers=   -55337
+     c 1.5-2x               n=  29 win= 31% net=   -14527 losers=   -41816
+     d 2-3x                 n=  13 win= 38% net=    16871 losers=   -23611
+     e 3x+                  n=  29 win= 34% net=     7869 losers=   -46526
+  room left to R1/S1
+     a already beyond R1/S1 n=   1 win=100% net=     4644 losers=        0
+     b <0.5% to R1/S1       n=  62 win= 32% net=   -16185 losers=  -133940
+     c 0.5-1%               n= 120 win= 36% net=    36990 losers=  -185933
+     d 1%+                  n= 126 win= 29% net=   -52358 losers=  -169821
+PART 2  stop-to-entry lock replay on the option 1-minute path
+     trades replayed 308 of 309, actual net -25595
+     lock at + 5%: net     14756 (change    +40351); trades changed 147; losers improved   +250914, winners cut   -210563
+     lock at + 8%: net    -13599 (change    +11996); trades changed 117; losers improved   +188412, winners cut   -176416
+     lock at +10%: net    -35033 (change     -9438); trades changed 96; losers improved   +153878, winners cut   -163317
+
+=== V2: 128 trades, net -21583 ===
+PART 1  results by flag (net = actual paper P&L)
+  entry window
+     a before 10:15         n=  33 win= 33% net=   -25458 losers=   -82460
+     b 10:15-12:15          n=  49 win= 36% net=     -699 losers=   -88287
+     c 12:15-14:00          n=  29 win= 24% net=    12598 losers=   -55248
+     d after 14:00          n=  17 win= 11% net=    -8024 losers=   -25694
+  entry beyond PDH/PDL
+     False                  n=   1 win=  0% net=     -318 losers=     -318
+     True                   n= 127 win= 29% net=   -21265 losers=  -251371
+  entry beyond R1/S1
+     False                  n=  38 win= 23% net=   -38805 losers=   -80029
+     True                   n=  90 win= 32% net=    17222 losers=  -171660
+  beyond all four (daily, weekly, PDH, R1)
+     False                  n=  45 win= 22% net=     1281 losers=   -97723
+     True                   n=  83 win= 33% net=   -22864 losers=  -153966
+  time since first full break
+     0-5 min                n=  52 win= 28% net=   -17743 losers=  -113660
+     30+ min                n=  21 win= 42% net=     8330 losers=   -22833
+     5-30 min               n=   6 win= 16% net=   -12148 losers=   -13534
+     never beyond all 4     n=  49 win= 26% net=      -23 losers=  -101663
+  a retest happened before entry
+     False                  n=  50 win= 30% net=   -14820 losers=  -110736
+     True                   n=  29 win= 34% net=    -6741 losers=   -39290
+     n/a                    n=  49 win= 26% net=      -23 losers=  -101663
+  signal candle volume
+     a <1x                  n=  21 win= 28% net=   -26096 losers=   -37544
+     b 1-1.5x               n=  18 win= 44% net=    33842 losers=   -28599
+     c 1.5-2x               n=   9 win= 33% net=    -8108 losers=   -12732
+     d 2-3x                 n=  25 win= 40% net=    11683 losers=   -37783
+     e 3x+                  n=  55 win= 20% net=   -32904 losers=  -135031
+  room left to R1/S1
+     a already beyond R1/S1 n=  90 win= 32% net=    17222 losers=  -171660
+     b <0.5% to R1/S1       n=  28 win= 25% net=   -16822 losers=   -56251
+     c 0.5-1%               n=   8 win= 12% net=   -22526 losers=   -23586
+     d 1%+                  n=   2 win= 50% net=      543 losers=     -192
+PART 2  stop-to-entry lock replay on the option 1-minute path
+     trades replayed 128 of 128, actual net -21583
+     lock at + 5%: net     11137 (change    +32720); trades changed 60; losers improved   +113647, winners cut    -80927
+     lock at + 8%: net     19647 (change    +41230); trades changed 52; losers improved    +94173, winners cut    -52943
+     lock at +10%: net     13795 (change    +35378); trades changed 44; losers improved    +82918, winners cut    -47540
+
+PART 3  stock-level replay in R, all F&O stocks, all days in the trade files (R ladder as V2)
+  CHASE
+     entry a before 10:15   n= 199 win= 30% sumR=   36.4 avgR=  0.18
+     entry b 10:15-12:15    n= 117 win= 36% sumR=   36.7 avgR=  0.31
+     entry c 12:15-14:00    n=  65 win= 27% sumR=   -6.9 avgR= -0.11
+     entry d after 14:00    n=  20 win= 25% sumR=   -3.7 avgR= -0.18
+     all                  n= 401 win= 31% sumR=   62.5 avgR=  0.16
+  RETEST
+     entry b 10:15-12:15    n= 189 win= 45% sumR=   71.9 avgR=  0.38
+     all                  n= 189 win= 45% sumR=   71.9 avgR=  0.38
+  LATE
+     entry c 12:15-14:00    n= 119 win= 27% sumR=  -13.8 avgR= -0.12
+     all                  n= 119 win= 27% sumR=  -13.8 avgR= -0.12
+  What happened after the break: entered 189, failed break 88, no pullback 132, pullback, no resumption 7
+Note: R results use the stock path only (no option costs); 5m candles, stop checked before target in a candle.
