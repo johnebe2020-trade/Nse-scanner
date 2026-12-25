@@ -21,7 +21,7 @@ jobs:
       - run: git config user.name bot && git config user.email bot@users.noreply.github.com
       - run: python -u mcx_options.py
         env:
-          STOP_AT: "14:00"
+          STOP_AT: "12.30"
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
@@ -41,7 +41,7 @@ jobs:
       - run: git config user.name bot && git config user.email bot@users.noreply.github.com
       - run: python -u mcx_options.py
         env:
-          STOP_AT: "19:00"
+          STOP_AT: "18:00"
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_TOKEN: ${{ secrets.DHAN_TOKEN }}
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
