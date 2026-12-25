@@ -89,18 +89,19 @@ def curve(group):
     return c
 
 
-def apply(group, cv, target, harvest):
-    tm = next((m for m in range(M0, M1 + 1) if cv[m] >= target), None)
+def apply(group, cv, target, harvest, earliest=M0, delay=0, slip=SLIP):
+    tm = next((m for m in range(max(M0, earliest), M1 + 1) if cv[m] >= target), None)
     if tm is None:
         return sum(t["net"] for t in group), None
+    xm_ = min(tm + delay, M1)                         # minute when the closing order really fills
     tot = 0.0
     for t in group:
         if t["em"] > tm:
             continue                                  # halted: no new trades
-        if t["xm"] <= tm:
-            tot += t["net"]                           # already closed
+        if t["xm"] <= xm_:
+            tot += t["net"]                           # closed on its own before our order fills
         elif harvest and t["px"] and (t["px"].get(tm, t["entry"]) - t["entry"]) * t["qty"] > t["costs"]:
-            tot += (t["px"][tm] * (1 - SLIP) - t["entry"]) * t["qty"] - t["costs"]      # in profit: close now
+            tot += (t["px"].get(xm_, t["entry"]) * (1 - slip) - t["entry"]) * t["qty"] - t["costs"]   # in profit: close
         else:
             tot += t["net"]                           # in loss: wait for its normal exit
     return tot, tm
@@ -175,7 +176,33 @@ def report(trades):
             L.append(f"  {s:9s} " + ", ".join(z))
     L.append("Note: 1-minute closes, closing price less 0.3% slippage, actual paper P&L used for trades that are not harvested.")
     return "\n".join(L)
+    
+SETTINGS = [("0.3% slip, instant, from 9:16 (as before)", M0, 0, 0.003),
+            ("1% slip, fills 1 min later", M0, 1, 0.01),
+            ("1% slip, 1 min later, rule starts 9:45", 9 * 60 + 45, 1, 0.01),
+            ("1% slip, 1 min later, rule starts 10:15", 10 * 60 + 15, 1, 0.01)]
 
+
+def robust(trades):
+    trades = [t for t in trades if t["px"]]
+    days = sorted({t["day"] for t in trades})
+    groups = defaultdict(list)
+    for t in trades:
+        groups[(t["strat"], t["day"])].append(t)
+    cvs = {k: curve(g) for k, g in groups.items()}
+    act = sum(t["net"] for t in trades)
+    L = ["ROBUSTNESS: per-strategy target, all strategies, net (actual " + f"{act:.0f})"]
+    for name, early, delay, slip in SETTINGS:
+        row = []
+        for T in (4000, 5000, 6000):
+            row.append(sum(apply(g, cvs[k], T, True, early, delay, slip)[0] for k, g in groups.items()))
+        h5 = sum(apply(g, cvs[k], 5000, False, early, delay, slip)[0] for k, g in groups.items())
+        byd = {d: sum(apply(g, cvs[k], 5000, True, early, delay, slip)[0] for k, g in groups.items() if k[1] == d) for d in days}
+        L.append(f"  {name}")
+        L.append(f"     harvest 4k {row[0]:9.0f}  5k {row[1]:9.0f}  6k {row[2]:9.0f}   halt-only 5k {h5:9.0f}")
+        L.append("     5k by day: " + ", ".join(f"{d[5:]} {v:.0f}" for d, v in byd.items()))
+    L.append("  actual by day: " + ", ".join(f"{d[5:]} {sum(t['net'] for t in trades if t['day'] == d):.0f}" for d in days))
+    return "\n".join(L)
 
 def main():
     ce.HDR = {"access-token": os.environ["DHAN_TOKEN"].strip(), "client-id": os.environ["DHAN_CLIENT_ID"].strip(),
@@ -185,7 +212,7 @@ def main():
     eq, opt = ce.load_master()
     miss = attach_paths(trades, opt)
     print(f"paths missing for {miss}", flush=True)
-    text = report(trades)
+    text = report(trades) + "\n\n" + robust(trades)
     open(OUT_TXT, "w").write(text)
     print(text, flush=True)
     if os.getenv("GITHUB_ACTIONS") == "true":
