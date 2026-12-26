@@ -22,6 +22,7 @@ LOTS = 1
 MAX_OPEN = 3                      # max open positions at a time
 MAX_LOT_VALUE = 37500             # 1 lot (premium x lot size) must cost at most this (was 30000, ITM costs more)
 DAILY_TARGET = 3000               # net Rs for the day, then no new trades (open ones keep running)
+LIFT_HALT = False                 # True = resume trading if the day falls back below the target with nothing open
 SL_RS = 500                       # first stop: loss in rupees
 T1_RS = 500                       # trailing starts here
 T2_RS = 1000                      # full exit here
