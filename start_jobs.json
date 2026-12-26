@@ -4,6 +4,7 @@
     {"workflow": "pdh_paper_v2.yml", "gap": 60},
     {"workflow": "pdh_options.yml", "gap": 60},
     {"workflow": "pdh_options_v2.yml", "gap": 60},
+    {"workflow": "pdh_options_v3.yml", "gap": 60},
     {"workflow": "pdh_options_1l.yml", "gap": 60},
     {"workflow": "pdh_options_1l_v2.yml", "gap": 60},
     {"workflow": "cpr_options.yml", "gap": 60},
