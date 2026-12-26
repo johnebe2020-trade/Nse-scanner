@@ -19,6 +19,8 @@ def sub(old, new):
 
 
 SRC = SRC.replace("pdh_opt_", "pdh_opt3_")                      # own files (positions, trades, pending, account, levels, shadow)
+if 'DayTarget("pdh_opt"' in SRC:                                 # daily target: V3 keeps its own halt and target files
+    SRC = SRC.replace('DayTarget("pdh_opt"', 'DayTarget("pdh_opt3"')
 
 sub("SQUARE_OFF = dt.time(15, 15)\n", '''SQUARE_OFF = dt.time(15, 15)
 
