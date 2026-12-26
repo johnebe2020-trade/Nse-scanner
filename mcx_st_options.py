@@ -12,7 +12,7 @@
   (Dhan has no 3-minute interval). Only flips after 9:30 count; the first read after the job starts is a baseline.
   Midday block: no new entries 12:30-16:00. Cool-off: after a STOP LOSS no new entry in that commodity for 45 minutes.
   20 EMA gate: a GREEN flip is taken only if the price is above the 20 EMA (3-minute closes), a RED flip only if below.
-  20 EMA gate: a GREEN flip is taken only if the price is above the 20 EMA (3-minute closes), a RED flip only if below.
+  HMA gate: also the price must be above (green) / below (red) the Hull MA(75) of the 30-minute closes.
 Uses prices from Dhan (secrets DHAN_CLIENT_ID, DHAN_TOKEN). Reuses pdh_paper.py for Dhan calls and git sync."""
 import os, csv, io, json, time, datetime as dt
 import pdh_paper as base
@@ -41,10 +41,16 @@ SYNC_EVERY = 2 * 60
 ST_LEN, ST_MULT = 10, 3.0
 BAR_MIN = 3
 BAR_DELAY = 8
-HIST_DAYS = 5                     # days of 1-minute candles used to warm up the Supertrend
+HIST_DAYS = 12                    # days of 1-minute candles used to warm up the Supertrend
 START_TRADING = dt.time(9, 30)
 EMA_LEN = 20
 EMA_SIDE = {}                      # secid -> 1 price above 20 EMA, -1 below, 0 unknown
+HMA_LEN = 75                       # Hull MA on 30-minute futures closes
+HMA_BAR_MIN = 30
+HMA_GATE = True                    # GREEN flip only if price is above the HMA, RED flip only if below
+HMA_EXIT_BOTH = False              # True = exit on the Supertrend flip only if price is also on the wrong side of the HMA
+HMA_SIDE = {}                      # secid -> 1 price above the HMA, -1 below, 0 not ready
+SIDE_NAME = {1: "above", -1: "below", 0: "not ready"}
 LAST_ENTRY = dt.time(22, 45)
 NO_ENTRY_FROM = dt.time(12, 30)    # midday block: no new entries from 12:30 up to 16:00
 NO_ENTRY_TO = dt.time(16, 0)
@@ -187,12 +193,29 @@ def ema_side(closes):
     return 1 if closes[-1] > e else (-1 if closes[-1] < e else 0)
 
 
-def three_min(rows, cut):
+def wma(v, n):
+    w = list(range(1, n + 1))
+    d = sum(w)
+    return [sum(x * y for x, y in zip(v[i - n + 1:i + 1], w)) / d for i in range(n - 1, len(v))]
+
+
+def hma_side(closes, price):
+    """1 if price is above the Hull MA of the closes, -1 if below, 0 if there are too few candles"""
+    h, r = HMA_LEN // 2, int(HMA_LEN ** 0.5)
+    if price is None or len(closes) < HMA_LEN + r:
+        return 0
+    a, b = wma(closes, h), wma(closes, HMA_LEN)
+    raw = [2 * a[len(a) - len(b) + i] - b[i] for i in range(len(b))]
+    v = wma(raw, r)[-1]
+    return 1 if price > v else (-1 if price < v else 0)
+
+
+def three_min(rows, cut, size=BAR_MIN):
     """rows: sorted (naive datetime, o, h, l, c) 1-minute candles -> finished 3-minute candles
     [(bar_end, high, low, close)], buckets aligned to 9:00."""
     buckets = {}
     for t, o, h, l, c in rows:
-        k = (t.date(), ((t.hour * 60 + t.minute) - 540) // BAR_MIN)
+        k = (t.date(), ((t.hour * 60 + t.minute) - 540) // size)
         b = buckets.setdefault(k, [t, h, l, c, t])
         b[1], b[2] = max(b[1], h), min(b[2], l)
         if t >= b[4]:
@@ -201,8 +224,8 @@ def three_min(rows, cut):
             b[0] = t
     out = []
     for (d, k), b in sorted(buckets.items()):
-        start = dt.datetime.combine(d, dt.time(9, 0)) + dt.timedelta(minutes=BAR_MIN * k)
-        end = start + dt.timedelta(minutes=BAR_MIN)
+        start = dt.datetime.combine(d, dt.time(9, 0)) + dt.timedelta(minutes=size * k)
+        end = start + dt.timedelta(minutes=size)
         if end <= cut:
             out.append((end, b[1], b[2], b[3]))
     return out
@@ -226,6 +249,7 @@ def fetch_trend(secid):
     bars = three_min(rows, cut)
     dirs = supertrend([b[1] for b in bars], [b[2] for b in bars], [b[3] for b in bars])
     EMA_SIDE[secid] = ema_side([b[3] for b in bars])
+    HMA_SIDE[secid] = hma_side([b[3] for b in three_min(rows, cut, HMA_BAR_MIN)], bars[-1][3] if bars else None)
     if len(dirs) < 2 or dirs[-1] == 0:
         return 0, False, None, len(bars)
     flipped = dirs[-2] in (1, -1) and dirs[-1] != dirs[-2]
@@ -388,6 +412,9 @@ def step(book, px, t, ids, options, trend, flip):
         tr = trend.get(c, 0)
         for p in book.open_for(c):                       # colour changed against the open position
             against = (p["symbol"].endswith(" CE") and tr == -1) or (p["symbol"].endswith(" PE") and tr == 1)
+            if against and HMA_EXIT_BOTH:                    # hold until the HMA also says exit
+                hs = HMA_SIDE.get(ids[c], 0)
+                against = (p["symbol"].endswith(" CE") and hs == -1) or (p["symbol"].endswith(" PE") and hs == 1)
             if against and px.get(p["secid"], 0) > 0:
                 book.sell(p, px[p["secid"]], "TREND FLIP")
                 event = True
@@ -469,12 +496,15 @@ def main():
                     # a flip counts once, only when the flipping candle closed at or after 9:30
                     if flipped and bar_end and bar_end != last_bar.get(c) and bar_end.time() >= START_TRADING:
                         last_bar[c] = bar_end
-                        if EMA_SIDE.get(sid) == tr:
+                        ok_ema = EMA_SIDE.get(sid) == tr
+                        ok_hma = (not HMA_GATE) or HMA_SIDE.get(sid) == tr
+                        if ok_ema and ok_hma:
                             flip[c] = tr
-                            log(f"{c} Supertrend turned {TREND_NAME[tr]} at {bar_end:%H:%M} (20 EMA agrees)")
+                            log(f"{c} Supertrend turned {TREND_NAME[tr]} at {bar_end:%H:%M} (20 EMA and HMA agree)")
                         else:
                             flip[c] = None
-                            log(f"{c} Supertrend turned {TREND_NAME[tr]} at {bar_end:%H:%M} but price is on the wrong side of the 20 EMA, no entry")
+                            log(f"{c} Supertrend turned {TREND_NAME[tr]} at {bar_end:%H:%M}, no entry "
+                                f"(20 EMA {'agrees' if ok_ema else 'against'}, price {SIDE_NAME[HMA_SIDE.get(sid, 0)]} the HMA)")
                     elif bar_end and bar_end != last_bar.get(c):
                         flip[c] = None
                 except Exception as e:
