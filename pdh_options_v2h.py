@@ -127,5 +127,6 @@ sub('nifty="", iv_base="", iv_now="", decision="SKIP", reason=reason)',
 sub('setup=("PDH BREAK" if side == "CE" else "PDL BREAK") + (" RE" if self.entries_today(stock) else ""),',
     'setup=("PDH " if side == "CE" else "PDL ") + LAST_KIND.get(stock, "BREAK") + (" RE" if self.entries_today(stock) else ""),')
 sub('log("Options watcher started")', 'log("PDH Options V2 HUNT (shadow) watcher started")')
+sub('CAND_DELAY = 14 if VARIANT == "1L" else 8', 'CAND_DELAY = 24 if VARIANT == "1L" else 20')
 
 exec(compile(SRC, "pdh_options_v2h_generated", "exec"), {"__name__": "__main__", "__file__": __file__})
