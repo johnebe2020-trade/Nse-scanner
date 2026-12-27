@@ -10,7 +10,8 @@ Signals on 5-min candle CLOSES, candles closing 9:25 or later (the 9:20-9:25 can
   SL (on the stock) = breakout candle's other end, at least 0.3% and at most 1.0% of price.
   Exits are decided on the stock price, executed at the option price. Square off 3:15."""
 import os, csv, io, json, math, time, datetime as dt
-import pdh_paper as base import day_target
+import pdh_paper as base
+import day_target
 from pdh_paper import now, log, load, save, post
 import requests
 base.EXTRA_FILES.append("cpr_levels.json")
@@ -430,7 +431,7 @@ def main():
             close_t = dt.time((bucket + 1) * 5 // 60, (bucket + 1) * 5 % 60) if bucket < 287 else dt.time(23, 59)
             prev = bars.prev_close.get(s)
             bars.prev_close[s] = bar[3]
-            if (close_t < FIRST_BAR_CLOSE or t >= LAST_ENTRY or book.traded_today(s) or Target.halted
+            if (close_t < FIRST_BAR_CLOSE or t >= LAST_ENTRY or book.traded_today(s) or TARGET.halted
                     or s in book.blocked or len(book.pos) >= MAX_OPEN):
                 continue
             sig = signal(prev, bar, lv[s])
