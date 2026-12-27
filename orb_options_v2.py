@@ -54,6 +54,8 @@ CALL_GAP = 0.25                   # seconds between candle requests (Dhan limit 
 POLL = 10
 SYNC_EVERY = 2 * 60
 LAST_ENTRY = dt.time(14, 45)
+E3_LAST = dt.time(12, 0)            # no E3 (range-break) entries from 12:00 on
+MIN_PREMIUM = 10                  # skip options priced under Rs 10 (the rupee stop is only a few ticks there)
 MAX_TRADES_PER_STOCK = 3
 # retest entry (E2)
 RETEST_TOL = 0.0015               # the pullback must touch the range edge within 0.15%
@@ -640,6 +642,8 @@ def main():
                             ok, why = False, f"{et} already taken today"
                         elif et == "E3" and any(k[0] == s and k[2] == "E1" for k in taken):
                             ok, why = False, "E1 was taken, E3 is only for a missed E1"
+                        elif et == "E3" and t >= E3_LAST:
+                            ok, why = False, "E3 is not taken from 12:00 on"
                         elif len(book.pos) >= MAX_OPEN:
                             ok, why = False, "3 positions already open"
                         elif not book.can_try(s):
@@ -655,7 +659,9 @@ def main():
                         except Exception as ex:
                             print("option price error:", ex, flush=True)
                             price = 0
-                        if price > 0 and book.buy(s, opt, price, SETUP_NAME[(et, side)]):
+                        if 0 < price < MIN_PREMIUM:
+                            why = f"option price {price} is under Rs {MIN_PREMIUM}"
+                        elif price > 0 and book.buy(s, opt, price, SETUP_NAME[(et, side)]):
                             result, why = "TAKEN", ""
                             n_taken += 1
                             counts[et] += 1
