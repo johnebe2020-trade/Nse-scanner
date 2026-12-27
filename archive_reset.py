@@ -5,7 +5,8 @@ import os, sys, csv, shutil, datetime as dt
 from zoneinfo import ZoneInfo
 
 PREFIXES = ["pdh", "pdh_opt", "pdh1l", "mcx_opt", "orb", "paper_so", "cpr", "mcx_st",
-            "pdh2", "pdh_opt2", "pdh1l2", "cpr2", "pdh_opt3","pdh_opt2h"]
+            "pdh2", "pdh_opt2", "pdh1l2", "cpr2", "pdh_opt3", "pdh_opt2h",
+            "orb2", "rank_a", "rank_b", "rank_c", "nopt"]
 SUFFIXES = ["positions", "trades", "pending", "account", "signals", "iv", "shadow", "target"]
 EXTRA_DELETE = ["pdh1l_halt.txt", "pdh1l2_halt.txt", "pdh_opt_halt.txt", "pdh_opt3_halt.txt", "cpr_halt.txt", "cpr2_halt.txt"]
 
@@ -17,6 +18,10 @@ def main():
     dry = os.getenv("DRY_RUN", "").lower() == "true"
     today = dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
     arch = f"archive/week_{today}"
+    n = 2
+    while os.path.exists(arch):          # never overwrite an earlier archive of the same day
+        arch = f"archive/week_{today}_{n}"
+        n += 1
     files = [f"{p}_{s}.csv" for p in PREFIXES for s in SUFFIXES if os.path.exists(f"{p}_{s}.csv")]
     if not files:
         print("No strategy files found. Nothing to do.")
