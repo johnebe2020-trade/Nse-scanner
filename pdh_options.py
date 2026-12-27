@@ -33,6 +33,8 @@ BAR_DELAY = 8
 TREND_CACHE_SECS = 30             # reuse a stock's futures trend for this long
 SLIP = 0.003                      # 0.3% of premium each side
 CHARGES = 60                      # approx rupees per round trip
+TARGET = day_target.DayTarget("pdh_opt", 5000, (8000,), SLIP, CHARGES, now=now, log=log)   # no new entries after Rs 5000; Rs 8000 only logged
+base.EXTRA_FILES.extend(TARGET.files())
 POLL = 5                          # seconds between price checks when the live feed is NOT working (REST)
 FEED_ON = True                    # True = use the Dhan websocket feed, REST stays as the fallback
 POLL_FEED = 1                     # seconds between checks while the live feed works
@@ -545,11 +547,13 @@ def main():
                                   wait_would_confirm=ok, option_after=op))
             except Exception as e:
                 print("shadow error:", e, flush=True)
-
+                
+        if TARGET.update(book):
+            event = True
         book.watch = []
         for s in SYMBOLS:                              # entries
             spot = px.get(ids[s])
-            if not spot or book.traded_today(s) or t >= LAST_ENTRY or t < ENTRY_FROM:
+            if not spot or book.traded_today(s) or t >= LAST_ENTRY or t < ENTRY_FROM or TARGET.halted:
                 continue
             high, low = lv[s]
             side = None
@@ -636,6 +640,7 @@ def main():
 
     if FEED:
         FEED.stop()
+        TARGET.finish(book)
     book.write()
     base.sync()
     log(f"Done. Total realised net Rs {book.realized():.0f}")
