@@ -5,7 +5,7 @@ import os, sys, csv, shutil, datetime as dt
 from zoneinfo import ZoneInfo
 
 PREFIXES = ["pdh", "pdh_opt", "pdh1l", "mcx_opt", "orb", "paper_so", "cpr", "mcx_st",
-            "pdh2", "pdh_opt2", "pdh1l2", "cpr2", "pdh_opt3"]
+            "pdh2", "pdh_opt2", "pdh1l2", "cpr2", "pdh_opt3","pdh_opt2h"]
 SUFFIXES = ["positions", "trades", "pending", "account", "signals", "iv", "shadow"]
 EXTRA_DELETE = ["pdh1l_halt.txt", "pdh1l2_halt.txt"]
 
