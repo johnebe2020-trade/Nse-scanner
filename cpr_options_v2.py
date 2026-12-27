@@ -16,7 +16,8 @@ Signals on REAL 5-minute candle closes (Dhan candles, with volume). First signal
  Every signal and its reason goes to cpr2_signals.csv."""
 import os, csv, io, json, math, time, datetime as dt
 import requests
-import pdh_paper_v2 as base import day_target
+import pdh_paper_v2 as base
+import day_target
 from pdh_paper_v2 import now, load, save, post, IST
 
 
@@ -565,6 +566,8 @@ def main():
                 event |= book.manage(p, spot, px.get(p["secid"], 0), t)
         if t >= dt.time(15, 30):
             break
+        if TARGET.update(book):
+            event = True
 
         n = now().replace(tzinfo=None)                 # entries, once per closed 5-minute candle
         b = boundary(n)
