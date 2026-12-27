@@ -16,7 +16,7 @@ Signals on REAL 5-minute candle closes (Dhan candles, with volume). First signal
  Every signal and its reason goes to cpr2_signals.csv."""
 import os, csv, io, json, math, time, datetime as dt
 import requests
-import pdh_paper_v2 as base
+import pdh_paper_v2 as base import day_target
 from pdh_paper_v2 import now, load, save, post, IST
 
 
@@ -75,6 +75,8 @@ base.COLS.update({
 })
 COLS = base.COLS
 base.EXTRA_FILES[:] = ["cpr2_levels.json"]
+TARGET = day_target.DayTarget("cpr2", 5000, (8000,), SLIP, CHARGES, now=now, log=log)   # no new entries after Rs 5000; Rs 8000 only logged
+base.EXTRA_FILES.extend(TARGET.files())
 SIGFILE = "cpr2_signals.csv"
 
 
@@ -568,7 +570,7 @@ def main():
         b = boundary(n)
         if b > last_b and (n - b).total_seconds() >= CAND_DELAY:
             last_b = b
-            if FIRST_SIGNAL_CLOSE <= b.time() <= LAST_SIGNAL_CLOSE:
+            if FIRST_SIGNAL_CLOSE <= b.time() <= LAST_SIGNAL_CLOSE and not TARGET.halted:
                 if (n - b).total_seconds() > MAX_LATE:
                     log(f"Candle scan for {b:%H:%M} skipped, too late")
                 else:
@@ -605,6 +607,7 @@ def main():
         if t >= SQUARE_OFF and not book.pos:
             break
         time.sleep(POLL)
+    TARGET.finish(book)
     book.write()
     base.sync()
     log(f"Done. Total realised net Rs {book.realized():.0f}")
