@@ -165,6 +165,7 @@ class Book:
         d = str(now().date())
         if self.halted:
             old_style = any(t["exit_date"] == d and t["exit_reason"] == "DAILY TARGET" for t in self.trades)
+            if LIFT_HALT and not self.pos and not old_style and self.day_net() < DAILY_TARGET:
             if not self.pos and not old_style and self.day_net() < DAILY_TARGET:
                 self.halted = False
                 if os.path.exists("pdh1l_halt.txt"):
