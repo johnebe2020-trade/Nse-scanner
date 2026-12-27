@@ -4,8 +4,6 @@
     {"workflow": "pdh_paper_v2.yml", "gap": 60},
     {"workflow": "pdh_options.yml", "gap": 60},
     {"workflow": "pdh_options_v2.yml", "gap": 60},
-    {"workflow": "pdh_options_v2h.yml", "gap": 60},
-    {"workflow": "pdh_options_v3.yml", "gap": 60},
     {"workflow": "pdh_options_1l.yml", "gap": 60},
     {"workflow": "pdh_options_1l_v2.yml", "gap": 60},
     {"workflow": "cpr_options.yml", "gap": 60},
@@ -18,6 +16,8 @@
     {"workflow": "so_equity_paper.yml", "gap": 60},
     {"workflow": "rank_options.yml", "gap": 60},
     {"workflow": "rank_snapshot.yml", "gap": 60},
+    {"workflow": "pdh_options_v3.yml", "gap": 60},
+    {"workflow": "pdh_options_v2h.yml", "gap": 60},
     {"workflow": "nifty_options.yml", "gap": 0}
   ],
   "evening": [
