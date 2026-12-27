@@ -2,6 +2,7 @@
 import os, csv, io, time, datetime as dt
 import requests
 import pdh_paper as base          # reuses stocks list, Dhan calls, sync
+import day_target
 from pdh_paper import now, log, load, save, post, IST
 try:
     import feed as livefeed          # Dhan live websocket price feed (feed.py)
@@ -640,7 +641,7 @@ def main():
 
     if FEED:
         FEED.stop()
-        TARGET.finish(book)
+    TARGET.finish(book)
     book.write()
     base.sync()
     log(f"Done. Total realised net Rs {book.realized():.0f}")
