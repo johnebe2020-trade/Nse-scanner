@@ -12,7 +12,7 @@ import os, csv, sys, time, subprocess, datetime as dt
 from collections import defaultdict
 import cpr_enrich as ce
 
-STRATS = ["cpr", "cpr2", "pdh_opt", "pdh_opt2", "pdh1l", "pdh1l2", "orb", "orb2", "rank_a"]
+STRATS = ["cpr", "cpr2", "pdh_opt", "pdh_opt2", "pdh1l", "pdh1l2", "orb", "orb2", "rank_a","pdh_opt2h","pdh_opt3"]
 TARGETS = [3000, 4000, 5000, 6000, 8000]
 POOLED = [8000, 10000, 12000]
 SLIP = 0.003
