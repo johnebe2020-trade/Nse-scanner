@@ -1,0 +1,14 @@
+Archive of 2026-12-27
+
+pdh        trades   40  wins   10  net Rs -19,262
+pdh_opt    trades  573  wins  254  net Rs 22,183
+pdh1l      trades  111  wins   59  net Rs 70
+mcx_opt    trades    8  wins    6  net Rs 12,340
+orb        trades  101  wins   49  net Rs 7,283
+paper_so   trades    0  wins    0  net Rs 0
+cpr        trades  309  wins  102  net Rs -26,909
+mcx_st     trades   17  wins   10  net Rs 1,802
+pdh2       trades   23  wins   12  net Rs -5,305
+pdh_opt2   trades  196  wins   77  net Rs -21,871
+pdh1l2     trades   58  wins   19  net Rs -23,411
+cpr2       trades  128  wins   38  net Rs -21,583
