@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,EICHERMOT,EICHERMOT 8300 PE,2026-12-28,09:44:09,55.1,100,2026-12-28,09:49:35,48.3,STOP LOSS,-680.0,60,-740.0,-1.14,54.79999923706055,48.349998474121094,-0.0054,-0.1225,09:44:53
