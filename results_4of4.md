@@ -1,4 +1,4 @@
-**4of4 Scan 25-Dec-26 22:53 IST | ACTIVE 3 | EXIT 1 | WATCH 2 | ERR 27 | scanned 350**
+**4of4 Scan 29-Dec-26 02:39 IST | ACTIVE 3 | EXIT 1 | WATCH 2 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@
 | ERR | CONNPLEX | AI | - | - | - | E1 INVALID SYMBOL |
 | ERR | CUDML | HEALTH CARE | - | - | - | E1 INVALID SYMBOL |
 | ERR | DELTIC | AUTO | - | - | - | E1 INVALID SYMBOL |
-| ERR | ELPROINTL | AI | - | - | - | E4 STALE 23-Nov-26 |
+| ERR | ELPROINTL | AI | - | - | - | E2 NO DATA |
 | ERR | ETML | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | FRESHARA | FMCG | - | - | - | E1 INVALID SYMBOL |
 | ERR | GCHOTELS | AI | - | - | - | E1 INVALID SYMBOL |
