@@ -162,3 +162,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-28,10:05,ADANIENSOL,CE,1245.5,1254.8,1244.7,1252.2,31338,1246.9,1227.3,0.66,0.74,0.66,0.43,REJECT,"close position 0.74 < 0.75, volume 0.66x < 1.2x"
 2026-12-28,10:05,PREMIERENE,CE,701.35,707.15,701.0,705.6,37358,702.8,698.0,0.69,0.75,1.52,0.4,REJECT,close position 0.75 < 0.75
 2026-12-28,10:05,VEDL,PE,218.7,218.75,218.4,218.64,154890,220.33,218.75,0.17,0.31,0.72,0.05,REJECT,"body 0.17 < 0.6, close position 0.31 < 0.75, volume 0.72x < 1.2x"
+2026-12-28,10:05,NAVINFLUOR,PE,11847.0,11847.0,11812.0,11825.0,1820,12037.0,11831.0,0.63,0.63,0.36,0.05,REJECT,"close position 0.63 < 0.75, volume 0.36x < 1.2x"
