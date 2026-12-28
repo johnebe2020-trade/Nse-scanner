@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+8,POWERINDIA,POWERINDIA 31000 PE,2026-12-28,09:20:54,629.2,25,2026-12-28,09:21:25,581.35,STOP LOSS,-1196.25,60,-1256.25,-1.93,606.2000122070312,594.0,-0.0366,-0.0559,09:21:12
