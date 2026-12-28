@@ -46,3 +46,4 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-28,09:45:22,ADANIPORTS,CE,7,0.94,2.44,1,FIRST,1817.2,1811.3,1818.7,1819.0,-0.23% above avg,REJECT,Nifty not with the trade (-0.23% above avg)
 2026-12-28,09:45:22,POLICYBZR,CE,10,0.68,0.73,0,FIRST,1237.1,1233.1,1238.1,1238.4,-0.23% above avg,REJECT,Nifty not with the trade (-0.23% above avg)
 2026-12-28,09:51:15,UNOMINDA,CE,8,0.94,0.52,1,RECROSS,1351.8,1347.0,1357.2,1353.0,-0.25% above avg,REJECT,Nifty not with the trade (-0.25% above avg)
+2026-12-28,10:10:42,LTF,CE,4,1.45,24.0,1,RECROSS,266.3,265.1,266.6,266.05,-0.41% below avg,REJECT,Nifty not with the trade (-0.41% below avg)
