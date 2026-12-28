@@ -1,1 +1,2 @@
 trade_id,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple
+1,SONACOMS,2026-12-28,10:25:53,984.25,127,2026-12-28,10:45:08,1000.1,TARGET,2012.95,75.0,1937.95,1.94
