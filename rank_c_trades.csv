@@ -1,1 +1,2 @@
 trade_id,stock,symbol,setup,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time,spot_entry,spot_exit
+1,LAURUSLABS,LAURUSLABS 2820 PE,RANK DOWN FIRST PE,2026-12-28,09:40:40,25.58,850,2026-12-28,09:41:16,22.23,STOP LOSS,-2847.5,60,-2907.5,-5.81,25.5,22.3,-0.0031,-0.1282,09:40:40,2816.0,2821.6
