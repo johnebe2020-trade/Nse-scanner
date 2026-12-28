@@ -1,1 +1,2 @@
 trade_id,stock,symbol,setup,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,NIFTY,NIFTY 29DEC 25150 PE,RANGE+ST+HMA PE,2026-12-28,10:05:58,59.53,130,2026-12-28,10:13:45,47.46,STOP LOSS,-1569.1,62.45,-1631.55,-1.05,59.35,47.6,-0.003,-0.2004,10:05:58
