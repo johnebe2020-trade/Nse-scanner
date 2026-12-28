@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-15,PIIND,PIIND 1280 CE,38189,ORB BREAKOUT,2026-12-28,10:34:27,10.43,175,7.57,13.29,16.14,0,12.05,12.4,9.5,11:24:36
+15,PIIND,PIIND 1280 CE,38189,ORB BREAKOUT,2026-12-28,10:34:27,10.43,175,7.57,13.29,16.14,0,10.25,12.4,9.5,11:24:36
