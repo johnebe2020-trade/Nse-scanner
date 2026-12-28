@@ -229,7 +229,7 @@ def sync():
         run("git", "reset", "--hard", "HEAD")
         pull = run("git", "pull", "--rebase")
     push = run("git", "push")
-       for _ in range(4):                             # another job pushed first: wait a little, pull again, retry
+    for _ in range(4):                             # another job pushed first: wait a little, pull again, retry
         if push.returncode == 0 or pull.returncode:
             break
         time.sleep(random.uniform(2, 8))
