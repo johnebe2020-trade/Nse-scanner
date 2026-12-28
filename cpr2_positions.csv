@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
+1,BRITANNIA,BRITANNIA 4650 PE,78484,CPR V2 R4 DOWN,2026-12-28,09:37:24,40.12,500,4658.9,0,4574.9,0,40.0,40.0,40.0,09:37:24,PE,4640.0,4658.9,4574.9,14.0,4,0
