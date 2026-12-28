@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,t3,t4,t5,stage,days,ltp,best,worst,best_time
+1,NIFTY,NIFTY 29DEC 25150 PE,63793,RANGE+ST+HMA PE,2026-12-28,10:05:58,59.53,130,47.62,71.44,83.35,95.26,107.17,119.08,0,0,59.35,59.35,59.35,10:05:58
