@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+1,KFINTECH,KFINTECH 980 PE,107880,PDL BREAK,2026-12-28,09:20:09,19.31,575,18.18,21.05,21.92,0,19.25,19.25,19.25,09:20:09
