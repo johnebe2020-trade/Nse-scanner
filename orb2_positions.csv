@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
-1,SYRMA,SYRMA 1620 PE,147556,E1 BREAKDOWN PE,2026-12-28,09:37:27,25.68,325,24.14,27.22,28.76,0,25.6,25.6,25.6,09:37:27
 2,MANKIND,MANKIND 2820 CE,111929,E1 BREAKOUT CE,2026-12-28,09:38:12,18.05,250,16.05,20.05,22.05,0,18.0,18.0,18.0,09:38:12

@@ -1,1 +1,2 @@
 trade_id,stock,symbol,setup,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,SYRMA,SYRMA 1620 PE,E1 BREAKDOWN PE,2026-12-28,09:37:27,25.68,325,2026-12-28,09:39:09,30.61,T2 TARGET,1602.25,60,1542.25,3.08,30.7,25.6,0.1955,-0.0031,09:39:09
