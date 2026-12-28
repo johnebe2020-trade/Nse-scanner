@@ -462,3 +462,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-28,12:55,BAJAJ-AUTO,PE,10352.0,10355.0,10348.0,10350.0,1360,10407.0,10351.0,0.29,0.71,1.11,0.01,REJECT,"body 0.29 < 0.6, close position 0.71 < 0.75, volume 1.11x < 1.2x"
 2026-12-28,12:55,OIL,CE,417.1,417.7,417.0,417.5,9049,417.25,413.7,0.57,0.71,0.91,0.06,REJECT,"body 0.57 < 0.6, close position 0.71 < 0.75, volume 0.91x < 1.2x"
 2026-12-28,12:55,SHRIRAMFIN,PE,861.25,861.45,860.55,861.05,35368,871.5,861.1,0.22,0.44,0.42,0.01,REJECT,"body 0.22 < 0.6, close position 0.44 < 0.75, volume 0.42x < 1.2x"
+2026-12-28,12:55,BEL,CE,412.7,413.2,412.45,413.1,77280,412.9,409.8,0.53,0.87,0.52,0.05,REJECT,"body 0.53 < 0.6, volume 0.52x < 1.2x"
