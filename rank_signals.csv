@@ -41,3 +41,5 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-24,09:52:40,ASTRAL,PE,6,-1.74,0.73,1,RECROSS,1137.7,1149.8,1132.1,1131.8,-0.52% below avg,REJECT,"stop 1.59% away, too wide"
 2026-12-24,09:56:18,UNITDSPR,PE,2,-4.62,0.91,1,RECROSS,1318.7,1326.7,1314.0,1313.4,-0.53% below avg,TAKEN,A: taken; B: taken; C: taken
 2026-12-24,10:05:37,HINDUNILVR,PE,10,-1.22,0.8,1,RECROSS,2152.1,2162.2,2148.0,2147.5,-0.57% below avg,TAKEN,A: 3 open; B: 3 open; C: taken
+2026-12-28,09:40:40,LAURUSLABS,PE,2,-3.15,0.64,,FIRST,2823.3,2844.0,2814.2,2816.0,-0.36% below avg,TAKEN,A: taken; B: taken; C: taken
+2026-12-28,09:41:02,BOSCHLTD,PE,4,-2.93,3.0,,FIRST,2800.0,2820.0,2785.0,2790.0,-0.36% below avg,REJECT,no fresh option price

@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,spot0,ssl,r0,fh,bestspot,lock,half,lot
+1,LAURUSLABS,LAURUSLABS 2820 PE,37553,RANK DOWN FIRST PE,2026-12-28,09:40:40,25.58,850,11.58,39.58,53.58,0,25.5,25.5,25.5,09:40:40,PE,2816.0,2844.0,28.0,2823.3,2816.0,0,0,425
