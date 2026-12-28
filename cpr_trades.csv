@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+6,WAAREEENER,WAAREEENER 1920 PE,2026-12-28,09:25:25,14.24,1750,2026-12-28,09:28:18,10.62,STOP LOSS,-6335.0,60,-6395.0,-1.03,15.3,10.65,0.0744,-0.2521,09:25:50
