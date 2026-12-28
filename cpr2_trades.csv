@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,BRITANNIA,BRITANNIA 4650 PE,2026-12-28,09:37:24,40.12,500,2026-12-28,09:45:54,46.86,TRAIL STOP,3370.0,60,3310.0,0.66,54.5,40.0,0.3584,-0.003,09:43:41
