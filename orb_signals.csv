@@ -342,3 +342,4 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-28,11:15,AUROPHARMA,CE,1921.4,1927.6,1921.4,1927.6,59279,1925.4,1906.9,1.0,1.0,2.27,0.11,REJECT,3 positions already open
 2026-12-28,11:15,NESTLEIND,PE,1282.0,1282.0,1279.0,1279.5,1949,1286.6,1280.1,0.83,0.83,0.31,0.05,REJECT,volume 0.31x < 1.2x
 2026-12-28,11:15,RECLTD,CE,280.05,280.65,280.0,280.25,32191,280.15,277.3,0.31,0.38,0.3,0.04,REJECT,"body 0.31 < 0.6, close position 0.38 < 0.75, volume 0.30x < 1.2x"
+2026-12-28,11:15,SBICARD,PE,532.95,532.95,530.65,531.6,139691,538.7,531.85,0.59,0.59,7.58,0.05,REJECT,"body 0.59 < 0.6, close position 0.59 < 0.75"
