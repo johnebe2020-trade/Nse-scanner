@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
-2,PGEL,PGEL 530 PE,125099,CPR V2 R4 DOWN,2026-12-28,09:43:04,4.51,4750,534.55,0,512.3,0,6.45,7.2,4.5,10:01:34,PE,534.55,534.55,512.3,4.5,4,1
+2,PGEL,PGEL 530 PE,125099,CPR V2 R4 DOWN,2026-12-28,09:43:04,4.51,4750,534.55,0,512.3,0,6.3,7.2,4.5,10:01:34,PE,534.55,534.55,512.3,4.5,4,1
