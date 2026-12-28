@@ -1,1 +1,2 @@
 trade_id,stock,symbol,entry_date,entry_time,entry_price,qty,exit_date,exit_time,exit_price,exit_reason,gross_pnl,costs,net_pnl,r_multiple,best,worst,mfe_pct,mae_pct,best_time
+1,ATHERENERG,ATHERENERG 2120 PE,2026-12-28,09:58:59,25.23,375,2026-12-28,10:09:14,21.78,STOP LOSS,-1293.75,60,-1353.75,-2.08,25.15,21.85,-0.0032,-0.134,09:58:59
