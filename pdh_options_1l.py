@@ -282,6 +282,34 @@ class Book:
         save("pdh1l_account.csv", self.account)
 
 
+OPEN_GATE = True                  # skip a stock for the day if its OPEN is already beyond PDH/PDL (gap trap)
+OPEN_SKIP = {}
+_OPEN_DONE = [False]
+
+
+def load_open_skip(ids, lv, call):
+    if _OPEN_DONE[0] or not OPEN_GATE:
+        return
+    try:
+        data = call("/marketfeed/ohlc", {"NSE_EQ": [ids[s] for s in SYMBOLS]})["data"]
+        opens = {int(k): float((v.get("ohlc") or {}).get("open", 0) or 0)
+                 for seg in data.values() for k, v in seg.items()}
+    except Exception as e:
+        print("open gate: could not read day open, will retry:", e, flush=True)
+        return
+    _OPEN_DONE[0] = True
+    for s in SYMBOLS:
+        op = opens.get(ids[s], 0)
+        high, low = lv[s]
+        if op > high:
+            OPEN_SKIP[s] = f"opened {op} above PDH {high}"
+        elif 0 < op < low:
+            OPEN_SKIP[s] = f"opened {op} below PDL {low}"
+    log(f"Open gate: {len(OPEN_SKIP)} stocks skipped today (opened beyond PDH/PDL)")
+    for s, why in sorted(OPEN_SKIP.items()):
+        print("  OPEN-SKIP", s, why, flush=True)
+      
+
 def main():
     stop_at = os.getenv("STOP_AT")
     stop_at = dt.time.fromisoformat(stop_at) if stop_at else None
@@ -335,8 +363,11 @@ def main():
                 event |= book.manage(p, px[p["secid"]], t)
         if t >= dt.time(15, 30):
             break
+            if side and s in OPEN_SKIP:
+                side = None
         event |= book.check_daily_target()
 
+        load_open_skip(ids, lv, post)
         book.watch = []
         for s in SYMBOLS:                              # entries
             spot = px.get(ids[s])
