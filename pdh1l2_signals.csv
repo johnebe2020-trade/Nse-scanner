@@ -382,3 +382,4 @@ date,close_time,stock,side,level,close,vol_ratio,fut_trend,sector,sector_chg,nif
 2026-12-29,10:40,MCX,PE,3811.0,3807.5,1.23,,,,,,,SKIP,LOW VOLUME
 2026-12-29,10:40,NYKAA,PE,374.6,374.55,0.28,,,,,,,SKIP,LOW VOLUME
 2026-12-29,10:40,TCS,CE,2492.4,2494.0,0.77,,,,,,,SKIP,LOW VOLUME
+2026-12-29,10:45,CROMPTON,CE,216.7,217.42,0.24,,,,,,,SKIP,LOW VOLUME
