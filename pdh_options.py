@@ -576,13 +576,10 @@ def main():
                 
         if TARGET.update(book):
             event = True
-        if TARGET.update(book):
-            event = True
-            load_open_skip(ids, lv, rpost)
+            
+        load_open_skip(ids, lv, rpost)
         book.watch = []
-        for s in SYMBOLS:                              # entries
-        book.watch = []
-        for s in SYMBOLS:                              # entries
+        for s in SYMBOLS:                              # entries    
             spot = px.get(ids[s])
             if not spot or book.traded_today(s) or t >= LAST_ENTRY or t < ENTRY_FROM or TARGET.halted:
                 continue
