@@ -1,2 +1,3 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 124,AXISBANK,AXISBANK 1390 CE,86705,PDH BREAK,2026-12-29,09:20:06,47.2,625,46.16,48.8,49.6,0,47.0,47.0,47.0,09:20:06
+125,FORTIS,FORTIS 910 CE,103690,PDH BREAK,2026-12-29,09:20:23,33.35,775,32.51,34.64,35.29,0,33.25,33.25,33.25,09:20:23
