@@ -1,13 +1,10 @@
-**4of4 Scan 29-Dec-26 02:39 IST | ACTIVE 3 | EXIT 1 | WATCH 2 | ERR 27 | scanned 350**
+**4of4 Scan 29-Dec-26 23:47 IST | ACTIVE 1 | EXIT 1 | WATCH 1 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
-| ACTIVE | BELRISE | AUTO | 83.1 | 294.64 | 24-Dec-26 | 4/4 OK |
-| ACTIVE | FINEORG | CHEMICAL | 79.2 | 7271.50 | 24-Dec-26 | 4/4 OK |
-| ACTIVE | LINCOLN | HEALTH CARE | 86.0 | 657.60 | 23-Dec-26 | 4/4 OK |
-| EXIT | ZIMLAB | HEALTH CARE | 71.1 | 172.79 | 24-Dec-26 | FAIL R1 |
-| WATCH | CGVAK | IT | 63.4 | 155.22 | - | 3/4 NEED RSI +6.6pt |
-| WATCH | JAINREC | METAL | 57.9 | 291.00 | - | 3/4 NEED RSI +12.1pt |
+| ACTIVE | BAJAJHCARE | HEALTH CARE | 81.4 | 543.45 | 29-Dec-26 | 4/4 OK |
+| EXIT | FINEORG | CHEMICAL | 67.0 | 7148.50 | 29-Dec-26 | FAIL RSI R1 BB |
+| WATCH | EMAMILTD | FMCG | 64.5 | 432.80 | - | 3/4 NEED RSI +5.5pt |
 | ERR | AMBAAUTO | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | ANZEN | ENERGY/AI | - | - | - | E1 INVALID SYMBOL |
 | ERR | AVIENCE | HEALTH CARE | - | - | - | E1 INVALID SYMBOL |
