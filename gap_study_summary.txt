@@ -1,0 +1,64 @@
+GAP STUDY: stock gaps, PDH/PDL break replay (CHASE vs WAIT45 vs RANGE45), real trades by gap
+
+4360 stock-days, 20 trading days (2026-12-01 to 2026-12-29)
+
+== 1. WHAT GAP DAYS DO (move measured in the direction of the gap, % of open) ==
+1 small 0.3-0.7%   n 1450 | gap filled by 10:30  71% | by close  79% | avg move to 10:30 -0.10% | to 12:00 -0.08% | to close -0.05%
+                   gap up 715 (filled by 10:30 79%), gap down 735 (filled by 10:30 64%), opened beyond PDH/PDL 210
+2 big 0.7-1.5%     n  567 | gap filled by 10:30  48% | by close  60% | avg move to 10:30 -0.06% | to 12:00 -0.12% | to close -0.07%
+                   gap up 280 (filled by 10:30 58%), gap down 287 (filled by 10:30 38%), opened beyond PDH/PDL 171
+3 huge >1.5%       n  113 | gap filled by 10:30  29% | by close  34% | avg move to 10:30 -0.16% | to 12:00  0.06% | to close  0.01%
+                   gap up 41 (filled by 10:30 41%), gap down 72 (filled by 10:30 22%), opened beyond PDH/PDL 69
+
+== 2. PDH/PDL BREAK REPLAY IN R (entry on a 5m close 0.15% beyond the level, before 14:00) ==
+   CHASE = first such close any time | WAIT45 = only from 9:45 | RANGE45 = from 9:45 and beyond the 9:15-9:45 range
+0 flat <0.3% / with gap  (869 stock-days with a break)
+     chase    n  869  win  25%  meanR -0.06  totalR  -50.6
+     wait45   n  816  win  26%  meanR  0.02  totalR   12.5
+     range45  n  662  win  23%  meanR -0.13  totalR  -83.6
+1 small 0.3-0.7% / with gap  (563 stock-days with a break)
+     chase    n  563  win  29%  meanR  0.00  totalR    0.8
+     wait45   n  519  win  30%  meanR  0.11  totalR   56.1
+     range45  n  379  win  32%  meanR  0.08  totalR   29.4
+1 small 0.3-0.7% / against gap  (375 stock-days with a break)
+     chase    n  375  win  25%  meanR  0.01  totalR    4.7
+     wait45   n  350  win  24%  meanR -0.01  totalR   -2.2
+     range45  n  294  win  29%  meanR  0.08  totalR   22.3
+2 big 0.7-1.5% / with gap  (272 stock-days with a break)
+     chase    n  272  win  20%  meanR -0.24  totalR  -64.2
+     wait45   n  257  win  23%  meanR -0.08  totalR  -21.4
+     range45  n  148  win  24%  meanR -0.13  totalR  -19.8
+2 big 0.7-1.5% / against gap  (111 stock-days with a break)
+     chase    n  111  win  32%  meanR  0.03  totalR    3.5
+     wait45   n  106  win  31%  meanR  0.01  totalR    1.3
+     range45  n   85  win  32%  meanR  0.10  totalR    8.9
+3 huge >1.5% / with gap  (77 stock-days with a break)
+     chase    n   77  win  14%  meanR -0.26  totalR  -19.8
+     wait45   n   70  win  24%  meanR  0.07  totalR    4.8
+     range45  n   33  win  18%  meanR -0.22  totalR   -7.1
+3 huge >1.5% / against gap  (14 stock-days with a break)
+     chase    n   14  win  29%  meanR  0.17  totalR    2.4
+     wait45   n   12  win  25%  meanR -0.25  totalR   -3.0
+     range45  n   11  win  18%  meanR -0.55  totalR   -6.0
+
+   all flat-open days (both sides) for reference:
+     chase    n 1482  win  25%  meanR -0.09  totalR -128.0
+     wait45   n 1375  win  26%  meanR -0.01  totalR  -17.9
+     range45  n 1130  win  23%  meanR -0.10  totalR -111.6
+   opened BEYOND the level (gap through PDH/PDL), any size:
+     chase    n  489  win  24%  meanR -0.13  totalR  -61.2
+     wait45   n  456  win  26%  meanR  0.08  totalR   36.3
+     range45  n  248  win  28%  meanR -0.04  totalR   -9.5
+
+== 3. REAL BOT TRADES (PDH Options + PDH 1L, last week and this week) BY GAP ==
+0 flat <0.3%       against gap  n  275  win  41%  net Rs   -24666  PF 0.86
+0 flat <0.3%       with gap     n  406  win  46%  net Rs    17373  PF 1.07
+1 small 0.3-0.7%   against gap  n  147  win  40%  net Rs    -6220  PF 0.94
+1 small 0.3-0.7%   with gap     n  178  win  41%  net Rs   -21534  PF 0.82
+2 big 0.7-1.5%     against gap  n   24  win  38%  net Rs    -8340  PF 0.56
+2 big 0.7-1.5%     with gap     n   41  win  41%  net Rs   -13483  PF 0.60
+3 huge >1.5%       against gap  n    8  win  50%  net Rs     1635  PF 1.54
+3 huge >1.5%       with gap     n    7  win  43%  net Rs     -820  PF 0.85
+
+Reading it: if gap days fill the gap or fade by 10:30 and CHASE loses while WAIT45/RANGE45 do better,
+the settle rule has support. If WAIT45 just misses the move (fewer entries, lower totalR), it does not.
