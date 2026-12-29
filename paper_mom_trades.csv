@@ -1,1 +1,2 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,exit_date,exit_time,exit_qty,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after
+1,INTELLECT,MOM,rank 8 score 144.2 ROC 12.9% vol 5.5x,2026-12-07,2026-12-08,09:15,591.93,84,49722.12,473.54,,,2026-12-28,intraday,84,472.59,DISASTER_SL,13,-10024.31,139.31,-10163.62,-20.44,-1.02,43467.1
