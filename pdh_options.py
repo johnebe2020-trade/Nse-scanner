@@ -576,7 +576,11 @@ def main():
                 
         if TARGET.update(book):
             event = True
-            
+        if TARGET.update(book):
+            event = True
+            load_open_skip(ids, lv, rpost)
+        book.watch = []
+        for s in SYMBOLS:                              # entries
         book.watch = []
         for s in SYMBOLS:                              # entries
             spot = px.get(ids[s])
