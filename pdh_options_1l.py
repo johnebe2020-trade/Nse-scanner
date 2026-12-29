@@ -363,8 +363,6 @@ def main():
                 event |= book.manage(p, px[p["secid"]], t)
         if t >= dt.time(15, 30):
             break
-            if side and s in OPEN_SKIP:
-                side = None
         event |= book.check_daily_target()
 
         load_open_skip(ids, lv, post)
@@ -389,6 +387,9 @@ def main():
                     side = "PE"
                 else:
                     down.discard(s)
+            if side and s in OPEN_SKIP:
+                side = None
+            if side and (len(book.pos) >= MAX_OPEN or not book.can_try(s)):
             if side and (len(book.pos) >= MAX_OPEN or not book.can_try(s)):
                 side = None
             if side:
