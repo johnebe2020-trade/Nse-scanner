@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
-28,NATIONALUM,NATIONALUM 285 PE,129299,CPR V2 R4 DOWN,2026-12-30,09:43:01,7.57,1875,289.5,0,277.2,0,7.7,7.7,7.55,09:43:56,PE,287.4,289.5,277.2,2.05,4,0
+28,NATIONALUM,NATIONALUM 285 PE,129299,CPR V2 R4 DOWN,2026-12-30,09:43:01,7.57,1875,289.5,0,277.2,0,8.0,8.0,7.55,09:45:23,PE,287.4,289.5,277.2,2.05,4,0
