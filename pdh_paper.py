@@ -409,6 +409,7 @@ def main():
                 continue
             level = pdh[s]
             if not book.can_try(s):
+                armed.discard(s)
                 continue
             if price <= level:
                 armed.add(s)
