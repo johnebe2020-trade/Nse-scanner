@@ -614,6 +614,8 @@ def main():
             if side and s in OPEN_SKIP:
                 side = None
             if side and not book.can_try(s):
+                up.discard(s)
+                down.discard(s)
                 side = None
             if side and FUT_FILTER and not trend_ok(s, side):
                 side = None
