@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,t3,t4,t5,stage,days,ltp,best,worst,best_time
+3,NIFTY,NIFTY 05JAN 25450 CE,44086,RANGE+ST+HMA CE,2026-12-30,09:35:13,202.1,130,161.68,242.52,282.94,323.36,363.78,404.2,0,0,201.5,201.5,201.5,09:35:13
