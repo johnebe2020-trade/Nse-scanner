@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
-31,CGPOWER,CGPOWER 770 PE,94482,CPR V2 R4 DOWN,2026-12-30,10:52:33,26.38,850,756.5,0.0,751.3,0,33.2,34.55,26.3,13:07:35,PE,765.5,756.5,751.3,3.0,4,4
+31,CGPOWER,CGPOWER 770 PE,94482,CPR V2 R4 DOWN,2026-12-30,10:52:33,26.38,850,756.5,0.0,751.3,0,33.3,34.55,26.3,13:07:35,PE,765.5,756.5,751.3,3.0,4,4
