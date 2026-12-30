@@ -1,10 +1,11 @@
-**4of4 Scan 29-Dec-26 23:47 IST | ACTIVE 1 | EXIT 1 | WATCH 1 | ERR 27 | scanned 350**
+**4of4 Scan 30-Dec-26 23:31 IST | ACTIVE 0 | EXIT 1 | WATCH 3 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
-| ACTIVE | BAJAJHCARE | HEALTH CARE | 81.4 | 543.45 | 29-Dec-26 | 4/4 OK |
-| EXIT | FINEORG | CHEMICAL | 67.0 | 7148.50 | 29-Dec-26 | FAIL RSI R1 BB |
-| WATCH | EMAMILTD | FMCG | 64.5 | 432.80 | - | 3/4 NEED RSI +5.5pt |
+| EXIT | BAJAJHCARE | HEALTH CARE | 64.6 | 489.65 | 30-Dec-26 | FAIL RSI R1 BB |
+| WATCH | GROWW | BANK | 69.3 | 253.88 | - | 3/4 NEED RSI +0.7pt |
+| WATCH | NXST | HEALTH CARE | 67.1 | 166.96 | - | 3/4 NEED RSI +2.9pt |
+| WATCH | POWERGRID | ENERGY | 59.6 | 273.70 | - | 3/4 NEED RSI +10.4pt |
 | ERR | AMBAAUTO | AUTO | - | - | - | E1 INVALID SYMBOL |
 | ERR | ANZEN | ENERGY/AI | - | - | - | E1 INVALID SYMBOL |
 | ERR | AVIENCE | HEALTH CARE | - | - | - | E1 INVALID SYMBOL |
