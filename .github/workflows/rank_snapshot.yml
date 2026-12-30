@@ -1,7 +1,5 @@
 name: Rank Snapshot
 on:
-  schedule:
-    - cron: "50 3 * * 1-5"    # 9:20 AM IST, waits until 9:30:05 and saves the gainers/losers ranking
   workflow_dispatch:
 permissions:
   contents: write
