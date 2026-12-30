@@ -475,6 +475,49 @@ def load_open_skip(ids, lv, call):
     for s, why in sorted(OPEN_SKIP.items()):
         print("  OPEN-SKIP", s, why, flush=True)
 
+NIFTY_GATE = True                 # new entries only while the Nifty is calm (last 3 finished 5-min candles span <= NIFTY_CALM)
+NIFTY_CALM = 0.0025               # 0.25% of the Nifty price (about 60 points)
+NIFTY_EVERY = 60                  # seconds between Nifty candle reads
+NIFTY_BODY = {"securityId": "13", "exchangeSegment": "IDX_I", "instrument": "INDEX"}
+_NIFTY = dict(at=0.0, calm=None)
+
+        nifty_refresh()
+        load_open_skip(ids, lv, rpost)
+
+def nifty_refresh():
+    if not NIFTY_GATE or time.time() - _NIFTY["at"] < NIFTY_EVERY:
+        return
+    _NIFTY["at"] = time.time()
+    msg = ""
+    try:
+        today = now().date()
+        d = post("/charts/intraday", dict(NIFTY_BODY, interval="5", oi=False,
+                                          fromDate=f"{today} 09:15:00", toDate=f"{today} 23:59:59"))
+        cut = now().replace(tzinfo=None) - dt.timedelta(seconds=BAR_DELAY)
+        bars = []
+        for t, h, l, c in zip(d.get("timestamp") or [], d.get("high") or [],
+                              d.get("low") or [], d.get("close") or []):
+            start = dt.datetime.fromtimestamp(float(t), IST).replace(tzinfo=None)
+            if start + dt.timedelta(minutes=5) <= cut:             # finished candles only
+                bars.append((float(h), float(l), float(c)))
+        if len(bars) < 3:
+            calm, msg = False, "Nifty: fewer than 3 finished candles, new entries paused"
+        else:
+            last3 = bars[-3:]
+            rng = (max(b[0] for b in last3) - min(b[1] for b in last3)) / bars[-1][2]
+            calm = rng <= NIFTY_CALM
+            msg = (f"Nifty calm ({rng * 100:.2f}% over 15 min): new entries open" if calm else
+                   f"Nifty choppy ({rng * 100:.2f}% over 15 min): new entries paused")
+    except Exception as e:
+        calm, msg = True, f"Nifty gate: could not read Nifty candles, trading as before ({e})"
+    if calm != _NIFTY["calm"]:
+        log(msg)
+    _NIFTY["calm"] = calm
+
+
+def nifty_calm_now():
+    return (not NIFTY_GATE) or bool(_NIFTY["calm"])
+
 def main():
     stop_at = os.getenv("STOP_AT")
     stop_at = dt.time.fromisoformat(stop_at) if stop_at else None
@@ -611,6 +654,10 @@ def main():
                     side = None
             else:
                 arm.pop(s, None)                       # fell back: start again next time
+            if side and not nifty_calm_now():
+                up.discard(s)
+                down.discard(s)
+                side = None
             if side and s in OPEN_SKIP:
                 side = None
             if side and not book.can_try(s):
