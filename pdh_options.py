@@ -481,9 +481,6 @@ NIFTY_EVERY = 60                  # seconds between Nifty candle reads
 NIFTY_BODY = {"securityId": "13", "exchangeSegment": "IDX_I", "instrument": "INDEX"}
 _NIFTY = dict(at=0.0, calm=None)
 
-        nifty_refresh()
-        load_open_skip(ids, lv, rpost)
-
 def nifty_refresh():
     if not NIFTY_GATE or time.time() - _NIFTY["at"] < NIFTY_EVERY:
         return
@@ -619,7 +616,9 @@ def main():
                 
         if TARGET.update(book):
             event = True
-            
+        nifty_refresh()
+        load_open_skip(ids, lv, rpost)
+        book.watch = []
         load_open_skip(ids, lv, rpost)
         book.watch = []
         for s in SYMBOLS:                              # entries    
