@@ -1,172 +1,169 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
-360ONE,CE above PDH (no chase),1295.0,-,-,-,500,1299.8
-ABB,CE above PDH,7665.0,-,-,-,125,7623.5
-ADANIENSOL,CE above PDH,1267.5,-,-,-,675,1255.7
-ADANIGREEN,CE above PDH (no chase),1066.7,-,-,-,600,1072.2
-ADANIPORTS,CE above PDH (no chase),1831.2,-,-,-,475,1848.2
-ADANIPOWER,CE above PDH,188.8,-,-,-,3550,188.16
-ALKEM,PE below PDL,5265.5,-,-,-,125,5293.0
-AMBER,PE below PDL (no chase),6285.0,-,-,-,100,6242.5
-AMBUJACEM,CE above PDH,333.45,-,-,-,1350,333.4
-ANGELONE,CE above PDH,388.9,-,-,-,2500,388.9
-APARINDS,PE below PDL (no chase),14680.0,-,-,-,50,14656.0
-APLAPOLLO,CE above PDH,1598.0,-,-,-,350,1582.4
-APLAPOLLO,PE below PDL,1578.2,-,-,-,350,1582.4
-APOLLOHOSP,CE above PDH,9577.0,-,-,-,75,9533.5
-ASTRAL,CE above PDH (no chase),1132.3,-,-,-,425,1141.7
-ATHERENERG,PE below PDL (no chase),2150.9,-,-,-,375,2137.2
-AUROPHARMA,CE above PDH,1955.3,-,-,-,550,1938.0
-AUROPHARMA,PE below PDL,1925.9,-,-,-,550,1938.0
-AXISBANK,CE above PDH,1410.5,-,-,-,625,1404.5
-BAJAJ-AUTO,CE above PDH,10561.0,-,-,-,75,10530.0
-BANKBARODA,CE above PDH,294.1,-,-,-,2925,291.2
-BANKINDIA,CE above PDH (no chase),160.0,-,-,-,5200,160.54
-BDL,PE below PDL,1070.0,-,-,-,425,1079.1
-BHARATFORG,CE above PDH,1870.0,-,-,-,500,1851.5
-BHARTIARTL,CE above PDH (no chase),1954.0,-,-,-,475,1969.2
-BHEL,PE below PDL,447.65,-,-,-,1250,450.45
-BIOCON,CE above PDH (no chase),433.75,-,-,-,2500,434.35
-BLUESTARCO,PE below PDL,1622.6,-,-,-,350,1628.6
-BRITANNIA,CE above PDH (no chase),4716.6,-,-,-,125,4724.5
-BSE,PE below PDL,4172.1,-,-,-,200,4202.0
-CDSL,CE above PDH (no chase),1345.8,-,-,-,475,1348.5
-CGPOWER,CE above PDH,785.4,-,-,-,850,778.65
-CHOLAFIN,CE above PDH,1764.6,-,-,-,300,1759.0
-CIPLA,PE below PDL,1506.5,-,-,-,425,1518.5
-COALINDIA,CE above PDH (no chase),383.65,-,-,-,1350,386.85
-COCHINSHIP,PE below PDL,1044.4,-,-,-,400,1054.0
-COFORGE,CE above PDH (no chase),2248.0,-,-,-,475,2250.1
-COLPAL,CE above PDH (no chase),1603.0,-,-,-,275,1607.3
-CONCOR,CE above PDH (no chase),396.9,-,-,-,1250,400.0
+360ONE,CE above PDH (no chase),1295.0,-,-,-,500,1300.9
+ABB,CE above PDH,7665.0,-,-,-,125,7628.5
+ACUTAAS,CE above PDH,4542.0,-,-,-,150,4496.6
+ADANIENSOL,CE above PDH,1267.5,-,-,-,675,1257.3
+ADANIGREEN,CE above PDH (no chase),1066.7,-,-,-,600,1073.4
+ADANIPORTS,CE above PDH (no chase),1831.2,-,-,-,475,1849.5
+ADANIPOWER,CE above PDH,188.8,-,-,-,3550,188.25
+ALKEM,PE below PDL,5265.5,-,-,-,125,5291.0
+AMBER,PE below PDL (no chase),6285.0,-,-,-,100,6246.0
+AMBUJACEM,CE above PDH (no chase),333.45,-,-,-,1350,334.15
+ANGELONE,CE above PDH (no chase),388.9,-,-,-,2500,389.1
+APARINDS,PE below PDL (no chase),14680.0,-,-,-,50,14652.0
+APLAPOLLO,CE above PDH,1598.0,-,-,-,350,1582.5
+APLAPOLLO,PE below PDL,1578.2,-,-,-,350,1582.5
+APOLLOHOSP,CE above PDH,9577.0,-,-,-,75,9543.0
+ASTRAL,CE above PDH (no chase),1132.3,-,-,-,425,1142.2
+ATHERENERG,PE below PDL (no chase),2150.9,-,-,-,375,2139.9
+AUROPHARMA,CE above PDH,1955.3,-,-,-,550,1939.4
+AUROPHARMA,PE below PDL,1925.9,-,-,-,550,1939.4
+AXISBANK,CE above PDH,1410.5,-,-,-,625,1405.9
+BAJAJ-AUTO,CE above PDH,10561.0,-,-,-,75,10549.0
+BANKBARODA,CE above PDH,294.1,-,-,-,2925,291.4
+BANKINDIA,CE above PDH (no chase),160.0,-,-,-,5200,160.6
+BDL,PE below PDL,1070.0,-,-,-,425,1079.8
+BHARATFORG,CE above PDH,1870.0,-,-,-,500,1853.8
+BHARTIARTL,CE above PDH (no chase),1954.0,-,-,-,475,1969.8
+BHEL,PE below PDL,447.65,-,-,-,1250,450.8
+BIOCON,CE above PDH (no chase),433.75,-,-,-,2500,434.8
+BLUESTARCO,PE below PDL,1622.6,-,-,-,350,1629.4
+BRITANNIA,CE above PDH (no chase),4716.6,-,-,-,125,4724.0
+BSE,PE below PDL,4172.1,-,-,-,200,4207.1
+CDSL,CE above PDH (no chase),1345.8,-,-,-,475,1350.4
+CGPOWER,CE above PDH,785.4,-,-,-,850,778.9
+CHOLAFIN,CE above PDH,1764.6,-,-,-,300,1760.8
+CIPLA,PE below PDL,1506.5,-,-,-,425,1519.4
+COALINDIA,CE above PDH (no chase),383.65,-,-,-,1350,386.8
+COCHINSHIP,CE above PDH,1064.7,-,-,-,400,1054.7
+COCHINSHIP,PE below PDL,1044.4,-,-,-,400,1054.7
+COFORGE,CE above PDH (no chase),2248.0,-,-,-,475,2251.7
+COLPAL,CE above PDH (no chase),1603.0,-,-,-,275,1607.0
+CONCOR,CE above PDH (no chase),396.9,-,-,-,1250,400.25
 DABUR,PE below PDL,374.0,-,-,-,1375,376.55
-DELHIVERY,CE above PDH (no chase),459.9,-,-,-,2075,463.95
-DIVISLAB,CE above PDH,13280.0,-,-,-,100,13187.0
-DLF,CE above PDH,785.0,-,-,-,950,784.15
-DRREDDY,CE above PDH,1364.7,-,-,-,625,1356.3
-DRREDDY,PE below PDL,1349.0,-,-,-,625,1356.3
-EICHERMOT,CE above PDH,8510.0,-,-,-,100,8498.0
-ETERNAL,CE above PDH,413.8,-,-,-,2425,412.7
-FEDERALBNK,PE below PDL,334.3,-,-,-,2500,337.45
-FORCEMOT,PE below PDL,26525.0,-,-,-,30,26700.0
-GLENMARK,CE above PDH,3338.0,-,-,-,375,3314.5
-GODFRYPHLP,CE above PDH,1616.0,-,-,-,275,1609.7
-GODREJCP,CE above PDH,846.2,-,-,-,600,844.95
-GRASIM,CE above PDH (no chase),3127.0,-,-,-,250,3151.8
-HBLENGINE,CE above PDH (no chase),742.4,-,-,-,700,744.95
-HCLTECH,CE above PDH (no chase),1410.2,-,-,-,400,1418.3
-HDFCAMC,CE above PDH (no chase),2671.5,-,-,-,300,2679.3
-HDFCBANK,PE below PDL,845.2,-,-,-,750,851.05
-HDFCLIFE,CE above PDH,592.75,-,-,-,1100,592.25
-HINDALCO,PE below PDL,900.0,-,-,-,700,901.2
-HINDUNILVR,CE above PDH (no chase),2152.9,-,-,-,300,2160.7
-HINDZINC,PE below PDL,522.45,-,-,-,1225,523.8
-HYUNDAI,CE above PDH,1838.3,-,-,-,275,1830.1
-ICICIBANK,CE above PDH,1658.8,-,-,-,700,1649.4
-ICICIBANK,PE below PDL,1637.2,-,-,-,700,1649.4
-ICICIGI,CE above PDH (no chase),1705.0,-,-,-,350,1706.6
+DELHIVERY,CE above PDH (no chase),459.9,-,-,-,2075,464.0
+DIVISLAB,CE above PDH,13280.0,-,-,-,100,13188.0
+DLF,CE above PDH,785.0,-,-,-,950,784.9
+DRREDDY,CE above PDH,1364.7,-,-,-,625,1357.5
+DRREDDY,PE below PDL,1349.0,-,-,-,625,1357.5
+EICHERMOT,CE above PDH,8510.0,-,-,-,100,8511.0
+ETERNAL,CE above PDH,413.8,-,-,-,2425,413.45
+FORCEMOT,PE below PDL,26525.0,-,-,-,30,26705.0
+GLENMARK,CE above PDH,3338.0,-,-,-,375,3316.9
+GODFRYPHLP,CE above PDH,1616.0,-,-,-,275,1606.1
+GODREJCP,CE above PDH,846.2,-,-,-,600,844.9
+GRASIM,CE above PDH (no chase),3127.0,-,-,-,250,3153.8
+HBLENGINE,CE above PDH (no chase),742.4,-,-,-,700,744.5
+HCLTECH,CE above PDH (no chase),1410.2,-,-,-,400,1419.9
+HDFCAMC,CE above PDH (no chase),2671.5,-,-,-,300,2682.1
+HDFCBANK,PE below PDL,845.2,-,-,-,750,851.4
+HDFCLIFE,CE above PDH,592.75,-,-,-,1100,592.3
+HINDALCO,PE below PDL,900.0,-,-,-,700,901.7
+HINDUNILVR,CE above PDH (no chase),2152.9,-,-,-,300,2161.5
+HINDZINC,PE below PDL,522.45,-,-,-,1225,524.1
+HYUNDAI,CE above PDH,1838.3,-,-,-,275,1834.2
+ICICIBANK,CE above PDH,1658.8,-,-,-,700,1651.0
+ICICIBANK,PE below PDL,1637.2,-,-,-,700,1651.0
+ICICIGI,CE above PDH (no chase),1705.0,-,-,-,350,1707.9
 ICICILIFE,CE above PDH,452.25,-,-,-,1100,448.35
 IDEA,PE below PDL,10.47,-,-,-,36125,10.52
-IDFCFIRSTB,CE above PDH,81.0,-,-,-,9275,80.35
-INDHOTEL,CE above PDH (no chase),914.25,-,-,-,1000,916.75
-INDIGO,CE above PDH (no chase),5380.0,-,-,-,150,5417.5
-INFY,CE above PDH (no chase),1092.5,-,-,-,500,1094.7
-IOC,CE above PDH,147.58,-,-,-,4875,146.84
-IOC,PE below PDL,146.45,-,-,-,4875,146.84
-ITC,CE above PDH (no chase),298.9,-,-,-,1975,300.7
-JIOFIN,CE above PDH,203.95,-,-,-,2350,203.35
-JSWENERGY,CE above PDH (no chase),483.8,-,-,-,1075,488.3
-JSWSTEEL,CE above PDH (no chase),1320.0,-,-,-,675,1323.2
-JUBLFOOD,CE above PDH (no chase),411.15,-,-,-,1250,411.3
-KALYANKJIL,CE above PDH,727.45,-,-,-,1350,726.75
-KARURVYSYA,PE below PDL,308.4,-,-,-,1550,309.65
-KEI,CE above PDH,3550.0,-,-,-,175,3547.8
-KFINTECH,CE above PDH (no chase),991.5,-,-,-,575,997.05
-KOTAKBANK,CE above PDH (no chase),520.6,-,-,-,2000,522.65
-KPITTECH,CE above PDH (no chase),545.3,-,-,-,975,548.8
-LENSKART,CE above PDH (no chase),722.9,-,-,-,725,723.3
-LICHSGFIN,CE above PDH (no chase),563.45,-,-,-,1000,565.9
-LICI,CE above PDH (no chase),403.6,-,-,-,1400,403.85
-LLOYDSME,CE above PDH (no chase),1570.5,-,-,-,350,1577.1
-LODHA,CE above PDH,1204.1,-,-,-,625,1199.6
-LT,CE above PDH (no chase),4228.0,-,-,-,175,4233.1
-LTM,CE above PDH,4130.0,-,-,-,150,4130.0
-LUPIN,CE above PDH,2122.8,-,-,-,425,2115.3
-LUPIN,PE below PDL,2101.0,-,-,-,425,2115.3
-M&M,CE above PDH (no chase),3482.5,-,-,-,200,3500.0
-MANKIND,PE below PDL,2810.0,-,-,-,250,2821.0
-MARICO,CE above PDH,956.0,-,-,-,1200,951.1
-MARUTI,CE above PDH,13263.0,-,-,-,50,13226.0
-MAZDOCK,CE above PDH,1866.9,-,-,-,225,1862.9
-MCX,PE below PDL,3801.3,-,-,-,225,3836.7
-MFSL,CE above PDH,1436.7,-,-,-,400,1431.0
-MOTHERSON,PE below PDL,165.34,-,-,-,6150,166.99
-MPHASIS,CE above PDH,2283.0,-,-,-,275,2282.7
-MUTHOOTFIN,PE below PDL,2442.2,-,-,-,275,2464.0
-NAM-INDIA,CE above PDH (no chase),974.8,-,-,-,625,984.35
-NATIONALUM,PE below PDL (no chase),288.3,-,-,-,1875,286.25
-NAVINFLUOR,PE below PDL (no chase),11620.0,-,-,-,75,11580.0
-NBCC,CE above PDH,71.4,-,-,-,6500,70.9
-NBCC,PE below PDL,70.21,-,-,-,6500,70.9
-NESTLEIND,CE above PDH (no chase),1293.9,-,-,-,500,1297.9
-NHPC,CE above PDH (no chase),77.19,-,-,-,6950,77.27
-NTPC,CE above PDH (no chase),317.95,-,-,-,1600,319.6
-NYKAA,CE above PDH,379.45,-,-,-,1575,377.2
-OBEROIRLTY,PE below PDL,1695.2,-,-,-,350,1709.7
-OFSS,CE above PDH,9177.0,-,-,-,50,9172.0
-OIL,CE above PDH,425.0,-,-,-,1400,424.1
-ONGC,CE above PDH,216.45,-,-,-,2250,216.19
-ONGC,PE below PDL,214.07,-,-,-,2250,216.19
-PAGEIND,CE above PDH,29570.0,-,-,-,20,29375.0
-PERSISTENT,CE above PDH (no chase),6135.0,-,-,-,125,6170.0
+IDFCFIRSTB,CE above PDH,81.0,-,-,-,9275,80.46
+INDHOTEL,CE above PDH (no chase),914.25,-,-,-,1000,918.5
+INDIGO,CE above PDH (no chase),5380.0,-,-,-,150,5424.5
+INDUSINDBK,CE above PDH,1012.2,-,-,-,700,1002.2
+INFY,CE above PDH (no chase),1092.5,-,-,-,500,1096.0
+IOC,CE above PDH,147.58,-,-,-,4875,146.88
+IOC,PE below PDL,146.45,-,-,-,4875,146.88
+ITC,CE above PDH (no chase),298.9,-,-,-,1975,300.85
+JIOFIN,CE above PDH,203.95,-,-,-,2350,203.38
+JSWSTEEL,CE above PDH (no chase),1320.0,-,-,-,675,1323.6
+JUBLFOOD,CE above PDH (no chase),411.15,-,-,-,1250,411.7
+KALYANKJIL,CE above PDH,727.45,-,-,-,1350,727.65
+KARURVYSYA,PE below PDL,308.4,-,-,-,1550,309.45
+KEI,CE above PDH,3550.0,-,-,-,175,3551.1
+KFINTECH,CE above PDH (no chase),991.5,-,-,-,575,999.7
+KOTAKBANK,CE above PDH (no chase),520.6,-,-,-,2000,523.4
+KPITTECH,CE above PDH (no chase),545.3,-,-,-,975,549.1
+LENSKART,CE above PDH (no chase),722.9,-,-,-,725,723.35
+LICHSGFIN,CE above PDH (no chase),563.45,-,-,-,1000,565.25
+LICI,CE above PDH (no chase),403.6,-,-,-,1400,404.1
+LLOYDSME,CE above PDH (no chase),1570.5,-,-,-,350,1578.3
+LODHA,CE above PDH,1204.1,-,-,-,625,1201.2
+LT,CE above PDH (no chase),4228.0,-,-,-,175,4237.0
+LTM,CE above PDH (no chase),4130.0,-,-,-,150,4134.8
+LUPIN,CE above PDH,2122.8,-,-,-,425,2116.3
+LUPIN,PE below PDL,2101.0,-,-,-,425,2116.3
+M&M,CE above PDH (no chase),3482.5,-,-,-,200,3508.5
+MANKIND,PE below PDL,2810.0,-,-,-,250,2822.0
+MARICO,CE above PDH,956.0,-,-,-,1200,951.4
+MARUTI,CE above PDH,13263.0,-,-,-,50,13261.0
+MAZDOCK,CE above PDH,1866.9,-,-,-,225,1864.0
+MCX,PE below PDL,3801.3,-,-,-,225,3838.1
+MFSL,CE above PDH,1436.7,-,-,-,400,1431.3
+MPHASIS,CE above PDH (no chase),2283.0,-,-,-,275,2284.2
+MUTHOOTFIN,PE below PDL,2442.2,-,-,-,275,2464.2
+NATIONALUM,PE below PDL (no chase),288.3,-,-,-,1875,286.1
+NAVINFLUOR,PE below PDL (no chase),11620.0,-,-,-,75,11586.0
+NBCC,CE above PDH,71.4,-,-,-,6500,70.93
+NESTLEIND,CE above PDH (no chase),1293.9,-,-,-,500,1298.3
+NHPC,CE above PDH (no chase),77.19,-,-,-,6950,77.3
+NTPC,CE above PDH (no chase),317.95,-,-,-,1600,319.65
+NYKAA,CE above PDH,379.45,-,-,-,1575,378.0
+OBEROIRLTY,PE below PDL,1695.2,-,-,-,350,1711.8
+OFSS,CE above PDH (no chase),9177.0,-,-,-,50,9185.0
+OIL,CE above PDH,425.0,-,-,-,1400,424.15
+ONGC,CE above PDH,216.45,-,-,-,2250,216.13
+ONGC,PE below PDL,214.07,-,-,-,2250,216.13
+PAGEIND,CE above PDH,29570.0,-,-,-,20,29380.0
+PERSISTENT,CE above PDH (no chase),6135.0,-,-,-,125,6184.5
 PFC,CE above PDH (no chase),309.65,-,-,-,1525,310.5
-PGEL,PE below PDL (no chase),540.0,-,-,-,950,539.2
-PHOENIXLTD,CE above PDH,2362.9,-,-,-,350,2362.9
-PIDILITIND,CE above PDH (no chase),1599.7,-,-,-,500,1612.6
-PIIND,PE below PDL,1270.0,-,-,-,225,1277.7
+PGEL,PE below PDL (no chase),540.0,-,-,-,950,539.3
+PHOENIXLTD,CE above PDH,2362.9,-,-,-,350,2365.4
+PIDILITIND,CE above PDH (no chase),1599.7,-,-,-,500,1613.1
+PIIND,PE below PDL,1270.0,-,-,-,225,1276.7
 PNB,CE above PDH,143.67,-,-,-,8000,142.35
-POLICYBZR,CE above PDH (no chase),1264.9,-,-,-,350,1265.8
-POLYCAB,PE below PDL,7057.5,-,-,-,75,7077.0
+POLICYBZR,CE above PDH (no chase),1264.9,-,-,-,350,1266.2
+POLYCAB,PE below PDL,7057.5,-,-,-,75,7079.5
 POWERGRID,CE above PDH (no chase),268.75,-,-,-,1900,270.85
-POWERINDIA,PE below PDL,30440.0,-,-,-,25,30710.0
-PREMIERENE,PE below PDL,697.55,-,-,-,650,700.9
-RBLBANK,CE above PDH,415.7,-,-,-,1275,411.6
-RBLBANK,PE below PDL,409.5,-,-,-,1275,411.6
+POWERINDIA,PE below PDL,30440.0,-,-,-,25,30715.0
+PREMIERENE,PE below PDL,697.55,-,-,-,650,700.7
+RBLBANK,CE above PDH,415.7,-,-,-,1275,411.7
+RBLBANK,PE below PDL,409.5,-,-,-,1275,411.7
 RECLTD,CE above PDH,281.95,-,-,-,1675,281.55
 RVNL,PE below PDL,179.1,-,-,-,2525,179.72
-SAGILITY,CE above PDH,40.74,-,-,-,12000,40.42
-SBILIFE,CE above PDH,1744.3,-,-,-,375,1741.8
-SBIN,PE below PDL,1078.0,-,-,-,750,1088.3
+SAGILITY,CE above PDH,40.74,-,-,-,12000,40.44
+SBILIFE,CE above PDH,1744.3,-,-,-,375,1743.6
 SHREECEM,CE above PDH (no chase),22360.0,-,-,-,25,22480.0
-SHRIRAMFIN,PE below PDL,846.9,-,-,-,825,852.95
-SIEMENS,CE above PDH,3800.0,-,-,-,175,3784.8
-SIEMENS,PE below PDL,3751.9,-,-,-,175,3784.8
-SOLARINDS,CE above PDH,19880.0,-,-,-,25,19835.0
-SONACOMS,CE above PDH,1016.45,-,-,-,1225,1011.8
-SRF,CE above PDH (no chase),2463.7,-,-,-,200,2480.5
-SUNPHARMA,CE above PDH,2177.0,-,-,-,350,2158.0
-SUNPHARMA,PE below PDL,2149.1,-,-,-,350,2158.0
+SHRIRAMFIN,PE below PDL,846.9,-,-,-,825,853.5
+SIEMENS,CE above PDH,3800.0,-,-,-,175,3787.5
+SIEMENS,PE below PDL,3751.9,-,-,-,175,3787.5
+SOLARINDS,CE above PDH,19880.0,-,-,-,25,19810.0
+SONACOMS,CE above PDH,1016.45,-,-,-,1225,1014.15
+SRF,CE above PDH (no chase),2463.7,-,-,-,200,2480.7
+SUNPHARMA,CE above PDH,2177.0,-,-,-,350,2160.2
+SUNPHARMA,PE below PDL,2149.1,-,-,-,350,2160.2
 SUZLON,PE below PDL,31.44,-,-,-,12700,31.64
-TATACONSUM,CE above PDH,1105.0,-,-,-,550,1104.6
-TATAELXSI,CE above PDH,3737.9,-,-,-,175,3728.0
-TATAPOWER,CE above PDH (no chase),317.4,-,-,-,1450,320.35
-TATASTEEL,CE above PDH (no chase),159.06,-,-,-,2750,159.16
-TCS,CE above PDH (no chase),2496.0,-,-,-,250,2501.0
-TECHM,CE above PDH (no chase),905.95,-,-,-,1200,914.0
-TIINDIA,CE above PDH,2025.5,-,-,-,200,2013.4
-TIINDIA,PE below PDL,1999.0,-,-,-,200,2013.4
-TITAN,CE above PDH (no chase),4785.0,-,-,-,175,4814.4
-TMPV,CE above PDH,250.65,-,-,-,1750,248.5
-TORNTPHARM,PE below PDL,5075.0,-,-,-,125,5115.0
-TVSMOTOR,CE above PDH,4357.7,-,-,-,175,4324.6
-ULTRACEMCO,CE above PDH (no chase),11797.0,-,-,-,50,11854.0
-UNIONBANK,CE above PDH,198.11,-,-,-,4425,197.48
+TATACONSUM,CE above PDH (no chase),1105.0,-,-,-,550,1105.1
+TATAELXSI,CE above PDH,3737.9,-,-,-,175,3729.8
+TATAPOWER,CE above PDH (no chase),317.4,-,-,-,1450,320.5
+TATASTEEL,CE above PDH (no chase),159.06,-,-,-,2750,159.17
+TCS,CE above PDH (no chase),2496.0,-,-,-,250,2503.0
+TECHM,CE above PDH (no chase),905.95,-,-,-,1200,915.0
+TIINDIA,CE above PDH,2025.5,-,-,-,200,2014.8
+TIINDIA,PE below PDL,1999.0,-,-,-,200,2014.8
+TITAN,CE above PDH (no chase),4785.0,-,-,-,175,4817.6
+TMPV,CE above PDH,250.65,-,-,-,1750,248.65
+TORNTPHARM,PE below PDL,5075.0,-,-,-,125,5114.0
+TVSMOTOR,CE above PDH,4357.7,-,-,-,175,4331.0
+ULTRACEMCO,CE above PDH (no chase),11797.0,-,-,-,50,11864.0
+UNIONBANK,CE above PDH,198.11,-,-,-,4425,197.6
 UNITDSPR,CE above PDH,1330.6,-,-,-,400,1326.0
-UPL,PE below PDL (no chase),477.7,-,-,-,1355,477.2
-VBL,PE below PDL,414.05,-,-,-,1275,417.0
-VEDL,CE above PDH,225.32,-,-,-,1975,224.2
-VMM,CE above PDH,85.8,-,-,-,4850,85.63
-VOLTAS,CE above PDH,1147.6,-,-,-,475,1141.0
-VOLTAS,PE below PDL,1133.3,-,-,-,475,1141.0
-WAAREEENER,PE below PDL,1905.0,-,-,-,225,1909.5
-WIPRO,CE above PDH (no chase),183.3,-,-,-,3000,184.2
-ZYDUSLIFE,CE above PDH,1311.4,-,-,-,450,1310.2
+UPL,PE below PDL (no chase),477.7,-,-,-,1355,477.3
+VBL,PE below PDL,414.05,-,-,-,1275,417.2
+VEDL,CE above PDH,225.32,-,-,-,1975,224.05
+VMM,CE above PDH,85.8,-,-,-,4850,85.75
+VOLTAS,CE above PDH,1147.6,-,-,-,475,1142.0
+VOLTAS,PE below PDL,1133.3,-,-,-,475,1142.0
+WAAREEENER,PE below PDL,1905.0,-,-,-,225,1910.0
+WIPRO,CE above PDH (no chase),183.3,-,-,-,3000,184.36
+ZYDUSLIFE,CE above PDH (no chase),1311.4,-,-,-,450,1311.9
