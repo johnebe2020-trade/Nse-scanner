@@ -1,2 +1,1 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,t3,t4,days,ltp,best,worst,best_time
-9,CRUDEOIL,CRUDEOIL 15JAN 7200 PE,588846,ST RED,2026-12-30,19:21:15,228.58,100,218.58,238.58,248.58,258.58,278.58,0,220.0,228.7,219.6,19:21:30
