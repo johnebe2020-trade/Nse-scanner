@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+301,TCS,TCS 2480 CE,151383,PDH BREAK,2026-12-30,09:21:01,94.95,250,92.35,98.95,100.95,0,94.3,94.3,94.3,09:21:01
