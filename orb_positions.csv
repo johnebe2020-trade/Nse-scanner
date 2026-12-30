@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+81,DMART,DMART 3500 CE,88715,ORB BREAKOUT,2026-12-30,13:44:36,105.31,150,101.98,108.64,111.98,0,105.0,105.0,105.0,13:44:36
