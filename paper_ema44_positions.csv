@@ -1,2 +1,2 @@
 id,symbol,setup,flags,signal_date,entry_date,entry_time,fill,qty,sl,t1p,t2,days,last_price,open_pnl,sec_id,target
-1,DRREDDY,EMA44 BREAK,resistance 1452.30 SL 1302.00 risk 4.2% RR 1.7,2026-12-28,2026-12-29,09:15,1357.48,14,1302.0,1452.3,1452.3,1,1358.0,7.28,,1452.3
+1,DRREDDY,EMA44 BREAK,resistance 1452.30 SL 1302.00 risk 4.2% RR 1.7,2026-12-28,2026-12-29,09:15,1357.48,14,1302.0,1452.3,1452.3,2,1324.9,-456.12,,1452.3
