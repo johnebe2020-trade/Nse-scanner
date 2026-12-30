@@ -619,8 +619,6 @@ def main():
         nifty_refresh()
         load_open_skip(ids, lv, rpost)
         book.watch = []
-        load_open_skip(ids, lv, rpost)
-        book.watch = []
         for s in SYMBOLS:                              # entries    
             spot = px.get(ids[s])
             if not spot or book.traded_today(s) or t >= LAST_ENTRY or t < ENTRY_FROM or TARGET.halted:
