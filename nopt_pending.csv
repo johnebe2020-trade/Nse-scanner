@@ -1,3 +1,3 @@
 symbol,setup,entry,sl,t1,t2,qty,ltp
-NIFTY CE above range high,RANGE+ST+HMA,25144.65,-,-,-,130,25186.75
-NIFTY PE below range low,RANGE+ST+HMA,25045.1,-,-,-,130,25186.75
+NIFTY CE above range high,RANGE+ST+HMA,25144.65,-,-,-,130,25189.95
+NIFTY PE below range low,RANGE+ST+HMA,25045.1,-,-,-,130,25189.95
