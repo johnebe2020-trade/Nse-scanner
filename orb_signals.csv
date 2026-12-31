@@ -2296,3 +2296,8 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2026-12-31,13:35,COLPAL,CE,1590.0,1591.4,1589.6,1590.0,553,1589.9,1576.7,0.0,0.22,0.18,0.01,REJECT,"wrong colour, body 0.00 < 0.6, close position 0.22 < 0.75, volume 0.18x < 1.2x"
 2026-12-31,13:35,COALINDIA,CE,383.05,383.5,383.0,383.3,17923,383.15,381.25,0.5,0.6,0.17,0.04,REJECT,"body 0.50 < 0.6, close position 0.60 < 0.75, volume 0.17x < 1.2x"
 2026-12-31,13:35,SONACOMS,CE,1018.4,1019.3,1016.9,1018.65,34835,1018.5,1005.0,0.1,0.73,1.07,0.01,REJECT,"body 0.10 < 0.6, close position 0.73 < 0.75, volume 1.07x < 1.2x"
+2026-12-31,13:40,BHARTIARTL,CE,1944.4,1950.8,1944.4,1950.6,53176,1948.0,1940.8,0.97,0.97,3.01,0.13,REJECT,already traded today
+2026-12-31,13:40,SRF,PE,2452.3,2453.9,2451.3,2452.4,212,2472.4,2452.8,0.04,0.58,0.15,0.02,REJECT,"wrong colour, body 0.04 < 0.6, close position 0.58 < 0.75, volume 0.15x < 1.2x"
+2026-12-31,13:40,NAUKRI,CE,1135.5,1137.1,1135.3,1137.1,19161,1136.4,1128.0,0.89,1.0,7.78,0.06,REJECT,already traded today
+2026-12-31,13:40,PRESTIGE,PE,1633.0,1635.1,1631.6,1632.2,904,1648.9,1634.8,0.23,0.83,0.09,0.16,REJECT,"body 0.23 < 0.6, volume 0.09x < 1.2x"
+2026-12-31,13:40,NATIONALUM,PE,283.9,284.15,283.65,283.8,30058,287.55,283.9,0.2,0.7,0.04,0.04,REJECT,"body 0.20 < 0.6, close position 0.70 < 0.75, volume 0.04x < 1.2x"
