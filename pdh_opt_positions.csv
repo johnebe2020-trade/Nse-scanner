@@ -1,2 +1,3 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 474,NESTLEIND,NESTLEIND 1290 PE,130405,PDL BREAK,2026-12-31,09:45:46,30.5,500,29.2,32.5,33.5,0,29.9,29.9,29.9,09:45:46
+475,LT,LT 4200 PE,110064,PDL BREAK,2026-12-31,09:46:13,90.85,175,87.14,96.56,99.42,0,89.25,89.25,89.25,09:46:13
