@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
+34,BANDHANBNK,BANDHANBNK 145 PE,75214,CPR V2 R4 DOWN,2026-12-31,09:37:01,5.71,3600,145.68,0,137.4,0,5.69,5.69,5.69,09:37:01,PE,144.42,145.68,137.4,1.38,4,0
