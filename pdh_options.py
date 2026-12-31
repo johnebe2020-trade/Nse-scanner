@@ -451,6 +451,10 @@ class Book:
 OPEN_GATE = True                  # skip a stock for the day if its OPEN is already beyond PDH/PDL (gap trap)
 OPEN_SKIP = {}
 _OPEN_DONE = [False]
+FIRST_BREAK = True                # enter only on the FIRST break of the day's PDH/PDL (a re-break after a failed one is a retest)
+TOUCH_UP = set()                  # stocks that already traded above PDH today
+TOUCH_DN = set()                  # stocks that already traded below PDL today
+_FB_LOGGED = set()
 
 
 def load_open_skip(ids, lv, call):
@@ -463,6 +467,12 @@ def load_open_skip(ids, lv, call):
     except Exception as e:
         print("open gate: could not read day open, will retry:", e, flush=True)
         return
+    try:
+        dayrng = {int(k): (float((v.get("ohlc") or {}).get("high", 0) or 0),
+                           float((v.get("ohlc") or {}).get("low", 0) or 0))
+                  for seg in data.values() for k, v in seg.items()}
+    except Exception:
+        dayrng = {}
     _OPEN_DONE[0] = True
     for s in SYMBOLS:
         op = opens.get(ids[s], 0)
@@ -471,6 +481,11 @@ def load_open_skip(ids, lv, call):
             OPEN_SKIP[s] = f"opened {op} above PDH {high}"
         elif 0 < op < low:
             OPEN_SKIP[s] = f"opened {op} below PDL {low}"
+        hi_d, lo_d = dayrng.get(ids[s], (0.0, 0.0))
+        if hi_d > high:
+            TOUCH_UP.add(s)
+        if 0 < lo_d < low:
+            TOUCH_DN.add(s)
     log(f"Open gate: {len(OPEN_SKIP)} stocks skipped today (opened beyond PDH/PDL)")
     for s, why in sorted(OPEN_SKIP.items()):
         print("  OPEN-SKIP", s, why, flush=True)
