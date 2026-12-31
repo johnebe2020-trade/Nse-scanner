@@ -58,3 +58,5 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-31,09:45:56,ULTRACEMCO,PE,9,-3.28,0.95,1,FIRST,11571.0,11613.0,11558.0,11559.0,+0.16% above avg,REJECT,Nifty not with the trade (+0.16% above avg)
 2026-12-31,09:53:10,BHEL,CE,8,2.77,3.58,1,RECROSS,439.45,437.05,440.7,441.15,+0.07% below avg,REJECT,Nifty not with the trade (+0.07% below avg)
 2026-12-31,09:53:10,HAVELLS,CE,9,2.54,0.55,1,RECROSS,1047.8,1039.6,1049.9,1051.5,+0.07% below avg,REJECT,Nifty not with the trade (+0.07% below avg)
+2026-12-31,09:53:27,VEDL,CE,4,4.76,0.73,1,RECROSS,227.89,226.12,228.32,229.01,+0.07% below avg,REJECT,Nifty not with the trade (+0.07% below avg)
+2026-12-31,09:55:55,POLYCAB,CE,1,9.74,1.74,1,RECROSS,7415.0,7347.0,7443.0,7436.5,+0.06% below avg,REJECT,Nifty not with the trade (+0.06% below avg)
