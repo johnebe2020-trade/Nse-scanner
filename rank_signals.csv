@@ -52,3 +52,7 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-31,09:41:05,NATIONALUM,CE,3,6.02,0.57,,FIRST,288.0,285.9,288.25,288.15,+0.02% below avg,REJECT,Nifty not with the trade (+0.02% below avg)
 2026-12-31,09:41:05,PATANJALI,CE,6,3.37,0.56,,FIRST,237.25,235.15,237.65,237.65,+0.02% below avg,REJECT,Nifty not with the trade (+0.02% below avg)
 2026-12-31,09:41:05,NAVINFLUOR,PE,10,-3.05,0.53,,FIRST,11290.0,11440.0,11234.0,11239.0,+0.02% below avg,REJECT,Nifty not with the trade (+0.02% below avg)
+2026-12-31,09:45:49,KEI,CE,2,6.44,0.97,1,FIRST,3707.9,3660.2,3725.2,3719.9,+0.16% above avg,REJECT,"stop 1.60% away, too wide"
+2026-12-31,09:45:52,HINDALCO,CE,5,4.47,0.39,1,FIRST,917.1,913.2,917.6,917.9,+0.16% above avg,TAKEN,A: taken; B: taken; C: taken
+2026-12-31,09:45:56,SAIL,CE,7,3.34,1.0,1,FIRST,145.46,144.7,145.67,145.69,+0.16% above avg,REJECT,no fresh option price
+2026-12-31,09:45:56,ULTRACEMCO,PE,9,-3.28,0.95,1,FIRST,11571.0,11613.0,11558.0,11559.0,+0.16% above avg,REJECT,Nifty not with the trade (+0.16% above avg)
