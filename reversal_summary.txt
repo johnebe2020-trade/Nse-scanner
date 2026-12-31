@@ -1,0 +1,123 @@
+REVERSAL STUDY  PDH Options V1  3064 trades since 2026-12-01  (T1 = Rs 1000 gain on the lot)
+
+PART 1  HOW THE TRADES ENDED
+                                            n       net    avg    SL%    T1%
+  STOP LOSS                              1501  -1607354  -1071    100      0
+  TRAIL STOP                              562     91280    162      0     44
+  T2 TARGET                               941   1528336   1624      0     98
+  3:15 EXIT                                56      1363     24      0      5
+  ALL                                    3064      8433      3     49     38
+
+STOP LOSS trades by the best gain the option showed before the stop (1501 trades)
+                                            n       net    avg    SL%    T1%
+  never worked (under Rs 250)            1027  -1118994  -1090    100      0
+  Rs 250-500                              255   -242521   -951    100      0
+  Rs 500-1000 (almost T1)                 219   -245840  -1123    100      0
+  reached T1 then stopped                   0         0      0      0      0
+
+Trades that reached T1 at all: 1176 of 3064; how they ended
+                                            n       net    avg    SL%    T1%
+  T2 TARGET                               926   1516289   1637      0    100
+  TRAIL STOP                              245     54826    224      0    100
+  STOP LOSS                                 0         0      0      0      0
+  3:15 EXIT                                 3      2958    986      0    100
+
+Of 1501 stop-loss trades with stock candles: 1219 (81%) saw a 5m close back beyond the level before the stop (fakeout), 359 (24%) saw the stock fall 0.5% or more against us.
+
+PART 2  WHAT WAS VISIBLE AT ENTRY (each table: trades, net Rs, average Rs, stop-loss %, reached-T1 %)
+
+Room to nearest daily resistance/support
+                                            n       net    avg    SL%    T1%
+  a  under 0.5%                          1498      5072      3     49     39
+  b  0.5-1%                               594    -15957    -27     48     38
+  c  1-2%                                 306     12139     40     48     36
+  d  over 2%                              147     17909    122     48     40
+  none in 25 days (new extreme)           519    -10731    -21     49     36
+
+Earlier daily highs/lows within 0.5% of the level
+                                            n       net    avg    SL%    T1%
+  0                                       948     53265     56     46     38
+  1                                       732    -25948    -35     49     40
+  2 or more                              1384    -18885    -14     51     38
+
+Level position in the 25-day range
+                                            n       net    avg    SL%    T1%
+  a  under 0.6 (mid-range)               1254    -43137    -34     50     37
+  b  0.6-0.85                             721      3046      4     49     38
+  c  0.85-1.0                             575     81522    142     46     43
+  d  at/over the extreme                  514    -32999    -64     50     36
+
+Previous day close vs its extreme (0 = closed on it)
+                                            n       net    avg    SL%    T1%
+  a  under 0.25 (closed strong)          1267    -34196    -27     49     38
+  b  0.25-0.6                            1133     12978     11     49     39
+  c  over 0.6 (rejected)                  664     29651     45     49     37
+
+Time of entry
+                                            n       net    avg    SL%    T1%
+  10:30-12:00                             561     36546     65     49     38
+  12:00-14:00                             381    -66521   -175     52     31
+  14:00+                                  104    -10266    -99     33     33
+  9:15-9:45                              1354     61412     45     49     41
+  9:45-10:30                              664    -12739    -19     50     39
+
+Rejection wick on the last finished 5m candle
+                                            n       net    avg    SL%    T1%
+  a  under 0.15                          1261    -45084    -36     50     37
+  b  0.15-0.35                            875    -13511    -15     49     39
+  c  over 0.35                            731    -62510    -86     52     36
+
+Body of that candle (+ = with our side)
+                                            n       net    avg    SL%    T1%
+  a  against us                           829    -95202   -115     52     36
+  b  0-0.5 weak                           880    -74035    -84     52     37
+  c  over 0.5 strong                     1158     48131     42     48     39
+
+Volume of that candle vs same time earlier days
+                                            n       net    avg    SL%    T1%
+  a  under 0.8x                          1476    -43187    -29     49     39
+  b  0.8-1.5x                             738    -27868    -38     52     37
+  c  1.5-3x                               404     17068     42     47     38
+  d  over 3x                              249    -67119   -270     56     29
+
+Price vs day VWAP (+ = with our side)
+                                            n       net    avg    SL%    T1%
+  a  against (below -0.2%)                392   -127370   -325     55     33
+  b  near VWAP                            829     -9135    -11     50     40
+  c  with us (over 0.2%)                 1646     15399      9     49     37
+
+Crossings of the level in the last hour
+                                            n       net    avg    SL%    T1%
+  a  0                                   2475    -55714    -23     50     37
+  b  1-2                                  363    -61995   -171     50     37
+  c  3 or more                             29     -3398   -117     59     28
+
+5m closes beyond the level earlier today
+                                            n       net    avg    SL%    T1%
+  a  0 (first break)                     1965     66846     34     48     39
+  b  1-3                                  482    -46915    -97     53     39
+  c  4 or more                            420   -141037   -336     57     30
+
+High/low already made beyond the level today
+                                            n       net    avg    SL%    T1%
+  a  none                                1220    137523    113     45     40
+  b  under 0.3%                           691    -59359    -86     53     36
+  c  0.3% or more                         956   -199270   -208     54     35
+
+PART 3  SKIP-RULE CANDIDATES (worst bucket of each feature, buckets of 40+ trades)
+  rule: skip when ...                                            removed      net  1-10Dec 11-30Dec
+  High/low already made beyond the l: c  0.3% or more                956  -199270   -23439  -175831  <-- loses in both periods
+  5m closes beyond the level earlier: c  4 or more                   420  -141037   -33143  -107894  <-- loses in both periods
+  Price vs day VWAP (+ = with our si: a  against (below -0.2%)       392  -127370   -16024  -111346  <-- loses in both periods
+  Body of that candle (+ = with our : a  against us                  829   -95202    17940  -113141
+  Volume of that candle vs same time: d  over 3x                     249   -67119    -7762   -59357  <-- loses in both periods
+  Time of entry: 12:00-14:00                                         381   -66521    10072   -76593
+  Rejection wick on the last finishe: c  over 0.35                   731   -62510    30780   -93290
+  Crossings of the level in the last: b  1-2                         363   -61995   -11218   -50776  <-- loses in both periods
+  Previous day close vs its extreme : a  under 0.25 (closed stro    1267   -34196    84863  -119059
+  Level position in the 25-day range: d  at/over the extreme         514   -32999    15518   -48517
+  Earlier daily highs/lows within 0.: 1                              732   -25948    70025   -95973
+  Room to nearest daily resistance/s: b  0.5-1%                      594   -15957    53635   -69592
+
+Reading it: a skip rule is believable when the removed trades lose in BOTH periods and the bucket is not tiny.
+'removed net' is what the bot would NOT have lost (negative = good to remove). Rules overlap, so do not add them up.
