@@ -49,3 +49,6 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-28,10:10:42,LTF,CE,4,1.45,24.0,1,RECROSS,266.3,265.1,266.6,266.05,-0.41% below avg,REJECT,Nifty not with the trade (-0.41% below avg)
 2026-12-28,10:55:30,INOXWIND,CE,2,2.31,0.77,1,HLBREAK,54.67,53.95,56.11,56.2,+0.26% above avg,REJECT,"stop 4.00% away, too wide"
 2026-12-28,11:11:51,SYRMA,PE,3,-3.0,0.6,1,HLBREAK,1619.6,1633.8,1568.0,1569.0,+0.27% above avg,REJECT,Nifty not with the trade (+0.27% above avg)
+2026-12-31,09:41:05,NATIONALUM,CE,3,6.02,0.57,,FIRST,288.0,285.9,288.25,288.15,+0.02% below avg,REJECT,Nifty not with the trade (+0.02% below avg)
+2026-12-31,09:41:05,PATANJALI,CE,6,3.37,0.56,,FIRST,237.25,235.15,237.65,237.65,+0.02% below avg,REJECT,Nifty not with the trade (+0.02% below avg)
+2026-12-31,09:41:05,NAVINFLUOR,PE,10,-3.05,0.53,,FIRST,11290.0,11440.0,11234.0,11239.0,+0.02% below avg,REJECT,Nifty not with the trade (+0.02% below avg)
