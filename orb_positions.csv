@@ -1,3 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
 97,CUB,CUB 190 PE,85692,ORB BREAKDOWN,2026-12-31,10:55:43,9.53,2325,9.31,9.75,9.96,0,9.5,9.5,9.5,10:55:43
-98,PFC,PFC 305 CE,138901,ORB BREAKOUT,2026-12-31,10:56:27,9.03,1525,8.7,9.36,9.69,0,9.0,9.0,9.0,10:56:27
