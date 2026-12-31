@@ -1,1 +1,2 @@
 trade_id,symbol,setup,flags,signal_date,entry_date,entry_time,entry_price,qty,invested,stop_loss,target1,target2,exit_date,exit_time,exit_qty,exit_price,exit_reason,days_held,gross_pnl,costs,net_pnl,net_pct,r_multiple,cash_after,best,worst,mfe_pct,mae_pct
+1,BLUESTARCO 1520 PE,BB+ST+R1+RSI PUT,BLUESTARCO|PE|1520.0|2027-01-25|350,2026-12-31,2026-12-31,09:37,41.36,700,28952.0,41.36,,,2026-12-31,09:56,700,40.2,TRAIL_STOP,1,-813.4,100.12,-913.52,-3.16,-0.11,207735.48,46.7,40.4,0.1291,-0.0232
