@@ -1,1 +1,3 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+168,RVNL,RVNL 175 PE,134233,PDL BREAK,2026-12-31,09:21:59,8.48,2525,8.28,8.68,8.88,0,8.45,8.45,8.45,09:21:59
+169,SBILIFE,SBILIFE 1740 PE,154000,PDL BREAK,2026-12-31,09:22:13,53.21,375,51.88,54.54,55.88,0,53.05,53.05,53.05,09:22:13
