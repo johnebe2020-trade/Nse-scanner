@@ -639,7 +639,7 @@ def main():
             if not spot or book.traded_today(s) or t >= LAST_ENTRY or t < ENTRY_FROM or TARGET.halted:
                 continue
             high, low = lv[s]
-                        was_up, was_dn = s in TOUCH_UP, s in TOUCH_DN
+            was_up, was_dn = s in TOUCH_UP, s in TOUCH_DN
             if spot > high:
                 TOUCH_UP.add(s)
             if spot < low:
@@ -677,7 +677,7 @@ def main():
                 side = None
             if side and s in OPEN_SKIP:
                 side = None
-                if side and FIRST_BREAK and ((side == "CE" and was_up) or (side == "PE" and was_dn)):
+            if side and FIRST_BREAK and ((side == "CE" and was_up) or (side == "PE" and was_dn)):
                 if (s, side) not in _FB_LOGGED:
                     _FB_LOGGED.add((s, side))
                     log(f"{s} {side} skipped, not the first break today")
