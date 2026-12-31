@@ -60,3 +60,4 @@ date,time,stock,side,rank,chg_pct,spike_share,persistent,event,fh,fl,close,live,
 2026-12-31,09:53:10,HAVELLS,CE,9,2.54,0.55,1,RECROSS,1047.8,1039.6,1049.9,1051.5,+0.07% below avg,REJECT,Nifty not with the trade (+0.07% below avg)
 2026-12-31,09:53:27,VEDL,CE,4,4.76,0.73,1,RECROSS,227.89,226.12,228.32,229.01,+0.07% below avg,REJECT,Nifty not with the trade (+0.07% below avg)
 2026-12-31,09:55:55,POLYCAB,CE,1,9.74,1.74,1,RECROSS,7415.0,7347.0,7443.0,7436.5,+0.06% below avg,REJECT,Nifty not with the trade (+0.06% below avg)
+2026-12-31,10:35:29,WOCKPHARMA,PE,7,-3.68,0.49,1,RECROSS,2216.0,2237.0,2209.8,2207.6,-0.03% below avg,TAKEN,A: taken; B: taken; C: taken
