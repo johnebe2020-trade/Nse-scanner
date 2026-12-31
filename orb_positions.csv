@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+93,ALKEM,ALKEM 5300 CE,69821,ORB BREAKOUT,2026-12-31,10:20:28,133.4,125,129.4,137.4,141.4,0,133.0,133.0,133.0,10:20:28
