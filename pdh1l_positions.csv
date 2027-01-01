@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+213,IRFC,IRFC 74 CE,104108,PDH BREAK,2027-01-01,11:27:06,3.08,6450,3.0,3.16,3.24,0,3.07,3.07,3.07,11:27:06
