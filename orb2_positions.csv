@@ -1,1 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time
+129,GRASIM,GRASIM 3100 PE,106144,E1 BREAKDOWN PE,2027-01-01,14:16:19,51.91,250,49.91,53.91,55.91,0,51.75,51.75,51.75,14:16:19
