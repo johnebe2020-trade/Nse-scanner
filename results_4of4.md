@@ -1,4 +1,4 @@
-**4of4 Scan 31-Dec-26 23:41 IST | ACTIVE 0 | EXIT 0 | WATCH 2 | ERR 27 | scanned 350**
+**4of4 Scan 02-Jan-27 00:01 IST | ACTIVE 0 | EXIT 0 | WATCH 2 | ERR 27 | scanned 350**
 
 | Status | Symbol | Sector | RSI | Close | Date | Note |
 |---|---|---|---|---|---|---|
