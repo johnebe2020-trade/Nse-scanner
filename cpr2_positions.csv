@@ -1,2 +1,2 @@
 id,stock,symbol,secid,setup,entry_date,entry_time,fill,qty,sl,t1p,t2,days,ltp,best,worst,best_time,side,u_entry,u_sl,u_tgt,risk,kind,stage
-50,UNITDSPR,UNITDSPR 1360 CE,152689,CPR V2 R4 UP,2027-01-01,12:06:43,32.35,400,1345.9,0,1386.7,0,32.2,32.3,31.95,12:07:25,CE,1352.9,1345.9,1386.7,6.8,4,0
+50,UNITDSPR,UNITDSPR 1360 CE,152689,CPR V2 R4 UP,2027-01-01,12:06:43,32.35,400,1345.9,0,1386.7,0,32.0,32.3,31.95,12:07:25,CE,1352.9,1345.9,1386.7,6.8,4,0
