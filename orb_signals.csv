@@ -2572,3 +2572,6 @@ date,bar_start,stock,side,open,high,low,close,volume,range_high,range_low,body,c
 2027-01-01,13:20,BANKBARODA,CE,287.95,288.35,287.95,288.2,13937,288.1,286.35,0.62,0.62,0.57,0.03,REJECT,"close position 0.62 < 0.75, volume 0.57x < 1.2x"
 2027-01-01,13:20,KPITTECH,CE,528.45,534.8,528.45,534.6,65884,530.35,527.25,0.97,0.97,5.8,0.8,REJECT,already 0.80% beyond the range edge
 2027-01-01,13:20,AUBANK,CE,966.6,968.25,966.6,967.6,9655,966.8,954.85,0.61,0.61,0.32,0.08,REJECT,"close position 0.61 < 0.75, volume 0.32x < 1.2x"
+2027-01-01,13:25,HBLENGINE,PE,732.3,732.35,731.8,731.95,3141,737.65,732.0,0.64,0.73,0.62,0.01,REJECT,"close position 0.73 < 0.75, volume 0.62x < 1.2x"
+2027-01-01,13:25,OFSS,PE,9065.0,9072.0,9065.0,9067.0,179,9118.5,9070.0,0.29,0.71,0.23,0.03,REJECT,"wrong colour, body 0.29 < 0.6, close position 0.71 < 0.75, volume 0.23x < 1.2x"
+2027-01-01,13:25,TCS,PE,2504.4,2506.0,2497.2,2500.4,31846,2515.0,2504.4,0.45,0.64,3.08,0.16,REJECT,"body 0.45 < 0.6, close position 0.64 < 0.75"
